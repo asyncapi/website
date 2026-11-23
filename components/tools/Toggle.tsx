@@ -17,9 +17,9 @@ const Toggle = ({
     <label className='relative inline-flex cursor-pointer items-center'>
       <input
         type='checkbox'
-        value={checked ? 'true' : 'false'}
+        checked={checked}
         className='peer sr-only'
-        onChange={() => setChecked(!checked)}
+        onChange={(event: React.ChangeEvent<HTMLInputElement>) => setChecked(event.target.checked)}
       />
       <div
         className={twMerge(
