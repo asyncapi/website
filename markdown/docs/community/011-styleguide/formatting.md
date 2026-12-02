@@ -33,19 +33,36 @@ Notes and warning blocks are used to draw attention to important information. Us
 
 Code blocks are used to display code examples or snippets. 
 
-- In a Markdown document, use the `<CodeBlock>` tag and specify the language.
+- In a Markdown document, use a fenced code block and specify the language.
   Use the following syntax to apply a code block:
+  ````
+  ```bash
+  npm start
   ```
-  <CodeBlock language="bash">
-  {`npm start`}
-  </CodeBlock>
-  ```
+  ````
   
   The output:
   
-  <CodeBlock language="bash">
-  {`npm start`}
-  </CodeBlock>
+  ```bash
+  npm start
+  ```
+
+- To highlight lines, list the line numbers or ranges in curly braces after the language. To hide line numbers, add `showLineNumbers=false`.
+  ````
+  ```yaml {2-3}
+  asyncapi: 3.1.0
+  info:
+    title: Hello world application
+  ```
+  ````
+  
+  The output:
+  
+  ```yaml {2-3}
+  asyncapi: 3.1.0
+  info:
+    title: Hello world application
+  ```
   
 - Use code style for filenames, directories, and paths. For example: Go to the `/docs/tutorials` directory.
 - Choose a consistent number of spaces for indentation, such as 2 or 4 spaces, and use it consistently throughout the document.

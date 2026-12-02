@@ -91,20 +91,29 @@ The structure of the payload value depends on the number of arguments expected:
       <td>No args expected</td>
       <td><inlineCode>{`socket.emit("hello")`}</inlineCode></td>
       <td>n/a — Payload field should be omitted</td>
-      <td><CodeBlock showLineNumbers={false}>{`name: hello`}</CodeBlock></td>
+      <td>
+
+        ```yaml showLineNumbers=false
+        name: hello
+        ```
+
+      </td>
     </tr>
     <tr>
       <td>Single arg expected</td>
       <td><inlineCode>{`socket.emit("hello", {foo: “bar”})`}</inlineCode></td>
       <td>Any <a href="https://json-schema.org/understanding-json-schema/reference/type.html">type</a> other than <a href="https://json-schema.org/understanding-json-schema/reference/array.html#tuple-validation">tuple</a></td>
       <td>
-        <CodeBlock showLineNumbers={false}>{`name: hello
-payload:
-  type: object
-  properties:
-    foo:
-      type: string`}
-        </CodeBlock>
+
+        ```yaml showLineNumbers=false
+        name: hello
+        payload:
+          type: object
+          properties:
+            foo:
+              type: string
+        ```
+
       </td>
     </tr>
     <tr>
@@ -112,16 +121,19 @@ payload:
       <td><inlineCode>{`socket.emit("hello", {foo: “bar”}, 1)`}</inlineCode></td>
       <td><a href="https://json-schema.org/understanding-json-schema/reference/array.html#tuple-validation">Tuple type</a></td>
       <td>
-        <CodeBlock showLineNumbers={false}>{`name: hello
-payload:
-  type: array
-  prefixItems:
-  - type: object
-      properties:
-        foo:
-          type: string
-  - type: number`}
-        </CodeBlock>
+
+        ```yaml showLineNumbers=false
+        name: hello
+        payload:
+          type: array
+          prefixItems:
+          - type: object
+            properties:
+              foo:
+                type: string
+          - type: number
+        ```
+
       </td>
     </tr>
   </tbody>

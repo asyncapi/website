@@ -53,8 +53,8 @@ In the `Heart-Counter` tutorial, you dealt with the `hello` event triggered when
 
 In this tutorial, you'll add the `acknowledge` message to your AsyncAPI document to represent the acknowledgment sent by the Slack application back to the server to indicate that it has successfully received the message.
 
-<CodeBlock language="yaml" highlightedLines={[11,12,13,14]}>
-{`components:
+```yaml {11-14}
+components:
   messages:
     reaction:
       summary: Action triggered when the channel receives a new reaction-added event
@@ -67,8 +67,8 @@ In this tutorial, you'll add the `acknowledge` message to your AsyncAPI document
     acknowledge:
       summary: Acknowledgement response sent to Server
       payload:
-        $ref: '#/components/schemas/acknowledge' `}
-</CodeBlock>
+        $ref: '#/components/schemas/acknowledge'
+```
 
 ## Define schemas
 
@@ -78,8 +78,8 @@ Previously, the `reaction` schema was simplified to include the `event` payload.
 The sample request and response payloads are extracted from <a href="https://api.slack.com/apis/connections/socket#events">Slack's official documentation</a>.
 </Remember>
 
-<CodeBlock language="yaml">
-{`  schemas:
+```yaml
+  schemas:
     hello:
       type: object
       properties:
@@ -147,13 +147,13 @@ The sample request and response payloads are extracted from <a href="https://api
         type:
           type: string
         accepts_response_payload:
-          type: boolean `}
-</CodeBlock>
+          type: boolean
+```
 
 Additionally, you will also be adding the `acknowledge` schema that makes use of the `envelope_id` attribute to send a reply back to Slack acknowledging that event has been received.
 
-<CodeBlock language="yaml" highlightedLines={[4,5,6]}>
-{`    acknowledge:
+```yaml {4-6}
+    acknowledge:
       type: object
       properties:
         envelope_id:
@@ -161,14 +161,14 @@ Additionally, you will also be adding the `acknowledge` schema that makes use of
           description: 'Unique ID of acknowledged payload'
         payload:
           type: object
-          description: 'Optional payload of event' `}
-</CodeBlock>
+          description: 'Optional payload of event'
+```
 
 ## Define acknowledge message to channel
 Extend the channel the `Heart-Counter` used to include the `acknowledge` message.
 
-<CodeBlock language="yaml" highlightedLines={[9,10]}>
-{`channels:
+```yaml {9-10}
+channels:
   root:
     address: /
     messages:
@@ -177,8 +177,8 @@ Extend the channel the `Heart-Counter` used to include the `acknowledge` message
       reaction:
         $ref: '#/components/messages/reaction'
       acknowledge:
-        $ref: '#/components/messages/acknowledge' `}
-</CodeBlock>
+        $ref: '#/components/messages/acknowledge'
+```
 
 ## Define operations
 
@@ -190,8 +190,8 @@ Since both the request and reply function happens over the same WebSocket URL, b
 Thus, you can say that for a `reaction` message received over the `root` channel, the `reactionListener` operation will reply with the `acknowledge` message over the same channel.
 
 
-<CodeBlock language="yaml" highlightedLines={[14,15,16,17,18]}>
-{`operations:
+```yaml {14-18}
+operations:
   helloListener:
     action: receive
     channel:
@@ -208,12 +208,12 @@ Thus, you can say that for a `reaction` message received over the `root` channel
       messages:
         - $ref: '#/channels/root/messages/acknowledge'      
       channel: 
-        $ref: '#/channels/root' `}
-</CodeBlock>
+        $ref: '#/channels/root'
+```
 
 Putting all this together, you have your AsyncAPI document ready to go!
-<CodeBlock language="yaml">
-{`asyncapi: 3.1.0
+```yaml
+asyncapi: 3.1.0
 info:
   title: Implement Request/Reply in an AsyncAPI document for a Slack app
   version: 1.0.0
@@ -363,8 +363,8 @@ components:
           description: 'Unique ID of acknowledged payload'
         payload:
           type: object
-          description: 'Optional payload of event' `}
-</CodeBlock>
+          description: 'Optional payload of event'
+```
 
 ## Summary
 Great job getting to the end! In this tutorial, you learned how to create an AsyncAPI document for a use case that implemented the Request-Reply messaging pattern. Now, you can explore this pattern with sub-patterns to see how it works with real-life use cases. 

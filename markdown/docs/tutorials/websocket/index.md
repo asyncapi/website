@@ -67,8 +67,8 @@ The `servers` section allows you to define the protocol and specify information 
 The WebSocket URL is generated  by invoking the <a href="https://api.slack.com/methods/apps.connections.open">apps.connections.open</a> method from Slack’s API. You use the authentication tokens obtained during the configuration of your Slackbot to generate this URL.
 </Remember>
 
-<CodeBlock language="yaml">
-{`asyncapi: '3.1.0'
+```yaml
+asyncapi: '3.1.0'
 info:
   title: Create an AsyncAPI document for a Slackbot with WebSocket
   version: '1.0.0'
@@ -79,8 +79,8 @@ servers:
     host: wss-primary.slack.com
     pathname: /link
     protocol: wss
-    description: Slack's server in Socket Mode for real-time communication `}
-</CodeBlock>
+    description: Slack's server in Socket Mode for real-time communication
+```
 
 ## Define messages and schemas
 
@@ -88,8 +88,8 @@ Your AsyncAPI document needs to be very clear on the type of event it is expecte
 
 The `payload` attribute specifies the name, format, and description of all the expected properties. `Heart-Counter` starts the popularity count of a message by validating if the `reaction` property set in the `reaction` schema definition corresponds to "heart".
 
-<CodeBlock language="yaml" highlightedLines={[5,6,9,10,42,43,44]}>
-{`components:
+```yaml {5-6,9-10,42-44}
+components:
   messages:
     reaction:
       summary: Action triggered when the channel receives a new reaction-added event
@@ -148,8 +148,7 @@ The `payload` attribute specifies the name, format, and description of all the e
         event_ts:
           type: string
           description: Reaction timestamp
-`}
-</CodeBlock>
+```
 
 ## Define channels and  bindings
 
@@ -157,8 +156,8 @@ The `channels` attribute defines a communication channel for the event. The `add
 
 The WebSocket URL generated for `Heart-Counter` includes authentication tokens. This information is represented using `query` parameters. Query parameters are specific to HTTP protocol and partially to WebSocket, which uses HTTP to connect client and server. Since this is protocol-specific information, you must use an AsyncAPI feature called `bindings` that enables you to provide protocol-specific information inside the AsyncAPI document using the `bindings` attribute. By utilizing the `query` object from the WebSocket binding, you can outline the parameters needed for the connection and the conditions they must meet. 
 
-<CodeBlock language="yaml" highlightedLines={[9]}>
-{`channels:
+```yaml {9}
+channels:
   root:
     address: /
     messages:
@@ -179,8 +178,8 @@ The WebSocket URL generated for `Heart-Counter` includes authentication tokens. 
             app_id:
               type: string
               description: Unique identifier assigned to the Slack app
-              const: 'fe684dfa62159c6ac646beeac31c8f4ef415e4f39c626c2dbd1530e3a690892f' `}
-</CodeBlock>
+              const: 'fe684dfa62159c6ac646beeac31c8f4ef415e4f39c626c2dbd1530e3a690892f'
+```
 
 ## Define operations 
 The `operation` property is all about defining specific tasks your application can perform. Essentially, it's how the `Heart-Counter` interacts with Slack.
@@ -189,8 +188,8 @@ In this example, the `helloListener` operation keeps an eye out for the message 
 
 Your Slack application is designed to be notified of events within your workspace. It subscribes to a specific event type and uses Slack's Event API. In this case, both operations' `action` property is set to `receive` events.
 
-<CodeBlock language="yaml" highlightedLines={[3,9]}>
-{`operations:
+```yaml {3,9}
+operations:
   helloListener:
     action: receive
     channel:
@@ -202,13 +201,13 @@ Your Slack application is designed to be notified of events within your workspac
     channel:
       $ref: '#/channels/root'
     messages:
-      - $ref: '#/channels/root/messages/reaction' `}
-</CodeBlock>
+      - $ref: '#/channels/root/messages/reaction'
+```
 
 Congratulations, you've completed the tutorial! Putting these blocks together gives you an AsyncAPI document all ready to go.
 
-<CodeBlock language="yaml">
-{`asyncapi: '3.1.0'
+```yaml
+asyncapi: '3.1.0'
 info:
   title: Create an AsyncAPI document for a Slackbot with WebSocket
   version: '1.0.0'
@@ -313,8 +312,8 @@ components:
               description: Timestamp information of original message
         event_ts:
           type: string
-          description: Reaction timestamp `}
-</CodeBlock>
+          description: Reaction timestamp
+```
 
 
 
