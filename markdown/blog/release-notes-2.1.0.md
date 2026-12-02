@@ -22,8 +22,8 @@ Thanks to work done by [Laurent Broudoux](https://github.com/lbroudoux), you can
 
 Example of new properties added to existing [WebSocket example for Gemini API](https://github.com/asyncapi/spec/blob/v2.1.0/examples/websocket-gemini.yml):
 
-<CodeBlock highlightedLines={[10,11,25,26]}>
-{`components:
+```yaml {10-11,25-26}
+components:
   messages:
     marketData:
       summary: Message with marked data information.
@@ -51,8 +51,8 @@ Example of new properties added to existing [WebSocket example for Gemini API](h
           summary: Example of additional heartbeat message when you enable them. 
           payload:
             type: heartbeat
-            socket_sequence: 1656`}
-</CodeBlock>
+            socket_sequence: 1656
+```
 
 Rendering of new example properties in React component and HTML template:
 

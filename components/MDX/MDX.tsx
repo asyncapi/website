@@ -16,6 +16,7 @@ import {
 } from 'react-twitter-embed';
 import YouTube from 'react-youtube-embed';
 
+import parseCodeMetastring from '../../utils/parseCodeMetastring';
 import Asyncapi3ChannelComparison from '../Asyncapi3Comparison/Asyncapi3ChannelComparison';
 import Asyncapi3IdAndAddressComparison from '../Asyncapi3Comparison/Asyncapi3IdAndAddressComparison';
 import Asyncapi3MetaComparison from '../Asyncapi3Comparison/Asyncapi3MetaComparison';
@@ -62,17 +63,7 @@ interface CodeComponentProps {
  * @param {string} [props.metastring] - The code block metastring.
  */
 function CodeComponent({ children, className = '', metastring = '', ...rest }: CodeComponentProps) {
-  let caption;
-  const meta = metastring.split(/([\w]+=[\w\d\s\-_:><.]+)/) || [];
-
-  meta.forEach((str) => {
-    const params = new URLSearchParams(str);
-
-    caption = params.get('caption') || '';
-    if (caption.startsWith("'") && caption.endsWith("'")) {
-      caption = caption.substring(1, caption.length - 1);
-    }
-  });
+  const { highlightedLines, caption, showLineNumbers } = parseCodeMetastring(metastring);
   const maybeLanguage = className.match(/language-([\w\d\-_]+)/);
   const language = maybeLanguage && maybeLanguage.length >= 2 ? maybeLanguage[1] : undefined;
 
@@ -85,8 +76,9 @@ function CodeComponent({ children, className = '', metastring = '', ...rest }: C
       {...rest}
       caption={caption}
       className={`${className || ''} rounded`}
+      highlightedLines={highlightedLines}
       language={language}
-      showLineNumbers={children.split('\n').length > 2}
+      showLineNumbers={showLineNumbers ?? children.split('\n').length > 2}
     >
       {children}
     </CodeBlock>
