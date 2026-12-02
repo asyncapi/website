@@ -1,5 +1,11 @@
 [
   {
+    "image_url": "https://i.ytimg.com/vi/JUMlStv9XFQ/hqdefault.jpg",
+    "title": "AsyncAPI Docs Meeting, 16:00 UTC Wednesday December 2nd 2026",
+    "description": "https://github.com/asyncapi/community/issues/3662.",
+    "videoId": "JUMlStv9XFQ"
+  },
+  {
     "image_url": "https://i.ytimg.com/vi/gZBGXGyfBO0/hqdefault.jpg",
     "title": "AsyncAPI Community WG Meeting, 15:00 UTC Tuesday November 17th 2026",
     "description": "https://github.com/asyncapi/community/issues/3661.",
@@ -16,12 +22,6 @@
     "title": "AsyncAPI Docs Meeting, 16:00 UTC Wednesday November 4th 2026",
     "description": "https://github.com/asyncapi/community/issues/3650.",
     "videoId": "HCj1H1JElOE"
-  },
-  {
-    "image_url": "https://i.ytimg.com/vi/hAoxCrkBGRI/hqdefault.jpg",
-    "title": "Secure by Default Is a Lie: What Building DaloyJS Taught Me About Making It True - Devlin Duldulao",
-    "description": "",
-    "videoId": "hAoxCrkBGRI"
   },
   {
     "image_url": "https://i.ytimg.com/vi/u4WvwzCtkIc/hqdefault.jpg",
