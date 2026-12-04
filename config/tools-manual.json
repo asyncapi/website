@@ -349,6 +349,18 @@
                     "technology": ["Node.js"],
                     "categories": ["converter", "cli"]
                 }
+            },
+            {
+                "title": "allof-merge",
+                "description": "Merge allOf in AsyncAPI, OpenAPI and JSON Schema documents into equivalent, easier to read schemas without allOf. Message payloads and headers are merged per their schemaFormat; contradictions, $ref siblings and cycles are handled.",
+                "links": {
+                    "repoUrl": "https://github.com/udamir/allof-merge"
+                },
+                "filters": {
+                    "language": "TypeScript",
+                    "technology": ["TypeScript", "Node js"],
+                    "categories": ["converter"]
+                }
             }
         ]
     },
@@ -475,6 +487,20 @@
                     "technology": ["Node.js"],
                     "categories": ["documentation-generator"]
                 }
+            },
+            {
+                "title": "api-doc-viewer",
+                "description": "Light, framework-free viewer for API documents and their changes: AsyncAPI 2.x and 3.0, OpenAPI 3.0–3.2, GraphQL, Protocol Buffers and JSON Schema as readable documentation, or the classified changes between two versions, side by side or inline. Full viewer, an embeddable view by JSON pointer and an <api-viewer> custom element.",
+                "links": {
+                    "websiteUrl": "https://udamir.github.io/api-doc-viewer/demo",
+                    "docsUrl": "https://udamir.github.io/api-doc-viewer/",
+                    "repoUrl": "https://github.com/udamir/api-doc-viewer"
+                },
+                "filters": {
+                    "language": "TypeScript",
+                    "technology": ["TypeScript"],
+                    "categories": ["ui-component", "documentation-generator", "compare-tool"]
+                }
             }
         ]
     },
@@ -487,15 +513,30 @@
         "toolsList": [
             {
                 "title": "Api-Diff-Viewer",
-                "description": "React component to view the difference between two Json based API documents. Supported specifications: JsonSchema, OpenAPI 3.x, AsyncAPI 2.x.",
+                "description": "Framework-free CodeMirror component that shows the changes between two versions of an API document, side by side or inline, with every change classified by api-smart-diff. Supported specifications: AsyncAPI 2.x and 3.0, OpenAPI 3.0–3.2, JSON Schema, GraphQL and Protocol Buffers.",
                 "links": {
-                    "repoUrl": "https://github.com/udamir/api-diff-viewer",
-                    "websiteUrl": "https://api-diff-viewer.vercel.app/"
+                    "websiteUrl": "https://udamir.github.io/api-diff-viewer/demo",
+                    "docsUrl": "https://udamir.github.io/api-diff-viewer/",
+                    "repoUrl": "https://github.com/udamir/api-diff-viewer"
                 },
                 "filters": {
                     "language": "TypeScript",
-                    "technology": ["React js", "Babel", "Storybook"],
-                    "categories": ["ui-component"]
+                    "technology": ["TypeScript", "CodeMirror"],
+                    "categories": ["ui-component", "compare-tool"]
+                }
+            },
+            {
+                "title": "api-doc-viewer",
+                "description": "Light, framework-free viewer for API documents and their changes: AsyncAPI 2.x and 3.0, OpenAPI 3.0–3.2, GraphQL, Protocol Buffers and JSON Schema as readable documentation, or the classified changes between two versions, side by side or inline. Full viewer, an embeddable view by JSON pointer and an <api-viewer> custom element.",
+                "links": {
+                    "websiteUrl": "https://udamir.github.io/api-doc-viewer/demo",
+                    "docsUrl": "https://udamir.github.io/api-doc-viewer/",
+                    "repoUrl": "https://github.com/udamir/api-doc-viewer"
+                },
+                "filters": {
+                    "language": "TypeScript",
+                    "technology": ["TypeScript"],
+                    "categories": ["ui-component", "documentation-generator", "compare-tool"]
                 }
             }
         ]
@@ -750,12 +791,15 @@
         "toolsList": [
             {
                 "title": "Api-Smart-Diff",
-                "description": "It allows you to compare two API documents and classify changes. Supported API specifications: OpenAPI, AsyncAPI, JsonSchema.",
+                "description": "Compare two API documents and classify every change as breaking, risky, non-breaking, deprecated or annotation, with a human-readable description and a merged document annotated with the changes. Supported specifications: AsyncAPI 2.x and 3.0, OpenAPI 3.0–3.2, JSON Schema, GraphQL and Protocol Buffers.",
                 "links": {
+                    "websiteUrl": "https://udamir.github.io/api-smart-diff/demo",
+                    "docsUrl": "https://udamir.github.io/api-smart-diff/",
                     "repoUrl": "https://github.com/udamir/api-smart-diff"
                 },
                 "filters": {
                     "language": "TypeScript",
+                    "technology": ["TypeScript", "Node js"],
                     "categories": ["compare-tool"]
                 }
             },
@@ -776,7 +820,35 @@
                   ],
                   "hasCommercial": false
                 }
-              }
+              },
+            {
+                "title": "Api-Diff-Viewer",
+                "description": "Framework-free CodeMirror component that shows the changes between two versions of an API document, side by side or inline, with every change classified by api-smart-diff. Supported specifications: AsyncAPI 2.x and 3.0, OpenAPI 3.0–3.2, JSON Schema, GraphQL and Protocol Buffers.",
+                "links": {
+                    "websiteUrl": "https://udamir.github.io/api-diff-viewer/demo",
+                    "docsUrl": "https://udamir.github.io/api-diff-viewer/",
+                    "repoUrl": "https://github.com/udamir/api-diff-viewer"
+                },
+                "filters": {
+                    "language": "TypeScript",
+                    "technology": ["TypeScript", "CodeMirror"],
+                    "categories": ["ui-component", "compare-tool"]
+                }
+            },
+            {
+                "title": "api-doc-viewer",
+                "description": "Light, framework-free viewer for API documents and their changes: AsyncAPI 2.x and 3.0, OpenAPI 3.0–3.2, GraphQL, Protocol Buffers and JSON Schema as readable documentation, or the classified changes between two versions, side by side or inline. Full viewer, an embeddable view by JSON pointer and an <api-viewer> custom element.",
+                "links": {
+                    "websiteUrl": "https://udamir.github.io/api-doc-viewer/demo",
+                    "docsUrl": "https://udamir.github.io/api-doc-viewer/",
+                    "repoUrl": "https://github.com/udamir/api-doc-viewer"
+                },
+                "filters": {
+                    "language": "TypeScript",
+                    "technology": ["TypeScript"],
+                    "categories": ["ui-component", "documentation-generator", "compare-tool"]
+                }
+            }
         ]
     },
     "Others": {
@@ -805,13 +877,13 @@
         "toolsList": [
             {
                 "title": "Api-ref-bundler",
-                "description": "It allows you bundle/dereference external/internal $refs in Json based API document. Supported specifications: OpenAPI, AsyncAPI, JsonSchema.",
+                "description": "Bundle every external $ref of a multi-file API document into one document, or dereference it completely, in Node.js or the browser. Supported specifications: AsyncAPI 2.x and 3.x, OpenAPI 2.0 and 3.x, JSON Schema.",
                 "links": {
                     "repoUrl": "https://github.com/udamir/api-ref-bundler"
                 },
                 "filters": {
                     "language": "TypeScript",
-                    "technology": ["TypeScript"],
+                    "technology": ["TypeScript", "Node js"],
                     "categories": ["bundler"]
                 }
             }
