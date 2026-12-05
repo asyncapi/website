@@ -8,6 +8,8 @@ import { useRouter } from 'next/router';
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
+import { isTypeToSearchKey } from '@/utils/searchKeyboard';
+
 export const INDEX_NAME = 'asyncapi';
 export const DOCS_INDEX_NAME = 'asyncapi-docs';
 const APP_ID = 'Z621OGRI9Y';
@@ -243,9 +245,12 @@ export default function AlgoliaSearch({ children }: { children: React.ReactNode 
       if (_indexName) {
         setIndexName(_indexName);
       }
+      // Opening via click or shortcut always starts from a blank query;
+      // only type-to-search (onInput) seeds the modal with a character.
+      setInitialQuery('');
       setIsOpen(true);
     },
-    [setIsOpen, setIndexName]
+    [setIsOpen, setIndexName, setInitialQuery]
   );
 
   const onClose = useCallback(() => {
@@ -291,13 +296,20 @@ export function SearchButton({ children, indexName = INDEX_NAME, ...props }: ISe
   useEffect(() => {
     /**
      * @description It triggers the onInput event when a key is pressed and the search button is focused
-     * @description It starts search with the key pressed
+     * @description It starts search with the key pressed, but only for a single
+     * alphanumeric character: named keys (Enter, Tab, Escape, arrows, ...)
+     * keep their native button/navigation behavior, and modifier
+     * combinations are left to shortcuts such as Ctrl/Cmd+K.
      * @param {KeyboardEvent} event - The keyboard event
      * @returns {void}
      */
     function onKeyDown(event: KeyboardEvent) {
       if (searchButtonRef && searchButtonRef.current === document.activeElement && onInput) {
-        if (/[a-zA-Z0-9]/.test(event.key)) {
+        if (isTypeToSearchKey(event)) {
+          // Stop the character from being typed again into the modal
+          // input once it receives focus (which duplicated it, e.g.
+          // "k" becoming "kk").
+          event.preventDefault();
           onInput(event as unknown as React.KeyboardEvent);
         }
       }
