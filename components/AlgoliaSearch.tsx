@@ -19,7 +19,7 @@ interface ISearchContext {
   isOpen: boolean;
   onOpen: (indexName?: string) => void;
   onClose: () => void;
-  onInput?: (e: React.KeyboardEvent) => void;
+  onInput?: (e: React.KeyboardEvent, indexName?: string) => void;
 }
 
 const SearchContext = createContext<ISearchContext>({} as ISearchContext);
@@ -45,7 +45,7 @@ interface IUseDocSearchKeyboardEvents {
   isOpen: boolean;
   onOpen: (indexName?: string) => void;
   onClose: () => void;
-  onInput?: (e: React.KeyboardEvent) => void;
+  onInput?: (e: React.KeyboardEvent, indexName?: string) => void;
 }
 
 type ISearchButtonProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & {
@@ -255,14 +255,23 @@ export default function AlgoliaSearch({ children }: { children: React.ReactNode 
 
   const onClose = useCallback(() => {
     setIsOpen(false);
-  }, [setIsOpen]);
+    // Clear the seeded query so a later open (click or shortcut) never
+    // resurrects text typed during a previous type-to-search session.
+    setInitialQuery('');
+  }, [setIsOpen, setInitialQuery]);
 
   const onInput = useCallback(
-    (e: React.KeyboardEvent) => {
+    (e: React.KeyboardEvent, _indexName?: string) => {
+      // Type-to-search must search the same index the button would open
+      // on click (e.g. the docs index on /docs), not whatever index a
+      // previous open left behind.
+      if (_indexName) {
+        setIndexName(_indexName);
+      }
       setIsOpen(true);
       setInitialQuery(e.key);
     },
-    [setIsOpen, setInitialQuery]
+    [setIsOpen, setInitialQuery, setIndexName]
   );
 
   useDocSearchKeyboardEvents({
@@ -310,7 +319,7 @@ export function SearchButton({ children, indexName = INDEX_NAME, ...props }: ISe
           // input once it receives focus (which duplicated it, e.g.
           // "k" becoming "kk").
           event.preventDefault();
-          onInput(event as unknown as React.KeyboardEvent);
+          onInput(event as unknown as React.KeyboardEvent, indexName);
         }
       }
     }
@@ -320,7 +329,7 @@ export function SearchButton({ children, indexName = INDEX_NAME, ...props }: ISe
     return () => {
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [onInput, searchButtonRef]);
+  }, [onInput, searchButtonRef, indexName]);
 
   const childContent = typeof children === 'function' ? children({ actionKey }) : children;
 
