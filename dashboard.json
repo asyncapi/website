@@ -14,7 +14,7 @@
           "color": "ededed"
         }
       ],
-      "score": 37.332696537403635
+      "score": 38.48139489240067
     },
     {
       "id": "I_kwDOBW5R_c6VGYzo",
@@ -49,18 +49,34 @@
       "resourcePath": "/asyncapi/community/issues/3634",
       "repo": "asyncapi/community",
       "labels": [],
-      "score": 17.517649913704783
+      "score": 17.804824502454043
     },
     {
-      "id": "PR_kwDOCHlHJM7srbNz",
+      "id": "PR_kwDOCHlHJM8AAAABT6lGuA",
       "isPR": true,
-      "isAssigned": true,
-      "title": "feat: add slack support to JS Client",
-      "author": "batchu5",
-      "resourcePath": "/asyncapi/generator/pull/2142",
+      "isAssigned": false,
+      "title": "chore: add resolve-review-comments Claude Code skill",
+      "author": "Adi-204",
+      "resourcePath": "/asyncapi/generator/pull/2344",
+      "repo": "asyncapi/generator",
+      "labels": [
+        {
+          "name": "ready-to-merge",
+          "color": "3F7F40"
+        }
+      ],
+      "score": 16.36895155870775
+    },
+    {
+      "id": "PR_kwDOCHlHJM8AAAABUiMOQQ",
+      "isPR": true,
+      "isAssigned": false,
+      "title": "chore: add review-pr-security skill",
+      "author": "Adi-204",
+      "resourcePath": "/asyncapi/generator/pull/2348",
       "repo": "asyncapi/generator",
       "labels": [],
-      "score": 14.358729437462937
+      "score": 15.220253203710714
     },
     {
       "id": "PR_kwDOCHlHJM8AAAABSbC_QQ",
@@ -76,7 +92,18 @@
           "color": "708090"
         }
       ],
-      "score": 13.210031082465903
+      "score": 13.78438025996442
+    },
+    {
+      "id": "PR_kwDOB5hCo88AAAABDllZgQ",
+      "isPR": true,
+      "isAssigned": false,
+      "title": "feat(632): review and actualize AsyncAPI JSON Schemas",
+      "author": "Pakisan",
+      "resourcePath": "/asyncapi/spec-json-schemas/pull/665",
+      "repo": "asyncapi/spec-json-schemas",
+      "labels": [],
+      "score": 10.625459783722574
     },
     {
       "id": "PR_kwDOCHlHJM8AAAABNXUvKA",
@@ -90,22 +117,6 @@
       "score": 9.763936017474798
     },
     {
-      "id": "I_kwDOCHlHJM61Y1X2",
-      "isPR": false,
-      "isAssigned": true,
-      "title": "explore how to handle `reply` operation in code generation",
-      "author": "derberg",
-      "resourcePath": "/asyncapi/generator/issues/1547",
-      "repo": "asyncapi/generator",
-      "labels": [
-        {
-          "name": "enhancement",
-          "color": "a2eeef"
-        }
-      ],
-      "score": 9.18958683997628
-    },
-    {
       "id": "PR_kwDOCVQpZM8AAAABQ8n3OA",
       "isPR": true,
       "isAssigned": false,
@@ -117,40 +128,24 @@
       "score": 8.902412251227021
     },
     {
-      "id": "PR_kwDOBW5R_c75L5uF",
-      "isPR": true,
-      "isAssigned": false,
-      "title": "fix: resolve page selection issue in the \"Go to page\" dropdown on desktop",
-      "author": "swarupasaroogumma",
-      "resourcePath": "/asyncapi/website/pull/5678",
-      "repo": "asyncapi/website",
-      "labels": [
-        {
-          "name": "waiting-for-author",
-          "color": "BDDB3C"
-        }
-      ],
-      "score": 8.040888484979245
-    },
-    {
-      "id": "I_kwDOBW5R_c8AAAABX70TNQ",
+      "id": "I_kwDOFLhIt88AAAABmgLtKQ",
       "isPR": false,
-      "isAssigned": true,
-      "title": "Implement remaining pages and prepare the website for dark theme by default",
+      "isAssigned": false,
+      "title": "Initial 2027 budget proposal",
       "author": "princerajpoot20",
-      "resourcePath": "/asyncapi/website/issues/5844",
-      "repo": "asyncapi/website",
+      "resourcePath": "/asyncapi/community/issues/3674",
+      "repo": "asyncapi/community",
       "labels": [
         {
-          "name": "triaged",
-          "color": "0052cc"
+          "name": "gitvote",
+          "color": "ededed"
         },
         {
-          "name": "microgrant",
-          "color": "708090"
+          "name": "gitvote/open",
+          "color": "ededed"
         }
       ],
-      "score": 6.89219012998221
+      "score": 8.328063073728504
     },
     {
       "id": "PR_kwDOCHlHJM8AAAABMw3umw",
@@ -161,27 +156,18 @@
       "resourcePath": "/asyncapi/generator/pull/2304",
       "repo": "asyncapi/generator",
       "labels": [],
-      "score": 6.605015541232952
+      "score": 8.328063073728504
     },
     {
-      "id": "I_kwDODou01c7kI0f6",
-      "isPR": false,
+      "id": "PR_kwDOCHlHJM8AAAABSD_pUA",
+      "isPR": true,
       "isAssigned": false,
-      "title": "Studio settings should be in dark mode for UI consistency",
-      "author": "Harsh16gupta",
-      "resourcePath": "/asyncapi/studio/issues/1256",
-      "repo": "asyncapi/studio",
-      "labels": [
-        {
-          "name": "enhancement",
-          "color": "a2eeef"
-        },
-        {
-          "name": "stale",
-          "color": "ededed"
-        }
-      ],
-      "score": 6.317840952483692
+      "title": "ci: detect force-pushes on pull requests",
+      "author": "devxdh",
+      "resourcePath": "/asyncapi/generator/pull/2337",
+      "repo": "asyncapi/generator",
+      "labels": [],
+      "score": 8.040888484979245
     }
   ],
   "goodFirstIssues": [
