@@ -53,7 +53,13 @@ function renderButtons(centered: boolean = false): React.JSX.Element {
         className={`w-full ${buttonTextAlign}`}
         href='https://www.github.com/asyncapi/generator'
       />
-      <Button text='View Docs' href='/docs/tools/generator' className={`w-full ${buttonTextAlign}`} />
+      <Button
+        text='View Docs'
+        href='/docs/tools/generator'
+        bgClassName='bg-white hover:bg-gray-100 dark:bg-dark-card dark:hover:bg-gray-800'
+        textClassName='text-secondary-500 dark:text-secondary-400'
+        className={`w-full border border-secondary-500 dark:border-secondary-400 ${buttonTextAlign}`}
+      />
     </div>
   );
 }

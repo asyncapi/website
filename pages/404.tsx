@@ -29,7 +29,7 @@ export default function ErrorPage() {
         </div>
       </div>
 
-      <div className='mt-8 text-center'>
+      <div className='mt-16 text-center'>
         <Button className='text-xl' text='Return To Home' href='/' />
       </div>
     </div>
