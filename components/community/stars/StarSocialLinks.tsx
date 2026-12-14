@@ -40,11 +40,11 @@ export default function StarSocialLinks({ star, centered = false, variant = 'pil
     'hover:text-primary-600 dark:text-gray-400 dark:hover:text-primary-300'
   ].join(' ');
   const linkClass = variant === 'text' ? textClass : pillClass;
-
+  const alignment = centered ? 'justify-center' : 'justify-center md:justify-start';
   const listClass =
     variant === 'text'
       ? 'mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2'
-      : `mt-6 flex flex-wrap items-center gap-3 ${centered ? 'justify-center' : 'justify-center md:justify-start'}`;
+      : `mt-6 flex flex-wrap items-center gap-3 ${alignment}`;
 
   return (
     <ul className={listClass} data-testid='StarSocialLinks'>

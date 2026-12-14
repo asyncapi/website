@@ -99,7 +99,7 @@ async function inlinePortrait(image: HTMLImageElement) {
 }
 
 /**
- * @description Builds a copy the browser can paint. A copy parked far off screen saves as a blank file.
+ * @description Builds a copy the browser can measure. It stays off screen so the page does not jump.
  */
 function placeClone(node: HTMLElement) {
   const clone = node.cloneNode(true) as HTMLElement;
@@ -107,8 +107,7 @@ function placeClone(node: HTMLElement) {
   clone.setAttribute('aria-hidden', 'true');
   clone.style.position = 'fixed';
   clone.style.top = '0';
-  clone.style.left = '0';
-  clone.style.zIndex = '-1';
+  clone.style.left = '-10000px';
   clone.style.margin = '0';
   clone.style.width = `${node.offsetWidth}px`;
   clone.style.pointerEvents = 'none';
@@ -129,13 +128,22 @@ export async function downloadStarCard(node: HTMLElement, fileName: string) {
     await Promise.all([...clone.querySelectorAll('img')].map((item) => inlinePortrait(item)));
 
     const { toPng } = await import('html-to-image');
+    const width = clone.offsetWidth;
+    const height = clone.offsetHeight;
     const dataUrl = await toPng(clone, {
       pixelRatio: 2,
       skipFonts: true,
-      width: clone.offsetWidth,
-      height: clone.offsetHeight,
-      canvasWidth: clone.offsetWidth * 2,
-      canvasHeight: clone.offsetHeight * 2
+      width,
+      height,
+      canvasWidth: width * 2,
+      canvasHeight: height * 2,
+      style: {
+        position: 'static',
+        left: '0',
+        top: '0',
+        margin: '0',
+        transform: 'none'
+      }
     });
     const link = document.createElement('a');
 

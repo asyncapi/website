@@ -4,7 +4,8 @@ export const MAX_PORTRAIT_BADGES = 6;
 
 /**
  * Positions are the center of each badge, as a percentage of the portrait stage.
- * They sit on the photo edge so one, two, or three badges stay part of the portrait.
+ * They sit on the photo edge. Centers stay far enough from the rim that the badge
+ * and its ring remain inside the card when the stage shrinks.
  */
 const POSITIONS: Record<number, Array<{ top: string; left: string }>> = {
   1: [{ top: '78%', left: '50%' }],
@@ -24,7 +25,7 @@ const POSITIONS: Record<number, Array<{ top: string; left: string }>> = {
     { top: '82%', left: '78%' }
   ],
   5: [
-    { top: '12%', left: '50%' },
+    { top: '16%', left: '50%' },
     { top: '32%', left: '14%' },
     { top: '32%', left: '86%' },
     { top: '78%', left: '20%' },
@@ -33,8 +34,8 @@ const POSITIONS: Record<number, Array<{ top: string; left: string }>> = {
   6: [
     { top: '14%', left: '28%' },
     { top: '14%', left: '72%' },
-    { top: '46%', left: '8%' },
-    { top: '46%', left: '92%' },
+    { top: '46%', left: '16%' },
+    { top: '46%', left: '84%' },
     { top: '80%', left: '28%' },
     { top: '80%', left: '72%' }
   ]
@@ -62,10 +63,10 @@ export default function RecognitionBadges({ labels }: RecognitionBadgesProps) {
         <li
           key={label}
           data-badge
-          className='absolute h-[4.5rem] w-[4.5rem] -translate-x-1/2 -translate-y-1/2'
+          className='absolute h-14 w-14 -translate-x-1/2 -translate-y-1/2 sm:h-[4.5rem] sm:w-[4.5rem]'
           style={{ top: positions[index].top, left: positions[index].left }}
         >
-          <span className='flex h-full w-full items-center justify-center rounded-full bg-primary-500 px-2 text-center text-[11px] font-semibold leading-tight text-white shadow-lg ring-4 ring-white transition-transform duration-200 hover:scale-110 hover:bg-primary-600 motion-reduce:transition-none dark:bg-primary-400 dark:ring-[#24143d] dark:hover:bg-primary-300'>
+          <span className='flex h-full w-full items-center justify-center rounded-full bg-primary-500 px-1.5 text-center text-[10px] font-semibold leading-tight text-white shadow-lg ring-4 ring-white transition-transform duration-200 hover:scale-110 hover:bg-primary-600 motion-reduce:transition-none dark:bg-primary-400 dark:ring-[#24143d] dark:hover:bg-primary-300 sm:px-2 sm:text-[11px]'>
             {label}
           </span>
         </li>

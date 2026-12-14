@@ -29,6 +29,7 @@ export default function StarShareCard({ star, year }: StarShareCardProps) {
   const cardRef = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
   const [downloading, setDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState(false);
   const [glow, setGlow] = useState({ x: 0, y: 0 });
 
   const copyLink = async () => {
@@ -62,9 +63,12 @@ export default function StarShareCard({ star, year }: StarShareCardProps) {
     }
 
     setDownloading(true);
+    setDownloadError(false);
 
     try {
       await downloadStarCard(cardRef.current, `asyncapi-star-${year}-${star.id}.png`);
+    } catch {
+      setDownloadError(true);
     } finally {
       setDownloading(false);
     }
@@ -108,7 +112,7 @@ export default function StarShareCard({ star, year }: StarShareCardProps) {
           {github && <p className='mt-1 text-lg text-white/90'>@{github}</p>}
         </header>
         <div
-          className='group/portrait relative flex flex-col items-center overflow-hidden bg-gradient-to-b from-primary-50 to-white px-6 py-8 dark:from-[#24143d] dark:to-dark-card'
+          className='group/portrait relative flex flex-col items-center overflow-hidden bg-gradient-to-b from-primary-50 to-white px-3 py-8 sm:px-6 dark:from-[#24143d] dark:to-dark-card'
           onMouseMove={moveGlow}
           onMouseLeave={resetGlow}
         >
@@ -145,13 +149,13 @@ export default function StarShareCard({ star, year }: StarShareCardProps) {
               <circle cx='290' cy='270' r='2' />
             </g>
           </svg>
-          <div className='relative h-72 w-72 sm:h-80 sm:w-80'>
-            <div className='absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2'>
+          <div className='relative w-full min-w-0 max-w-72 sm:max-w-80' style={{ aspectRatio: '1 / 1' }}>
+            <div className='absolute left-1/2 top-1/2 z-10 h-[55%] w-[55%] -translate-x-1/2 -translate-y-1/2'>
               <StarAvatar
                 name={star.name}
                 github={star.github}
                 githubId={star.githubId}
-                className='h-40 w-40 text-4xl sm:h-44 sm:w-44'
+                className='h-full w-full text-3xl sm:text-4xl'
               />
             </div>
             <RecognitionBadges labels={portraitLabels} />
@@ -208,6 +212,19 @@ export default function StarShareCard({ star, year }: StarShareCardProps) {
           </li>
         </ul>
         <StarSocialLinks star={star} variant='text' />
+        {downloadError && (
+          <div role='alert' data-testid='StarShareCard-download-error' className='mt-3 text-center text-sm'>
+            <p className='text-red-700 dark:text-red-300'>The card could not be saved.</p>
+            <button
+              type='button'
+              onClick={saveCard}
+              data-testid='StarShareCard-download-retry'
+              className='mt-1 font-semibold text-red-800 underline underline-offset-2 hover:text-red-900 dark:text-red-200 dark:hover:text-red-100'
+            >
+              Try again
+            </button>
+          </div>
+        )}
       </div>
       <p className='mt-6 text-center text-gray-700 dark:text-gray-300'>
         Thank you {firstName} for being an AsyncAPI Star {year}!
