@@ -31,6 +31,8 @@ type StarProfileProps = Readonly<{
  */
 export default function StarProfile({ star, year, summary }: StarProfileProps) {
   const labels = getRecognitionLabels(star);
+  const portraitLabels = labels.slice(0, MAX_PORTRAIT_BADGES);
+  const extraLabels = labels.slice(MAX_PORTRAIT_BADGES);
   const role = text(star.role);
   const location = text(star.location);
   const bio = text(star.bio);
@@ -76,36 +78,50 @@ export default function StarProfile({ star, year, summary }: StarProfileProps) {
         </header>
 
         <div className='grid items-center gap-8 bg-gradient-to-b from-primary-50 to-white px-4 py-8 sm:px-8 md:grid-cols-[18rem_minmax(0,1fr)] dark:from-[#24143d] dark:to-dark-card'>
-          <div className='relative mx-auto w-full max-w-72' style={{ aspectRatio: '1 / 1' }}>
-            <div
-              className='pointer-events-none absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-300/50 blur-3xl dark:bg-primary-500/35'
-              aria-hidden='true'
-            />
-            <svg
-              className='pointer-events-none absolute inset-0 h-full w-full animate-star-drift text-primary-300 opacity-70 motion-reduce:animate-none dark:text-primary-400/80'
-              aria-hidden='true'
-              viewBox='0 0 200 200'
-            >
-              <g fill='currentColor'>
-                <circle cx='24' cy='36' r='1.6' />
-                <circle cx='46' cy='78' r='1.1' />
-                <circle cx='18' cy='120' r='1.4' />
-                <circle cx='40' cy='164' r='1.1' />
-                <circle cx='168' cy='32' r='1.4' />
-                <circle cx='182' cy='84' r='1.6' />
-                <circle cx='160' cy='132' r='1.1' />
-                <circle cx='176' cy='168' r='1.4' />
-              </g>
-            </svg>
-            <div className='absolute left-1/2 top-1/2 z-10 h-[55%] w-[55%] -translate-x-1/2 -translate-y-1/2'>
-              <StarAvatar
-                name={star.name}
-                github={star.github}
-                githubId={star.githubId}
-                className='h-full w-full text-3xl'
+          <div className='mx-auto flex w-full max-w-72 flex-col items-center'>
+            <div className='relative w-full' style={{ aspectRatio: '1 / 1' }}>
+              <div
+                className='pointer-events-none absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-300/50 blur-3xl dark:bg-primary-500/35'
+                aria-hidden='true'
               />
+              <svg
+                className='pointer-events-none absolute inset-0 h-full w-full animate-star-drift text-primary-300 opacity-70 motion-reduce:animate-none dark:text-primary-400/80'
+                aria-hidden='true'
+                viewBox='0 0 200 200'
+              >
+                <g fill='currentColor'>
+                  <circle cx='24' cy='36' r='1.6' />
+                  <circle cx='46' cy='78' r='1.1' />
+                  <circle cx='18' cy='120' r='1.4' />
+                  <circle cx='40' cy='164' r='1.1' />
+                  <circle cx='168' cy='32' r='1.4' />
+                  <circle cx='182' cy='84' r='1.6' />
+                  <circle cx='160' cy='132' r='1.1' />
+                  <circle cx='176' cy='168' r='1.4' />
+                </g>
+              </svg>
+              <div className='absolute left-1/2 top-1/2 z-10 h-[55%] w-[55%] -translate-x-1/2 -translate-y-1/2'>
+                <StarAvatar
+                  name={star.name}
+                  github={star.github}
+                  githubId={star.githubId}
+                  className='h-full w-full text-3xl'
+                />
+              </div>
+              <RecognitionBadges labels={portraitLabels} />
             </div>
-            <RecognitionBadges labels={labels.slice(0, MAX_PORTRAIT_BADGES)} />
+            {extraLabels.length > 0 && (
+              <ul className='mt-4 flex max-w-xs flex-wrap justify-center gap-2'>
+                {extraLabels.map((label) => (
+                  <li
+                    key={label}
+                    className='rounded-full bg-primary-100 px-3 py-1 text-sm font-medium text-primary-700 dark:bg-primary-500/20 dark:text-primary-200'
+                  >
+                    {label}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           <div className='text-center md:text-left'>
