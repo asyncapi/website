@@ -1,5 +1,5 @@
 # Development Docker file
-FROM node:18-alpine
+FROM node:20.11.0-alpine
 
 WORKDIR /async
 
