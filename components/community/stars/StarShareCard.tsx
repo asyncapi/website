@@ -1,11 +1,10 @@
-import { ArrowDownTrayIcon } from '@heroicons/react/24/outline';
+import { ArrowDownTrayIcon, ShareIcon } from '@heroicons/react/24/outline';
 import React, { useRef, useState } from 'react';
 
 import type { Star } from '@/types/pages/community/Stars';
 import { getRecognitionLabels, starProfilePath, starsHomePath, starsYearPath, text } from '@/utils/stars';
 
 import IconClipboard from '../../icons/Clipboard';
-import IconLinkedIn from '../../icons/LinkedIn';
 import { downloadStarCard } from './downloadStarCard';
 import RecognitionBadges, { MAX_PORTRAIT_BADGES } from './RecognitionBadges';
 import StarAvatar from './StarAvatar';
@@ -76,6 +75,16 @@ export default function StarShareCard({ star, year }: StarShareCardProps) {
 
     window.open(shareUrl, '_blank', 'noopener,noreferrer');
   };
+
+  const actionClassName = [
+    'flex w-full min-w-0 flex-col items-center justify-center gap-1 rounded-2xl border border-gray-200 bg-white px-2 py-3',
+    'text-center text-xs font-semibold leading-tight text-gray-800 shadow-sm',
+    'hover:border-primary-300 hover:text-primary-600',
+    'disabled:cursor-not-allowed disabled:opacity-60',
+    'sm:flex-row sm:gap-1.5 sm:py-2.5 sm:text-sm',
+    'dark:border-gray-700 dark:bg-dark-card dark:text-gray-100',
+    'dark:hover:border-primary-400 dark:hover:text-primary-300'
+  ].join(' ');
 
   return (
     <div className='mx-auto max-w-3xl px-4 py-12 sm:px-6' data-testid='StarShareCard'>
@@ -165,43 +174,40 @@ export default function StarShareCard({ star, year }: StarShareCardProps) {
         </footer>
       </article>
 
-      <ul className='mx-auto mt-6 flex max-w-md flex-wrap items-center justify-center gap-3'>
-        <li>
-          <button
-            type='button'
-            onClick={shareOnLinkedIn}
-            className='inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-800 shadow-sm hover:border-primary-300 hover:text-primary-600 dark:border-gray-700 dark:bg-dark-card dark:text-gray-100 dark:hover:border-primary-400 dark:hover:text-primary-300'
-          >
-            <IconLinkedIn className='h-4 w-4' />
-            Share on LinkedIn
-          </button>
-        </li>
-        <li>
-          <button
-            type='button'
-            onClick={copyLink}
-            className='inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-800 shadow-sm hover:border-primary-300 hover:text-primary-600 dark:border-gray-700 dark:bg-dark-card dark:text-gray-100 dark:hover:border-primary-400 dark:hover:text-primary-300'
-            data-testid='StarShareCard-copy'
-          >
-            <IconClipboard className='h-4 w-4' />
-            {copied ? 'Copied' : 'Copy link'}
-          </button>
-        </li>
-        <li>
-          <button
-            type='button'
-            onClick={saveCard}
-            disabled={downloading}
-            data-testid='StarShareCard-download'
-            className='inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-800 shadow-sm hover:border-primary-300 hover:text-primary-600 disabled:opacity-60 dark:border-gray-700 dark:bg-dark-card dark:text-gray-100 dark:hover:border-primary-400 dark:hover:text-primary-300'
-          >
-            <ArrowDownTrayIcon className='h-4 w-4' />
-            {downloading ? 'Downloading' : 'Download card'}
-          </button>
-        </li>
-      </ul>
-      <div className='mx-auto max-w-md'>
-        <StarSocialLinks star={star} centered />
+      <div className='mx-auto mt-6 max-w-md'>
+        <ul className='grid grid-cols-3 gap-2'>
+          <li className='min-w-0'>
+            <button type='button' onClick={copyLink} className={actionClassName} data-testid='StarShareCard-copy'>
+              <IconClipboard className='h-4 w-4 shrink-0' />
+              {copied ? 'Copied' : 'Copy link'}
+            </button>
+          </li>
+          <li className='min-w-0'>
+            <button
+              type='button'
+              onClick={shareOnLinkedIn}
+              className={actionClassName}
+              aria-label='Share this card on LinkedIn'
+            >
+              <ShareIcon className='h-4 w-4 shrink-0' />
+              Share
+            </button>
+          </li>
+          <li className='min-w-0'>
+            <button
+              type='button'
+              onClick={saveCard}
+              disabled={downloading}
+              data-testid='StarShareCard-download'
+              className={actionClassName}
+              aria-label={downloading ? 'Saving card' : 'Download card'}
+            >
+              <ArrowDownTrayIcon className='h-4 w-4 shrink-0' />
+              {downloading ? 'Saving' : 'Download'}
+            </button>
+          </li>
+        </ul>
+        <StarSocialLinks star={star} variant='text' />
       </div>
       <p className='mt-6 text-center text-gray-700 dark:text-gray-300'>
         Thank you {firstName} for being an AsyncAPI Star {year}!

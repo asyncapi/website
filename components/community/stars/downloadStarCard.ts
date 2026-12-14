@@ -13,7 +13,7 @@ function freezeAnimations(root: HTMLElement) {
  * @description Puts the glow back in the center of the saved picture.
  */
 function centerGlow(root: HTMLElement) {
-  root.querySelector('[data-star-glow]')?.setAttribute('style', 'transform: translate(-50%, -50%)');
+  root.querySelector<HTMLElement>('[data-star-glow]')?.style.setProperty('transform', 'translate(-50%, -50%)');
 }
 
 /**
@@ -29,62 +29,114 @@ function replaceWithInitials(image: HTMLImageElement) {
 }
 
 /**
- * @description Copies a GitHub photo into the download. If that fails, the file shows initials.
+ * @description GitHub profile photos redirect, and that redirect cannot be copied into the file.
+ * The avatar host can.
  */
-function inlinePortrait(image: HTMLImageElement): Promise<void> {
-  const source = image.currentSrc || image.src;
+function avatarSources(source: string): string[] {
+  const sources = [source];
 
-  if (!source) {
-    return Promise.resolve();
+  try {
+    const url = new URL(source);
+    const login = url.pathname.slice(1).replace(/\.png$/, '');
+
+    if (url.hostname === 'github.com' && login && !login.includes('/')) {
+      sources.push(`https://avatars.githubusercontent.com/${login}`);
+    }
+  } catch {
+    return sources;
   }
 
+  return sources;
+}
+
+/**
+ * @description Loads one photo in a way the saved file is allowed to keep.
+ */
+function loadDrawableImage(source: string): Promise<HTMLImageElement | null> {
   return new Promise((resolve) => {
     const probe = new Image();
 
     probe.crossOrigin = 'anonymous';
-    probe.onload = () => {
-      const canvas = document.createElement('canvas');
-
-      canvas.width = probe.naturalWidth || 1;
-      canvas.height = probe.naturalHeight || 1;
-      canvas.getContext('2d')?.drawImage(probe, 0, 0);
-
-      try {
-        image.setAttribute('src', canvas.toDataURL('image/png'));
-      } catch {
-        replaceWithInitials(image);
-      }
-
-      resolve();
-    };
-    probe.onerror = () => {
-      replaceWithInitials(image);
-      resolve();
-    };
+    probe.onload = () => resolve(probe);
+    probe.onerror = () => resolve(null);
     probe.src = source;
   });
+}
+
+/**
+ * @description Copies a GitHub photo into the download. If that fails, the file shows initials.
+ */
+async function inlinePortrait(image: HTMLImageElement) {
+  const source = image.currentSrc || image.src;
+
+  if (!source || source.startsWith('data:')) {
+    return;
+  }
+
+  const probe = await avatarSources(source).reduce<Promise<HTMLImageElement | null>>(async (previous, candidate) => {
+    const found = await previous;
+
+    return found || loadDrawableImage(candidate);
+  }, Promise.resolve(null));
+
+  if (!probe) {
+    replaceWithInitials(image);
+
+    return;
+  }
+
+  const canvas = document.createElement('canvas');
+
+  canvas.width = probe.naturalWidth || 1;
+  canvas.height = probe.naturalHeight || 1;
+  canvas.getContext('2d')?.drawImage(probe, 0, 0);
+
+  try {
+    image.setAttribute('src', canvas.toDataURL('image/png'));
+  } catch {
+    replaceWithInitials(image);
+  }
+}
+
+/**
+ * @description Builds a copy the browser can paint. A copy parked far off screen saves as a blank file.
+ */
+function placeClone(node: HTMLElement) {
+  const clone = node.cloneNode(true) as HTMLElement;
+
+  clone.setAttribute('aria-hidden', 'true');
+  clone.style.position = 'fixed';
+  clone.style.top = '0';
+  clone.style.left = '0';
+  clone.style.zIndex = '-1';
+  clone.style.margin = '0';
+  clone.style.width = `${node.offsetWidth}px`;
+  clone.style.pointerEvents = 'none';
+  document.body.appendChild(clone);
+
+  return clone;
 }
 
 /**
  * @description Saves a picture of the star card. The live page is not changed.
  */
 export async function downloadStarCard(node: HTMLElement, fileName: string) {
-  const clone = node.cloneNode(true) as HTMLElement;
-
-  clone.setAttribute('aria-hidden', 'true');
-  clone.style.position = 'fixed';
-  clone.style.left = '-10000px';
-  clone.style.top = '0';
-  clone.style.margin = '0';
-  document.body.appendChild(clone);
+  const clone = placeClone(node);
 
   try {
     freezeAnimations(clone);
     centerGlow(clone);
-    await Promise.all([...clone.querySelectorAll('img')].map((image) => inlinePortrait(image)));
+    await Promise.all([...clone.querySelectorAll('img')].map((item) => inlinePortrait(item)));
 
     const { toPng } = await import('html-to-image');
-    const dataUrl = await toPng(clone, { pixelRatio: 2, cacheBust: true, skipFonts: true });
+    const dataUrl = await toPng(clone, {
+      pixelRatio: 2,
+      skipFonts: true,
+      width: clone.offsetWidth,
+      height: clone.offsetHeight,
+      canvasWidth: clone.offsetWidth * 2,
+      canvasHeight: clone.offsetHeight * 2
+    });
     const link = document.createElement('a');
 
     link.href = dataUrl;

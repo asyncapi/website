@@ -3,18 +3,22 @@ import React from 'react';
 import type { Star } from '@/types/pages/community/Stars';
 import { getGithubUrl, getLinkedInUrl, text } from '@/utils/stars';
 
+import IconGithub from '../../icons/Github';
 import IconGithubColor from '../../icons/GithubColor';
+import IconLinkedIn from '../../icons/LinkedIn';
 import IconLinkedInColor from '../../icons/LinkedInColor';
 
 type StarSocialLinksProps = Readonly<{
   star: Star;
   centered?: boolean;
+  variant?: 'pills' | 'text';
 }>;
 
 /**
  * @description GitHub, LinkedIn, and extra links. Omitted entirely when every value is empty.
+ * Text links are for the card page. Pills are for the profile page.
  */
-export default function StarSocialLinks({ star, centered = false }: StarSocialLinksProps) {
+export default function StarSocialLinks({ star, centered = false, variant = 'pills' }: StarSocialLinksProps) {
   const github = text(star.github);
   const githubUrl = getGithubUrl(star.github);
   const linkedInUrl = getLinkedInUrl(star.linkedin);
@@ -31,23 +35,31 @@ export default function StarSocialLinks({ star, centered = false }: StarSocialLi
     'dark:border-gray-700 dark:bg-dark-card dark:text-gray-100',
     'dark:hover:border-primary-400 dark:hover:text-primary-300'
   ].join(' ');
+  const textClass = [
+    'inline-flex items-center gap-1.5 text-sm font-medium text-gray-600 transition-colors',
+    'hover:text-primary-600 dark:text-gray-400 dark:hover:text-primary-300'
+  ].join(' ');
+  const linkClass = variant === 'text' ? textClass : pillClass;
+
+  const listClass =
+    variant === 'text'
+      ? 'mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2'
+      : `mt-6 flex flex-wrap items-center gap-3 ${centered ? 'justify-center' : 'justify-center md:justify-start'}`;
 
   return (
-    <ul
-      className={`mt-6 flex flex-wrap items-center gap-3 ${centered ? 'justify-center' : 'justify-center md:justify-start'}`}
-      data-testid='StarSocialLinks'
-    >
+    <ul className={listClass} data-testid='StarSocialLinks'>
       {githubUrl && (
         <li>
           <a
             href={githubUrl}
             target='_blank'
             rel='noreferrer'
-            className={pillClass}
+            className={linkClass}
             data-testid='StarSocialLinks-github'
+            aria-label={`${star.name} on GitHub`}
           >
-            <IconGithubColor className='h-5 w-5' />
-            <span>@{github}</span>
+            {variant === 'text' ? <IconGithub className='h-4 w-4' /> : <IconGithubColor className='h-5 w-5' />}
+            <span>{variant === 'text' ? 'GitHub' : `@${github}`}</span>
           </a>
         </li>
       )}
@@ -57,17 +69,18 @@ export default function StarSocialLinks({ star, centered = false }: StarSocialLi
             href={linkedInUrl}
             target='_blank'
             rel='noreferrer'
-            className={pillClass}
+            className={linkClass}
             data-testid='StarSocialLinks-linkedin'
+            aria-label={`${star.name} on LinkedIn`}
           >
-            <IconLinkedInColor className='h-5 w-5' />
+            {variant === 'text' ? <IconLinkedIn className='h-4 w-4' /> : <IconLinkedInColor className='h-5 w-5' />}
             <span>LinkedIn</span>
           </a>
         </li>
       )}
       {links.map((link) => (
         <li key={`${link.label}-${link.href}`}>
-          <a href={link.href} target='_blank' rel='noreferrer' className={pillClass}>
+          <a href={link.href} target='_blank' rel='noreferrer' className={linkClass}>
             {link.label}
           </a>
         </li>
