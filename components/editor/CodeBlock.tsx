@@ -1,5 +1,5 @@
 import { CheckIcon } from '@heroicons/react/24/outline';
-import React, { useState } from 'react';
+import React, { useId, useRef, useState } from 'react';
 import Highlight from 'react-syntax-highlighter';
 
 import Caption from '../Caption';
@@ -213,14 +213,49 @@ export default function CodeBlock({
 }: CodeBlockProps): React.ReactNode {
   const [activeBlock, setActiveBlock] = useState<number>(0);
   const [showIsCopied, setShowIsCopied] = useState<boolean>(false);
+  const tabsId = useId();
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   // eslint-disable-next-line no-param-reassign
   codeBlocks = codeBlocks && codeBlocks.length ? codeBlocks : [{ code: children.replace(/\n$/, '') }];
+  const tabCount = codeBlocks.length;
 
   const tabItemsCommonClassNames =
-    'inline-block border-teal-300 py-1 px-2 mx-px cursor-pointer hover:text-teal-300 font-bold';
+    'inline-block border-teal-300 py-1 px-2 mx-px cursor-pointer hover:text-teal-300 font-bold ' +
+    'focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300';
   const tabItemsClassNames = `${tabItemsCommonClassNames} text-gray-300`;
   const tabItemsActiveClassNames = `${tabItemsCommonClassNames} text-teal-300 border-b-2`;
+
+  /**
+   * @description This function moves between the code block tabs with the arrow, Home and End keys.
+   * @param {React.KeyboardEvent<HTMLButtonElement>} event - The keyboard event on a tab.
+   * @param {number} index - The index of the tab that has focus.
+   */
+  function onTabKeyDown(event: React.KeyboardEvent<HTMLButtonElement>, index: number) {
+    const lastIndex = tabCount - 1;
+    let nextIndex: number;
+
+    switch (event.key) {
+      case 'ArrowRight':
+        nextIndex = index === lastIndex ? 0 : index + 1;
+        break;
+      case 'ArrowLeft':
+        nextIndex = index === 0 ? lastIndex : index - 1;
+        break;
+      case 'Home':
+        nextIndex = 0;
+        break;
+      case 'End':
+        nextIndex = lastIndex;
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    setActiveBlock(nextIndex);
+    tabRefs.current[nextIndex]?.focus();
+  }
 
   /**
    * @description This function handles the copy button click event by copying the active code block to the clipboard.
@@ -245,23 +280,36 @@ export default function CodeBlock({
       <div className='h-full max-h-screen'>
         {codeBlocks && codeBlocks.length > 1 && (
           <div className='pb-3 pl-1 pt-0 text-xs'>
-            <nav>
-              <ul>
-                {codeBlocks?.map((block, index) => (
-                  <li
-                    key={index}
-                    className={activeBlock === index ? tabItemsActiveClassNames : tabItemsClassNames}
-                    onClick={() => setActiveBlock(index)}
-                  >
-                    {block.title || block.language}
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <div role='tablist' aria-label='Code examples'>
+              {codeBlocks?.map((block, index) => (
+                <button
+                  key={index}
+                  ref={(element) => {
+                    tabRefs.current[index] = element;
+                  }}
+                  type='button'
+                  role='tab'
+                  id={`${tabsId}-tab-${index}`}
+                  aria-selected={activeBlock === index}
+                  aria-controls={`${tabsId}-panel`}
+                  tabIndex={activeBlock === index ? 0 : -1}
+                  className={activeBlock === index ? tabItemsActiveClassNames : tabItemsClassNames}
+                  onClick={() => setActiveBlock(index)}
+                  onKeyDown={(event) => onTabKeyDown(event, index)}
+                >
+                  {block.title || block.language}
+                </button>
+              ))}
+            </div>
           </div>
         )}
 
-        <div className={`relative overflow-y-auto pr-8 ${highlightClassName}`}>
+        <div
+          className={`relative overflow-y-auto pr-8 ${highlightClassName}`}
+          role={tabCount > 1 ? 'tabpanel' : undefined}
+          id={tabCount > 1 ? `${tabsId}-panel` : undefined}
+          aria-labelledby={tabCount > 1 ? `${tabsId}-tab-${activeBlock}` : undefined}
+        >
           <Highlight
             className={`pb-2 pt-px text-sm font-medium font-ligatures-contextual
               ${showLineNumbers ? 'ml-0' : 'ml-3'} ${textSizeClassName}`}
