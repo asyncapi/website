@@ -1,0 +1,439 @@
+{
+  "years": {
+    "2026": {
+      "title": "Class of 2026",
+      "description": "Community members recognized for their help throughout 2026."
+    }
+  },
+  "stars": [
+    {
+      "id": "aravind-viswanathan",
+      "name": "Aravind Viswanathan",
+      "years": [
+        2026
+      ],
+      "recognitions": [],
+      "githubId": 63249563
+    },
+    {
+      "id": "dakshitha-ratnayake",
+      "name": "Dakshitha Ratnayake",
+      "years": [
+        2026
+      ],
+      "recognitions": [],
+      "githubId": 11885043
+    },
+    {
+      "id": "ivan-garcia",
+      "name": "Ivan Garcia",
+      "years": [
+        2026
+      ],
+      "recognitions": [
+        {
+          "label": "TSC"
+        },
+        {
+          "label": "Ambassador"
+        },
+        {
+          "label": "Maintainer"
+        }
+      ],
+      "github": "ivangsa",
+      "linkedin": "ivangarciasainzaja"
+    },
+    {
+      "id": "daniel-kocot",
+      "name": "Daniel Kocot",
+      "years": [
+        2026
+      ],
+      "recognitions": [
+        {
+          "label": "TSC"
+        },
+        {
+          "label": "Ambassador"
+        }
+      ],
+      "github": "danielkocot",
+      "linkedin": "danielkocot"
+    },
+    {
+      "id": "lukasz-gornicki",
+      "name": "Lukasz Gornicki",
+      "years": [
+        2026
+      ],
+      "recognitions": [
+        {
+          "label": "TSC"
+        },
+        {
+          "label": "Maintainer"
+        }
+      ],
+      "github": "derberg",
+      "linkedin": "lukasz-gornicki-a621914"
+    },
+    {
+      "id": "artur-ciocanu",
+      "name": "Artur Ciocanu",
+      "years": [
+        2026
+      ],
+      "recognitions": [],
+      "githubId": 743192
+    },
+    {
+      "id": "ruchi-pakhle",
+      "name": "Ruchi Pakhle",
+      "years": [
+        2026
+      ],
+      "recognitions": [
+        {
+          "label": "TSC"
+        },
+        {
+          "label": "Maintainer"
+        }
+      ],
+      "github": "Ruchip16"
+    },
+    {
+      "id": "hugo-guerrero",
+      "name": "Hugo Guerrero",
+      "years": [
+        2026
+      ],
+      "recognitions": [
+        {
+          "label": "TSC"
+        },
+        {
+          "label": "Board"
+        },
+        {
+          "label": "Ambassador"
+        }
+      ],
+      "github": "hguerrero",
+      "linkedin": "hugoguerrero"
+    },
+    {
+      "id": "prince-onyeanuna",
+      "name": "Prince Onyeanuna",
+      "years": [
+        2026
+      ],
+      "recognitions": [],
+      "github": "Aahil13"
+    },
+    {
+      "id": "florence-njeri",
+      "name": "Florence Njeri",
+      "years": [
+        2026
+      ],
+      "recognitions": [
+        {
+          "label": "TSC"
+        },
+        {
+          "label": "Maintainer"
+        }
+      ],
+      "github": "Florence-Njeri",
+      "linkedin": "florencenjeri"
+    },
+    {
+      "id": "motunrayo-adeneye",
+      "name": "Motunrayo Adeneye",
+      "years": [
+        2026
+      ],
+      "recognitions": [],
+      "githubId": 67984447
+    },
+    {
+      "id": "azeez-elegbede",
+      "name": "Azeez Elegbede",
+      "years": [
+        2026
+      ],
+      "recognitions": [
+        {
+          "label": "TSC"
+        },
+        {
+          "label": "Maintainer"
+        }
+      ],
+      "github": "AceTheCreator",
+      "linkedin": "acebuild"
+    },
+    {
+      "id": "ashish-padhy",
+      "name": "Ashish Padhy",
+      "years": [
+        2026
+      ],
+      "recognitions": [
+        {
+          "label": "TSC"
+        },
+        {
+          "label": "Maintainer"
+        }
+      ],
+      "github": "Shurtu-gal",
+      "linkedin": "ashish-padhy3023"
+    },
+    {
+      "id": "prince-rajpoot",
+      "name": "Prince Rajpoot",
+      "years": [
+        2026
+      ],
+      "recognitions": [
+        {
+          "label": "TSC"
+        },
+        {
+          "label": "Board"
+        },
+        {
+          "label": "Maintainer"
+        }
+      ],
+      "github": "princerajpoot20",
+      "linkedin": "princerajpoot"
+    },
+    {
+      "id": "ludovic-dussart",
+      "name": "Ludovic Dussart",
+      "years": [
+        2026
+      ],
+      "recognitions": [
+        {
+          "label": "Ambassador"
+        },
+        {
+          "label": "Maintainer"
+        }
+      ],
+      "github": "M3lkior",
+      "linkedin": "ludovic-dussart-846a8063"
+    },
+    {
+      "id": "anthony",
+      "name": "Anthony",
+      "years": [
+        2026
+      ],
+      "recognitions": [
+        {
+          "label": "Maintainer"
+        }
+      ],
+      "github": "bandantonio"
+    },
+    {
+      "id": "ash",
+      "name": "Ash",
+      "years": [
+        2026
+      ],
+      "recognitions": [
+        {
+          "label": "Maintainer"
+        }
+      ],
+      "github": "aeworxet"
+    },
+    {
+      "id": "adi-boghawala",
+      "name": "Adi Boghawala",
+      "years": [
+        2026
+      ],
+      "recognitions": [
+        {
+          "label": "TSC"
+        },
+        {
+          "label": "Maintainer"
+        }
+      ],
+      "github": "Adi-204",
+      "linkedin": "adi-boghawala"
+    },
+    {
+      "id": "aayush-saini",
+      "name": "Aayush Saini",
+      "years": [
+        2026
+      ],
+      "recognitions": [
+        {
+          "label": "TSC"
+        },
+        {
+          "label": "Board"
+        },
+        {
+          "label": "Maintainer"
+        }
+      ],
+      "github": "AayushSaini101",
+      "linkedin": "aayush-saini-0a25931b1"
+    },
+    {
+      "id": "mohammed-mehdi",
+      "name": "Mohammed Mehdi",
+      "years": [
+        2026
+      ],
+      "recognitions": [
+        {
+          "label": "TSC"
+        },
+        {
+          "label": "Maintainer"
+        }
+      ],
+      "github": "catosaurusrex2003",
+      "linkedin": "mohammed-mehdi-a5833b229"
+    },
+    {
+      "id": "tenzin-delek",
+      "name": "Tenzin Delek",
+      "years": [
+        2026
+      ],
+      "recognitions": [
+        {
+          "label": "TSC"
+        },
+        {
+          "label": "Maintainer"
+        }
+      ],
+      "github": "TenzDelek",
+      "linkedin": "tenzdelek"
+    },
+    {
+      "id": "john-fallows",
+      "name": "John Fallows",
+      "years": [
+        2026
+      ],
+      "recognitions": [],
+      "github": "jfallows"
+    },
+    {
+      "id": "frank-kilcommins",
+      "name": "Frank Kilcommins",
+      "years": [
+        2026
+      ],
+      "recognitions": [],
+      "githubId": 15875424
+    },
+    {
+      "id": "ignacio-castillejos",
+      "name": "Ignacio Castillejos",
+      "years": [
+        2026
+      ],
+      "recognitions": [],
+      "githubId": 7246119
+    },
+    {
+      "id": "leonid-lukyanov",
+      "name": "Leonid Lukyanov",
+      "years": [
+        2026
+      ],
+      "recognitions": [],
+      "githubId": 7077439
+    },
+    {
+      "id": "charles-davernas",
+      "name": "Charles d'Avernas",
+      "years": [
+        2026
+      ],
+      "recognitions": [
+        {
+          "label": "TSC"
+        },
+        {
+          "label": "Maintainer"
+        }
+      ],
+      "github": "cdavernas",
+      "linkedin": "charles-d-avernas-40836a13"
+    },
+    {
+      "id": "sameer",
+      "name": "Sameer",
+      "years": [
+        2026
+      ],
+      "recognitions": [],
+      "github": "sammy200-ui"
+    },
+    {
+      "id": "sourya-singh",
+      "name": "Sourya Singh",
+      "years": [
+        2026
+      ],
+      "recognitions": [],
+      "github": "Sourya07"
+    },
+    {
+      "id": "hasitha",
+      "name": "Hasitha",
+      "years": [
+        2026
+      ],
+      "recognitions": [],
+      "github": "hasithasandunlakshan"
+    },
+    {
+      "id": "dulmini-munasinghe",
+      "name": "Dulmini Munasinghe",
+      "years": [
+        2026
+      ],
+      "recognitions": [],
+      "github": "Dasunika0216"
+    },
+    {
+      "id": "v-thulisile-sibanda",
+      "name": "V Thulisile Sibanda",
+      "years": [
+        2026
+      ],
+      "recognitions": [
+        {
+          "label": "TSC"
+        },
+        {
+          "label": "Board"
+        },
+        {
+          "label": "Maintainer"
+        }
+      ],
+      "github": "thulieblack",
+      "linkedin": "v-thulisile-sibanda"
+    }
+  ]
+}
