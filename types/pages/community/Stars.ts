@@ -17,6 +17,12 @@ export interface Star {
   location?: string;
   role?: string;
   bio?: string;
+
+  /** Replaces "Thank you {name} for being an AsyncAPI Star {year}." when set. */
+  thankYou?: string;
+
+  /** Replaces the class description on this person's profile when set. */
+  intro?: string;
   links?: StarLink[];
   recognition?: StarRecognition;
 }

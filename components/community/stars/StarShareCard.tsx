@@ -2,7 +2,14 @@ import { ArrowDownTrayIcon, ShareIcon } from '@heroicons/react/24/outline';
 import React, { useRef, useState } from 'react';
 
 import type { Star } from '@/types/pages/community/Stars';
-import { getRecognitionLabels, starProfilePath, starsHomePath, starsYearPath, text } from '@/utils/stars';
+import {
+  getRecognitionLabels,
+  getStarThankYou,
+  starProfilePath,
+  starsHomePath,
+  starsYearPath,
+  text
+} from '@/utils/stars';
 
 import IconClipboard from '../../icons/Clipboard';
 import { downloadStarCard } from './downloadStarCard';
@@ -24,8 +31,7 @@ export default function StarShareCard({ star, year }: StarShareCardProps) {
   const portraitLabels = labels.slice(0, MAX_PORTRAIT_BADGES);
   const extraLabels = labels.slice(MAX_PORTRAIT_BADGES);
   const github = text(star.github);
-  const nameParts = text(star.name).split(/\s+/).filter(Boolean);
-  const firstName = (nameParts[0]?.length === 1 ? nameParts[1] : nameParts[0]) || star.name;
+  const thankYou = getStarThankYou(star, year);
   const cardRef = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
   const [downloading, setDownloading] = useState(false);
@@ -226,9 +232,7 @@ export default function StarShareCard({ star, year }: StarShareCardProps) {
           </div>
         )}
       </div>
-      <p className='mt-6 text-center text-gray-700 dark:text-gray-300'>
-        Thank you {firstName} for being an AsyncAPI Star {year}!
-      </p>
+      <p className='mt-6 text-center text-gray-700 dark:text-gray-300'>{thankYou}</p>
     </div>
   );
 }

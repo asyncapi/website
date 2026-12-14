@@ -25,7 +25,7 @@ export default function StarProfilePage({ star, year }: StarProfilePageProps) {
       description={`${star.name}, AsyncAPI Star ${year}.`}
       hideBanner
     >
-      <StarProfile star={star} year={year} />
+      <StarProfile star={star} year={year} summary={starsConfig.years[String(year)]?.description} />
     </StarsLayout>
   );
 }

@@ -56,7 +56,7 @@ export default function StarSocialLinks({ star, centered = false, variant = 'pil
             rel='noreferrer'
             className={linkClass}
             data-testid='StarSocialLinks-github'
-            aria-label={`${star.name} on GitHub`}
+            aria-label={variant === 'text' ? `${star.name} on GitHub` : `@${github}`}
           >
             {variant === 'text' ? <IconGithub className='h-4 w-4' /> : <IconGithubColor className='h-5 w-5' />}
             <span>{variant === 'text' ? 'GitHub' : `@${github}`}</span>

@@ -4,7 +4,7 @@ import React from 'react';
 import StarShareCard from '@/components/community/stars/StarShareCard';
 import StarsLayout from '@/components/community/stars/StarsLayout';
 import type { Star, StarsConfig } from '@/types/pages/community/Stars';
-import { findStar } from '@/utils/stars';
+import { findStar, getStarThankYou } from '@/utils/stars';
 
 import starsConfigJson from '../../../../../config/STARS.json';
 
@@ -20,11 +20,7 @@ type StarCardPageProps = Readonly<{
  */
 export default function StarCardPage({ star, year }: StarCardPageProps) {
   return (
-    <StarsLayout
-      title={`${star.name} · AsyncAPI Star ${year}`}
-      description={`Thank you ${star.name} for being an AsyncAPI Star ${year}.`}
-      hideBanner
-    >
+    <StarsLayout title={`${star.name} · AsyncAPI Star ${year}`} description={getStarThankYou(star, year)} hideBanner>
       <StarShareCard star={star} year={year} />
     </StarsLayout>
   );

@@ -98,6 +98,37 @@ export function formatRecognitionLine(labels: string[]): string | null {
 }
 
 /**
+ * @description Name used in the default thank-you line.
+ * A one-letter token is skipped, so "V Thulisile Sibanda" starts at Thulisile.
+ */
+export function getGivenName(name: string): string {
+  const parts = text(name).split(/\s+/).filter(Boolean);
+  const given = parts[0]?.length === 1 ? parts[1] : parts[0];
+
+  return given || text(name);
+}
+
+/**
+ * @description Thank-you line. A non-blank thankYou replaces the default sentence.
+ */
+export function getStarThankYou(star: Pick<Star, 'name' | 'thankYou'>, year: number): string {
+  const custom = text(star.thankYou);
+
+  if (custom) {
+    return custom;
+  }
+
+  return `Thank you ${getGivenName(star.name)} for being an AsyncAPI Star ${year}.`;
+}
+
+/**
+ * @description Line under the thank-you. A non-blank intro replaces the class description.
+ */
+export function getStarIntro(star: Pick<Star, 'intro'>, classDescription?: string | null): string {
+  return text(star.intro) || text(classDescription);
+}
+
+/**
  * @description Recognition labels with blank entries removed.
  */
 export function getRecognitionLabels(star: Pick<Star, 'recognition'>): string[] {

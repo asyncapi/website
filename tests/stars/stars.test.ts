@@ -5,10 +5,13 @@ import {
   formatRecognitionLine,
   formatStarCount,
   getAvatarUrl,
+  getGivenName,
   getInitials,
   getLinkedInUrl,
   getRecognitionLabels,
+  getStarIntro,
   getStarsConfigIssues,
+  getStarThankYou,
   searchStars,
   starsForYear
 } from '../../utils/stars';
@@ -65,6 +68,20 @@ describe('star helpers', () => {
     expect(getLinkedInUrl(undefined)).toBeNull();
     expect(getLinkedInUrl('ada-lovelace')).toBe('https://www.linkedin.com/in/ada-lovelace');
     expect(getLinkedInUrl('https://www.linkedin.com/in/ada')).toBe('https://www.linkedin.com/in/ada');
+  });
+
+  test('uses a custom thank-you and intro, and otherwise the class defaults', () => {
+    expect(getGivenName('V Thulisile Sibanda')).toBe('Thulisile');
+    expect(getStarThankYou(person({ name: 'Prince Rajpoot' }), 2026)).toBe(
+      'Thank you Prince for being an AsyncAPI Star 2026.'
+    );
+    expect(getStarThankYou(person({ thankYou: '  ' }), 2026)).toBe('Thank you Ada for being an AsyncAPI Star 2026.');
+    expect(getStarThankYou(person({ thankYou: 'Thanks for the reviews.' }), 2026)).toBe('Thanks for the reviews.');
+    expect(getStarIntro(person(), 'Community members recognized for their help throughout 2026.')).toBe(
+      'Community members recognized for their help throughout 2026.'
+    );
+    expect(getStarIntro(person({ intro: 'Led the website work.' }), 'Class line')).toBe('Led the website work.');
+    expect(getStarIntro(person({ intro: '   ' }), '')).toBe('');
   });
 
   test('mentions recognitions in one sentence', () => {
