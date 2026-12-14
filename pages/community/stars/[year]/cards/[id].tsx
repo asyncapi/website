@@ -30,7 +30,7 @@ export default function StarCardPage({ star, year }: StarCardPageProps) {
   );
 }
 
-export const getStaticPaths: GetStaticPaths = async () => {
+export const getStaticPaths: GetStaticPaths = () => {
   const paths = starsConfig.stars.flatMap((star) =>
     star.years.map((year) => ({
       params: { year: String(year), id: star.id }
@@ -40,12 +40,12 @@ export const getStaticPaths: GetStaticPaths = async () => {
   return { paths, fallback: false };
 };
 
-export const getStaticProps: GetStaticProps<StarCardPageProps> = async ({ params }) => {
+export const getStaticProps: GetStaticProps<StarCardPageProps> = ({ params }) => {
   const year = Number(params?.year);
   const id = typeof params?.id === 'string' ? params.id : '';
   const star = findStar(starsConfig, id);
 
-  if (!Number.isInteger(year) || !starsConfig.years[String(year)] || !star || !star.years.includes(year)) {
+  if (!Number.isInteger(year) || !starsConfig.years[String(year)] || !star?.years?.includes(year)) {
     return { notFound: true };
   }
 

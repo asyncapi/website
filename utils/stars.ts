@@ -28,7 +28,7 @@ export function getInitials(name: string): string {
     return first.toUpperCase();
   }
 
-  return `${first}${parts[parts.length - 1].charAt(0)}`.toUpperCase();
+  return `${first}${parts.at(-1)?.charAt(0) ?? ''}`.toUpperCase();
 }
 
 /**
@@ -75,6 +75,29 @@ export function getLinkedInUrl(linkedin?: string | null): string | null {
 }
 
 /**
+ * @description One sentence for a short list of recognition labels. Empty lists return null.
+ */
+export function formatRecognitionLine(labels: string[]): string | null {
+  const items = labels.map((label) => text(label)).filter(Boolean);
+
+  if (items.length === 0) {
+    return null;
+  }
+
+  if (items.length === 1) {
+    return `Recognized for ${items[0]}`;
+  }
+
+  if (items.length === 2) {
+    return `Recognized for ${items[0]} and ${items[1]}`;
+  }
+
+  const last = items.at(-1) ?? '';
+
+  return `Recognized for ${items.slice(0, -1).join(', ')}, and ${last}`;
+}
+
+/**
  * @description Recognition labels with blank entries removed.
  */
 export function getRecognitionLabels(star: Pick<Star, 'recognitions'>): string[] {
@@ -90,7 +113,7 @@ export function getRecognitionLabels(star: Pick<Star, 'recognitions'>): string[]
  */
 export function listYears(config: StarsConfig): number[] {
   return Object.keys(config.years)
-    .map((year) => Number(year))
+    .map(Number)
     .filter((year) => Number.isInteger(year))
     .sort((left, right) => right - left);
 }

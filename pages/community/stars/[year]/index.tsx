@@ -27,14 +27,14 @@ export default function StarsYearPage({ year }: StarsYearPageProps) {
   );
 }
 
-export const getStaticPaths: GetStaticPaths = async () => {
+export const getStaticPaths: GetStaticPaths = () => {
   return {
     paths: listYears(starsConfig).map((year) => ({ params: { year: String(year) } })),
     fallback: false
   };
 };
 
-export const getStaticProps: GetStaticProps<StarsYearPageProps> = async ({ params }) => {
+export const getStaticProps: GetStaticProps<StarsYearPageProps> = ({ params }) => {
   const year = Number(params?.year);
 
   if (!Number.isInteger(year) || !starsConfig.years[String(year)]) {

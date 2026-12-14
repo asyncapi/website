@@ -255,10 +255,11 @@ export default function StarsDirectory({ activeYear }: StarsDirectoryProps) {
             className='w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500 dark:border-gray-700 dark:bg-dark-card dark:text-white'
           />
         </div>
-        <div className='flex gap-2' role='group' aria-label='Directory view'>
+        <fieldset className='flex gap-2 border-0 p-0'>
+          <legend className='sr-only'>Directory view</legend>
           <ViewButton label='Grid' pressed={view === 'grid'} onClick={() => setView('grid')} testId='Stars-view-grid' />
           <ViewButton label='List' pressed={view === 'list'} onClick={() => setView('list')} testId='Stars-view-list' />
-        </div>
+        </fieldset>
       </div>
 
       <h2 className='mt-10 font-heading text-2xl font-bold text-gray-900 dark:text-white'>

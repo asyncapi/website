@@ -2,6 +2,7 @@ import starsConfigJson from '../../config/STARS.json';
 import type { Star, StarsConfig } from '../../types/pages/community/Stars';
 import {
   findStar,
+  formatRecognitionLine,
   formatStarCount,
   getAvatarUrl,
   getInitials,
@@ -64,6 +65,13 @@ describe('star helpers', () => {
     expect(getLinkedInUrl(undefined)).toBeNull();
     expect(getLinkedInUrl('ada-lovelace')).toBe('https://www.linkedin.com/in/ada-lovelace');
     expect(getLinkedInUrl('https://www.linkedin.com/in/ada')).toBe('https://www.linkedin.com/in/ada');
+  });
+
+  test('mentions recognitions in one sentence', () => {
+    expect(formatRecognitionLine([])).toBeNull();
+    expect(formatRecognitionLine(['TSC'])).toBe('Recognized for TSC');
+    expect(formatRecognitionLine(['TSC', 'Board'])).toBe('Recognized for TSC and Board');
+    expect(formatRecognitionLine(['TSC', 'Board', 'Maintainer'])).toBe('Recognized for TSC, Board, and Maintainer');
   });
 
   test('drops empty recognition labels', () => {
