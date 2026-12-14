@@ -1,10 +1,12 @@
-import React, { useState } from 'react';
+import { ArrowDownTrayIcon } from '@heroicons/react/24/outline';
+import React, { useRef, useState } from 'react';
 
 import type { Star } from '@/types/pages/community/Stars';
 import { getRecognitionLabels, starProfilePath, starsHomePath, starsYearPath, text } from '@/utils/stars';
 
 import IconClipboard from '../../icons/Clipboard';
 import IconLinkedIn from '../../icons/LinkedIn';
+import { downloadStarCard } from './downloadStarCard';
 import RecognitionBadges, { MAX_PORTRAIT_BADGES } from './RecognitionBadges';
 import StarAvatar from './StarAvatar';
 import StarBreadcrumb from './StarBreadcrumb';
@@ -25,7 +27,9 @@ export default function StarShareCard({ star, year }: StarShareCardProps) {
   const github = text(star.github);
   const nameParts = text(star.name).split(/\s+/).filter(Boolean);
   const firstName = (nameParts[0]?.length === 1 ? nameParts[1] : nameParts[0]) || star.name;
+  const cardRef = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
+  const [downloading, setDownloading] = useState(false);
   const [glow, setGlow] = useState({ x: 0, y: 0 });
 
   const copyLink = async () => {
@@ -53,6 +57,20 @@ export default function StarShareCard({ star, year }: StarShareCardProps) {
     setGlow({ x: 0, y: 0 });
   };
 
+  const saveCard = async () => {
+    if (!cardRef.current || downloading) {
+      return;
+    }
+
+    setDownloading(true);
+
+    try {
+      await downloadStarCard(cardRef.current, `asyncapi-star-${year}-${star.id}.png`);
+    } finally {
+      setDownloading(false);
+    }
+  };
+
   const shareOnLinkedIn = () => {
     const shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`;
 
@@ -72,7 +90,10 @@ export default function StarShareCard({ star, year }: StarShareCardProps) {
         />
       </div>
 
-      <article className='mx-auto max-w-md overflow-hidden rounded-[2rem] border border-gray-200 bg-white shadow-xl dark:border-gray-700 dark:bg-dark-card'>
+      <article
+        ref={cardRef}
+        className='mx-auto max-w-md overflow-hidden rounded-[2rem] border border-gray-200 bg-white shadow-xl dark:border-gray-700 dark:bg-dark-card'
+      >
         <header className='bg-primary-500 px-6 py-6 text-center text-white'>
           <h1 className='font-heading text-3xl font-bold'>{star.name}</h1>
           {github && <p className='mt-1 text-lg text-white/90'>@{github}</p>}
@@ -83,6 +104,7 @@ export default function StarShareCard({ star, year }: StarShareCardProps) {
           onMouseLeave={resetGlow}
         >
           <div
+            data-star-glow
             className='pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 rounded-full bg-primary-300/50 blur-3xl transition-transform duration-200 ease-out motion-reduce:transition-none dark:bg-primary-500/35'
             style={{ transform: `translate(calc(-50% + ${glow.x}px), calc(-50% + ${glow.y}px))` }}
             aria-hidden='true'
@@ -138,6 +160,9 @@ export default function StarShareCard({ star, year }: StarShareCardProps) {
             </ul>
           )}
         </div>
+        <footer className='bg-primary-500 px-6 py-4 text-center text-white'>
+          <p className='font-heading text-2xl font-bold'>AsyncAPI Stars {year}</p>
+        </footer>
       </article>
 
       <ul className='mx-auto mt-6 flex max-w-md flex-wrap items-center justify-center gap-3'>
@@ -160,6 +185,18 @@ export default function StarShareCard({ star, year }: StarShareCardProps) {
           >
             <IconClipboard className='h-4 w-4' />
             {copied ? 'Copied' : 'Copy link'}
+          </button>
+        </li>
+        <li>
+          <button
+            type='button'
+            onClick={saveCard}
+            disabled={downloading}
+            data-testid='StarShareCard-download'
+            className='inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-800 shadow-sm hover:border-primary-300 hover:text-primary-600 disabled:opacity-60 dark:border-gray-700 dark:bg-dark-card dark:text-gray-100 dark:hover:border-primary-400 dark:hover:text-primary-300'
+          >
+            <ArrowDownTrayIcon className='h-4 w-4' />
+            {downloading ? 'Downloading' : 'Download card'}
           </button>
         </li>
       </ul>
