@@ -54,9 +54,6 @@ function EventPostItem({ post, className = '', id }: EventPostItemProps): React.
               {type || 'Online'}
             </span>
           </div>
-          <div className='absolute bottom-4 left-4'>
-            <span className='text-sm font-semibold text-white'>150 attending</span>
-          </div>
         </div>
 
         <div className='flex flex-1 flex-col justify-between p-6'>
