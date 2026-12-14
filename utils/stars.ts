@@ -100,12 +100,14 @@ export function formatRecognitionLine(labels: string[]): string | null {
 /**
  * @description Recognition labels with blank entries removed.
  */
-export function getRecognitionLabels(star: Pick<Star, 'recognitions'>): string[] {
-  if (!Array.isArray(star.recognitions)) {
+export function getRecognitionLabels(star: Pick<Star, 'recognition'>): string[] {
+  const labels = star.recognition?.labels;
+
+  if (!Array.isArray(labels)) {
     return [];
   }
 
-  return star.recognitions.map((item) => text(item?.label)).filter(Boolean);
+  return labels.map((label) => text(label)).filter(Boolean);
 }
 
 /**

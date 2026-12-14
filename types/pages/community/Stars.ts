@@ -4,7 +4,7 @@ export interface StarLink {
 }
 
 export interface StarRecognition {
-  label: string;
+  labels?: string[];
 }
 
 export interface Star {
@@ -18,7 +18,7 @@ export interface Star {
   role?: string;
   bio?: string;
   links?: StarLink[];
-  recognitions?: StarRecognition[];
+  recognition?: StarRecognition;
 }
 
 export interface StarYear {

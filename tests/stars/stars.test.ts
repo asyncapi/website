@@ -75,10 +75,10 @@ describe('star helpers', () => {
   });
 
   test('drops empty recognition labels', () => {
-    expect(getRecognitionLabels(person({ recognitions: [{ label: 'TSC' }, { label: '  ' }] }))).toEqual(['TSC']);
-    expect(getRecognitionLabels(person({ recognitions: [] }))).toEqual([]);
-    expect(getRecognitionLabels(person({ recognitions: undefined }))).toEqual([]);
-    expect(getRecognitionLabels(person({ recognitions: [{ label: '' }] }))).toEqual([]);
+    expect(getRecognitionLabels(person({ recognition: { labels: ['TSC', '  '] } }))).toEqual(['TSC']);
+    expect(getRecognitionLabels(person({ recognition: { labels: [] } }))).toEqual([]);
+    expect(getRecognitionLabels(person({ recognition: undefined }))).toEqual([]);
+    expect(getRecognitionLabels(person({ recognition: { labels: [''] } }))).toEqual([]);
   });
 
   test('finds a star by id and formats the count', () => {
