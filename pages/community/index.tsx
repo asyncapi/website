@@ -10,6 +10,7 @@ import ToolingsShowcase from '../../components/community/ToolingsShowcase';
 import IconArrowRightStroke from '../../components/icons/ArrowRightStroke';
 import IconBadgeCheckmark from '../../components/icons/BadgeCheckmark';
 import IconExternalLink from '../../components/icons/ExternalLink';
+import IconStar from '../../components/icons/Star';
 import GenericLayout from '../../components/layout/GenericLayout';
 import NewsletterSubscribe from '../../components/NewsletterSubscribe';
 import Heading from '../../components/typography/Heading';
@@ -79,6 +80,26 @@ export default function CommunityIndexPage() {
               >
                 <IconArrowRightStroke className='w-5 h-5 mr-2 transform group-hover:translate-x-1 transition-transform' />
                 Learn More
+              </Link>
+            </div>
+
+            <div className='space-y-4'>
+              <Heading
+                level={HeadingLevel.h2}
+                typeStyle={HeadingTypeStyle.lg}
+                className='text-gray-900 dark:text-dark-heading font-bold'
+              >
+                AsyncAPI Stars
+              </Heading>
+              <Paragraph typeStyle={ParagraphTypeStyle.md} className='text-gray-700 dark:text-gray-300'>
+                Recognize community members who helped throughout the year.
+              </Paragraph>
+              <Link
+                href='/community/stars'
+                className='inline-flex items-center px-6 py-3 text-secondary-500 dark:text-secondary-400 border-2 border-secondary-500 dark:border-secondary-400 rounded-lg hover:bg-secondary-500 hover:text-white dark:hover:bg-secondary-500 dark:hover:text-white transition-all font-medium group'
+              >
+                <IconStar className='w-5 h-5 mr-2' />
+                Meet the Stars
               </Link>
             </div>
           </div>
