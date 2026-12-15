@@ -2,7 +2,7 @@
   "years": {
     "2026": {
       "title": "Class of 2026",
-      "description": "Community members recognized for their help throughout 2026."
+      "description": "Community members recognised for their help throughout 2026."
     }
   },
   "stars": [
@@ -12,7 +12,8 @@
       "years": [
         2026
       ],
-      "githubId": 63249563
+      "githubId": 63249563,
+      "linkedin": "aravind-viswanathan-51250013"
     },
     {
       "id": "dakshitha-ratnayake",
@@ -20,7 +21,8 @@
       "years": [
         2026
       ],
-      "githubId": 11885043
+      "githubId": 11885043,
+      "linkedin": "dakshitha-ratnayake-3197181a"
     },
     {
       "id": "ivan-garcia",
@@ -74,7 +76,8 @@
       "years": [
         2026
       ],
-      "githubId": 743192
+      "githubId": 743192,
+      "linkedin": "artur-ciocanu"
     },
     {
       "id": "ruchi-pakhle",
@@ -83,6 +86,7 @@
         2026
       ],
       "github": "Ruchip16",
+      "linkedin": "ruchipakhle",
       "recognition": {
         "labels": [
           "TSC",
@@ -112,7 +116,8 @@
       "years": [
         2026
       ],
-      "github": "Aahil13"
+      "github": "Aahil13",
+      "linkedin": "prince-eze-onyeanuna-607352246"
     },
     {
       "id": "florence-njeri",
@@ -135,7 +140,8 @@
       "years": [
         2026
       ],
-      "githubId": 67984447
+      "githubId": 67984447,
+      "linkedin": "motunrayoadeneye"
     },
     {
       "id": "azeez-elegbede",
@@ -205,6 +211,7 @@
         2026
       ],
       "github": "bandantonio",
+      "likedin": "mister-gold",
       "recognition": {
         "labels": [
           "Maintainer"
@@ -291,15 +298,8 @@
       "years": [
         2026
       ],
-      "github": "jfallows"
-    },
-    {
-      "id": "frank-kilcommins",
-      "name": "Frank Kilcommins",
-      "years": [
-        2026
-      ],
-      "githubId": 15875424
+      "github": "jfallows",
+      "linkedin": "johnfallows"
     },
     {
       "id": "ignacio-castillejos",
@@ -307,7 +307,8 @@
       "years": [
         2026
       ],
-      "githubId": 7246119
+      "githubId": 7246119,
+      "linkedin": "icast7"
     },
     {
       "id": "leonid-lukyanov",
@@ -315,7 +316,8 @@
       "years": [
         2026
       ],
-      "githubId": 7077439
+      "githubId": 7077439,
+      "linkedin": "leonid-lukyanov"
     },
     {
       "id": "charles-davernas",
