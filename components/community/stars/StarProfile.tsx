@@ -63,7 +63,7 @@ export default function StarProfile({ star, year, summary }: StarProfileProps) {
   }
 
   return (
-    <div className='mx-auto max-w-3xl px-4 py-12 sm:px-6' data-testid='StarProfile'>
+    <div className='mx-auto max-w-3xl px-4 pb-12 pt-6 sm:px-6' data-testid='StarProfile'>
       <StarBreadcrumb
         items={[
           { label: 'Stars', href: starsHomePath() },
@@ -72,11 +72,11 @@ export default function StarProfile({ star, year, summary }: StarProfileProps) {
         ]}
       />
 
-      <article className='mt-8 overflow-hidden rounded-[2rem] border border-gray-200 bg-white shadow-xl dark:border-gray-700 dark:bg-dark-card'>
-        <header className='relative z-30 min-h-[6.5rem] bg-primary-500 px-4 py-4 text-white sm:min-h-[7.75rem] sm:px-8 sm:py-5'>
+      <article className='mt-4 overflow-hidden rounded-[2rem] border border-gray-200 bg-white shadow-xl dark:border-gray-700 dark:bg-dark-card'>
+        <header className='relative z-30 flex min-h-[6.5rem] items-center bg-primary-500 px-4 py-3 text-white sm:min-h-[7.75rem] sm:px-8 sm:py-4'>
           <div className='min-w-0 pr-32 sm:pr-40'>
-            <p className='text-sm font-semibold text-white/80'>AsyncAPI Stars</p>
-            <p className='whitespace-nowrap font-heading text-[0.9375rem] font-bold leading-tight min-[360px]:text-lg sm:text-2xl'>
+            <p className='text-sm font-semibold text-white/80 min-[380px]:text-base sm:text-lg'>AsyncAPI Stars</p>
+            <p className='mt-0.5 whitespace-nowrap font-heading text-[0.9375rem] font-bold leading-tight min-[380px]:text-2xl sm:text-3xl'>
               Class of {year}
             </p>
           </div>

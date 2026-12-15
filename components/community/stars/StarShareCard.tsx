@@ -98,8 +98,8 @@ export default function StarShareCard({ star, year }: StarShareCardProps) {
   ].join(' ');
 
   return (
-    <div className='mx-auto max-w-3xl px-4 py-12 sm:px-6' data-testid='StarShareCard'>
-      <div className='mb-8'>
+    <div className='mx-auto max-w-3xl px-4 pb-12 pt-6 sm:px-6' data-testid='StarShareCard'>
+      <div className='mb-4'>
         <StarBreadcrumb
           items={[
             { label: 'Stars', href: starsHomePath() },
