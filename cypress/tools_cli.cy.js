@@ -36,6 +36,7 @@ describe('Tools - CLI', () => {
         cy.contains('[role="tab"]', 'brew').should('have.attr', 'aria-selected', 'true').and('be.focused');
         cy.contains('[role="tab"]', 'npm').should('have.attr', 'tabindex', '-1');
       });
+    cy.get('[role="tabpanel"]').first().should('have.attr', 'tabindex', '0');
     page.verifyElementContainsText('code', 'brew install asyncapi');
   });
 });

@@ -305,10 +305,12 @@ export default function CodeBlock({
         )}
 
         <div
-          className={`relative overflow-y-auto pr-8 ${highlightClassName}`}
+          className={`relative overflow-y-auto pr-8 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset
+            focus-visible:ring-teal-300 ${highlightClassName}`}
           role={tabCount > 1 ? 'tabpanel' : undefined}
           id={tabCount > 1 ? `${tabsId}-panel` : undefined}
           aria-labelledby={tabCount > 1 ? `${tabsId}-tab-${activeBlock}` : undefined}
+          tabIndex={tabCount > 1 ? 0 : undefined}
         >
           <Highlight
             className={`pb-2 pt-px text-sm font-medium font-ligatures-contextual
