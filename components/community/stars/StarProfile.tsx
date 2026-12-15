@@ -16,6 +16,7 @@ import {
 
 import IconGithubColor from '../../icons/GithubColor';
 import IconLinkedInColor from '../../icons/LinkedInColor';
+import CommunityChampionBadge from './CommunityChampionBadge';
 import RecognitionBadges, { MAX_PORTRAIT_BADGES } from './RecognitionBadges';
 import StarAvatar from './StarAvatar';
 import StarBreadcrumb from './StarBreadcrumb';
@@ -51,7 +52,7 @@ export default function StarProfile({ star, year, summary }: StarProfileProps) {
     'dark:hover:border-primary-400 dark:hover:text-primary-300',
     linkCount > 1 ? 'h-full w-full' : 'w-fit'
   ].join(' ');
-  let linkRowClass = 'mt-6 flex flex-wrap items-center justify-center gap-2 md:justify-start';
+  let linkRowClass = 'mt-6 flex flex-wrap items-center justify-start gap-2';
 
   if (linkCount === 2) {
     linkRowClass = 'mt-6 grid grid-cols-2 gap-2';
@@ -124,15 +125,22 @@ export default function StarProfile({ star, year, summary }: StarProfileProps) {
             )}
           </div>
 
-          <div className='text-center md:text-left'>
-            <h1 className='font-heading text-4xl font-bold text-gray-900 dark:text-white'>{star.name}</h1>
-            {github && <p className='mt-2 text-lg text-gray-600 dark:text-gray-300'>@{github}</p>}
-            <Link
-              href={starsYearPath(year)}
-              className='mt-3 inline-flex rounded-full bg-secondary-100 px-3 py-1 text-sm font-medium text-secondary-600 hover:bg-secondary-200 dark:bg-secondary-500/20 dark:text-secondary-200'
-            >
-              Class of {year}
-            </Link>
+          <div className='text-left'>
+            <div className='flex items-center justify-between gap-4'>
+              <div className='min-w-0'>
+                <h1 className='font-heading text-3xl font-bold leading-tight text-gray-900 dark:text-white sm:text-4xl'>
+                  {star.name}
+                </h1>
+                {github && <p className='mt-1 truncate text-lg text-gray-600 dark:text-gray-300'>@{github}</p>}
+                <Link
+                  href={starsYearPath(year)}
+                  className='mt-3 inline-flex rounded-full bg-secondary-100 px-3 py-1 text-sm font-medium text-secondary-600 hover:bg-secondary-200 dark:bg-secondary-500/20 dark:text-secondary-200'
+                >
+                  Class of {year}
+                </Link>
+              </div>
+              <CommunityChampionBadge size='profile' />
+            </div>
             {role && <p className='mt-2 text-lg font-medium text-primary-600 dark:text-primary-400'>{role}</p>}
             {location && <p className='mt-1 text-gray-600 dark:text-gray-400'>{location}</p>}
             <p className='mt-4 text-lg leading-relaxed text-gray-800 dark:text-gray-100'>{thankYou}</p>

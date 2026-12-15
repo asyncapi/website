@@ -12,6 +12,7 @@ import {
 } from '@/utils/stars';
 
 import IconClipboard from '../../icons/Clipboard';
+import CommunityChampionBadge from './CommunityChampionBadge';
 import { downloadStarCard } from './downloadStarCard';
 import RecognitionBadges, { MAX_PORTRAIT_BADGES } from './RecognitionBadges';
 import StarAvatar from './StarAvatar';
@@ -113,9 +114,12 @@ export default function StarShareCard({ star, year }: StarShareCardProps) {
         ref={cardRef}
         className='mx-auto max-w-md overflow-hidden rounded-[2rem] border border-gray-200 bg-white shadow-xl dark:border-gray-700 dark:bg-dark-card'
       >
-        <header className='bg-primary-500 px-6 py-6 text-center text-white'>
-          <h1 className='font-heading text-3xl font-bold'>{star.name}</h1>
-          {github && <p className='mt-1 text-lg text-white/90'>@{github}</p>}
+        <header className='flex items-center justify-between gap-4 bg-primary-500 px-5 py-4 text-left text-white sm:px-6'>
+          <div className='min-w-0'>
+            <h1 className='font-heading text-2xl font-bold leading-tight sm:text-3xl'>{star.name}</h1>
+            {github && <p className='mt-1 truncate text-base text-white/90 sm:text-lg'>@{github}</p>}
+          </div>
+          <CommunityChampionBadge size='card' />
         </header>
         <div
           className='group/portrait relative flex flex-col items-center overflow-hidden bg-gradient-to-b from-primary-50 to-white px-3 py-8 sm:px-6 dark:from-[#24143d] dark:to-dark-card'
