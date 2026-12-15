@@ -136,7 +136,7 @@ export default function StarProfile({ star, year, summary }: StarProfileProps) {
             <h1 className='font-heading text-3xl font-bold leading-tight break-words text-gray-900 dark:text-white sm:text-4xl'>
               {star.name}
             </h1>
-            {github && <p className='mt-2 text-lg text-gray-600 dark:text-gray-300'>@{github}</p>}
+            {github && <p className='mt-2 break-all text-lg text-gray-600 dark:text-gray-300'>@{github}</p>}
             <Link
               href={starsYearPath(year)}
               className='mt-3 inline-flex rounded-full bg-secondary-100 px-3 py-1 text-sm font-medium text-secondary-600 hover:bg-secondary-200 dark:bg-secondary-500/20 dark:text-secondary-200'

@@ -80,7 +80,7 @@ async function inlinePortrait(image: HTMLImageElement) {
   }, Promise.resolve(null));
 
   if (!probe) {
-    if (!image.hasAttribute('data-star-badge')) {
+    if (image.dataset.starBadge === undefined) {
       replaceWithInitials(image);
     }
 
@@ -96,7 +96,7 @@ async function inlinePortrait(image: HTMLImageElement) {
   try {
     image.setAttribute('src', canvas.toDataURL('image/png'));
   } catch {
-    if (!image.hasAttribute('data-star-badge')) {
+    if (image.dataset.starBadge === undefined) {
       replaceWithInitials(image);
     }
   }
