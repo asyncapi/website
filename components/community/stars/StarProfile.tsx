@@ -52,14 +52,14 @@ export default function StarProfile({ star, year, summary }: StarProfileProps) {
     'dark:hover:border-primary-400 dark:hover:text-primary-300',
     linkCount > 1 ? 'h-full w-full' : 'w-fit'
   ].join(' ');
-  let linkRowClass = 'mt-6 flex flex-wrap items-center justify-start gap-2';
+  let linkRowClass = 'mt-3 flex flex-wrap items-center justify-start gap-2';
 
   if (linkCount === 2) {
-    linkRowClass = 'mt-6 grid grid-cols-2 gap-2';
+    linkRowClass = 'mt-3 grid grid-cols-2 gap-2';
   } else if (linkCount === 3) {
-    linkRowClass = 'mt-6 grid grid-cols-3 gap-2';
+    linkRowClass = 'mt-3 grid grid-cols-3 gap-2';
   } else if (linkCount > 3) {
-    linkRowClass = 'mt-6 grid grid-cols-2 gap-2';
+    linkRowClass = 'mt-3 grid grid-cols-2 gap-2';
   }
 
   return (
@@ -73,12 +73,19 @@ export default function StarProfile({ star, year, summary }: StarProfileProps) {
       />
 
       <article className='mt-8 overflow-hidden rounded-[2rem] border border-gray-200 bg-white shadow-xl dark:border-gray-700 dark:bg-dark-card'>
-        <header className='bg-primary-500 px-6 py-5 text-white sm:px-8'>
-          <p className='text-sm font-semibold text-white/80'>AsyncAPI Stars</p>
-          <p className='font-heading text-2xl font-bold'>Class of {year}</p>
+        <header className='relative z-30 min-h-[6.5rem] bg-primary-500 px-4 py-4 text-white sm:min-h-[7.75rem] sm:px-8 sm:py-5'>
+          <div className='min-w-0 pr-32 sm:pr-40'>
+            <p className='text-sm font-semibold text-white/80'>AsyncAPI Stars</p>
+            <p className='whitespace-nowrap font-heading text-[0.9375rem] font-bold leading-tight min-[360px]:text-lg sm:text-2xl'>
+              Class of {year}
+            </p>
+          </div>
+          <div className='absolute right-2 top-2 sm:right-5 sm:top-3'>
+            <CommunityChampionBadge size='profile' />
+          </div>
         </header>
 
-        <div className='grid items-center gap-8 bg-gradient-to-b from-primary-50 to-white px-4 py-8 sm:px-8 md:grid-cols-[18rem_minmax(0,1fr)] dark:from-[#24143d] dark:to-dark-card'>
+        <div className='grid items-start gap-8 bg-gradient-to-b from-primary-50 to-white px-4 pb-4 pt-8 sm:px-8 md:grid-cols-[18rem_minmax(0,1fr)] dark:from-[#24143d] dark:to-dark-card'>
           <div className='mx-auto flex w-full max-w-72 flex-col items-center'>
             <div className='relative w-full' style={{ aspectRatio: '1 / 1' }}>
               <div
@@ -126,24 +133,19 @@ export default function StarProfile({ star, year, summary }: StarProfileProps) {
           </div>
 
           <div className='text-left'>
-            <div className='flex items-center justify-between gap-4'>
-              <div className='min-w-0'>
-                <h1 className='font-heading text-2xl font-bold leading-tight break-words text-gray-900 dark:text-white sm:text-3xl'>
-                  {star.name}
-                </h1>
-                {github && <p className='mt-1 truncate text-lg text-gray-600 dark:text-gray-300'>@{github}</p>}
-                <Link
-                  href={starsYearPath(year)}
-                  className='mt-3 inline-flex rounded-full bg-secondary-100 px-3 py-1 text-sm font-medium text-secondary-600 hover:bg-secondary-200 dark:bg-secondary-500/20 dark:text-secondary-200'
-                >
-                  Class of {year}
-                </Link>
-              </div>
-              <CommunityChampionBadge size='profile' />
-            </div>
+            <h1 className='font-heading text-3xl font-bold leading-tight break-words text-gray-900 dark:text-white sm:text-4xl'>
+              {star.name}
+            </h1>
+            {github && <p className='mt-2 text-lg text-gray-600 dark:text-gray-300'>@{github}</p>}
+            <Link
+              href={starsYearPath(year)}
+              className='mt-3 inline-flex rounded-full bg-secondary-100 px-3 py-1 text-sm font-medium text-secondary-600 hover:bg-secondary-200 dark:bg-secondary-500/20 dark:text-secondary-200'
+            >
+              Class of {year}
+            </Link>
             {role && <p className='mt-2 text-lg font-medium text-primary-600 dark:text-primary-400'>{role}</p>}
             {location && <p className='mt-1 text-gray-600 dark:text-gray-400'>{location}</p>}
-            <p className='mt-4 text-lg leading-relaxed text-gray-800 dark:text-gray-100'>{thankYou}</p>
+            <p className='mt-3 text-lg leading-relaxed text-gray-800 dark:text-gray-100'>{thankYou}</p>
             {intro && <p className='mt-2 leading-relaxed text-gray-600 dark:text-gray-300'>{intro}</p>}
             {bio && <p className='mt-4 leading-relaxed text-gray-700 dark:text-gray-300'>{bio}</p>}
             {linkCount > 0 && (

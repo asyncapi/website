@@ -115,16 +115,16 @@ export default function StarShareCard({ star, year }: StarShareCardProps) {
         className='mx-auto max-w-md overflow-hidden rounded-[2rem] border border-gray-200 bg-white shadow-xl dark:border-gray-700 dark:bg-dark-card'
       >
         <header className='relative z-30 bg-primary-500 px-4 py-3 text-left text-white sm:px-6 sm:py-4'>
-          <div className='min-w-0 pr-[6.25rem] sm:pr-32'>
-            <h1 className='break-words font-heading text-lg font-bold leading-tight sm:text-3xl'>{star.name}</h1>
+          <div className='min-w-0 pr-24 sm:pr-36'>
+            <h1 className='font-heading text-lg font-bold leading-tight sm:text-3xl'>{star.name}</h1>
             {github && <p className='mt-1 truncate text-sm text-white/90 sm:text-lg'>@{github}</p>}
           </div>
-          <div className='absolute right-2 top-2 sm:right-4 sm:top-3'>
+          <div className='absolute right-2 top-1 sm:right-4 sm:top-2'>
             <CommunityChampionBadge size='card' />
           </div>
         </header>
         <div
-          className='group/portrait relative flex flex-col items-center overflow-hidden bg-gradient-to-b from-primary-50 to-white px-3 py-8 sm:px-6 dark:from-[#24143d] dark:to-dark-card'
+          className='group/portrait relative flex flex-col items-center overflow-hidden bg-gradient-to-b from-primary-50 to-white px-3 pb-8 pt-12 sm:px-6 sm:pt-14 dark:from-[#24143d] dark:to-dark-card'
           onMouseMove={moveGlow}
           onMouseLeave={resetGlow}
         >

@@ -13,9 +13,7 @@ type CommunityChampionBadgeProps = Readonly<{
  */
 export default function CommunityChampionBadge({ size }: CommunityChampionBadgeProps) {
   const imageClass =
-    size === 'card'
-      ? 'h-[5.5rem] w-[5.5rem] drop-shadow-lg sm:h-28 sm:w-28'
-      : 'h-20 w-20 drop-shadow-md sm:h-24 sm:w-24';
+    size === 'card' ? 'h-24 w-24 drop-shadow-lg sm:h-32 sm:w-32' : 'h-28 w-28 drop-shadow-md sm:h-32 sm:w-32';
   const focusClass = size === 'card' ? 'focus-visible:outline-white' : 'focus-visible:outline-primary-500';
 
   return (
