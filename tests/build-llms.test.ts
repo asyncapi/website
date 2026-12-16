@@ -422,7 +422,7 @@ describe('generateLlmsFiles', () => {
         rootSectionId: 'guides'
       }
     );
-    posts.blog.push({
+    posts.blog.unshift({
       title: 'Older blog',
       slug: '/blog/older',
       id: 'pages/blog/older.mdx'
@@ -455,11 +455,18 @@ describe('generateLlmsFiles', () => {
 
     const deep = await readFile(join(siteRoot, 'public/docs/concepts/deep.md'), 'utf8');
     const llmsTxt = await readFile(join(siteRoot, 'public/llms.txt'), 'utf8');
+    const sections = llmsTxt.split(/\n(?=## )/);
+    const conceptsSection = sections.find((section) => section.startsWith('## Concepts'));
+    const guidesSection = sections.find((section) => section.startsWith('## Guides'));
+    const helloIdx = llmsTxt.indexOf('[Hello blog]');
+    const olderIdx = llmsTxt.indexOf('[Older blog]');
 
     expect(deep).toContain('Shared fragment note.');
-    expect(llmsTxt).toContain('## Guides');
-    expect(llmsTxt).toContain('[Protocol Deep Dive](https://www.asyncapi.com/docs/concepts/deep.md)');
-    expect(llmsTxt.indexOf('[Hello blog]')).toBeLessThan(llmsTxt.indexOf('[Older blog]'));
+    expect(conceptsSection).toContain('[Protocol Deep Dive](https://www.asyncapi.com/docs/concepts/deep.md)');
+    expect(guidesSection).toContain('[Custom Guide](https://www.asyncapi.com/docs/guides/intro.md)');
+    expect(helloIdx).toBeGreaterThan(-1);
+    expect(olderIdx).toBeGreaterThan(-1);
+    expect(helloIdx).toBeLessThan(olderIdx);
     await expect(readFile(join(siteRoot, 'public/docs/nested/sub/old.md'), 'utf8')).rejects.toThrow();
   });
 
