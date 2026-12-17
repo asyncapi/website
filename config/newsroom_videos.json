@@ -18,15 +18,15 @@
     "videoId": "ZHs4JPCr624"
   },
   {
-    "image_url": "https://i.ytimg.com/vi/HCj1H1JElOE/hqdefault.jpg",
-    "title": "AsyncAPI Docs Meeting, 16:00 UTC Wednesday November 4th 2026",
-    "description": "https://github.com/asyncapi/community/issues/3650.",
-    "videoId": "HCj1H1JElOE"
-  },
-  {
     "image_url": "https://i.ytimg.com/vi/u4WvwzCtkIc/hqdefault.jpg",
     "title": "Stop API Drift: Provision Kafka from AsyncAPI  - Iván García Sainz-Aja",
     "description": "",
     "videoId": "u4WvwzCtkIc"
+  },
+  {
+    "image_url": "https://i.ytimg.com/vi/kR8JVx1NZpQ/hqdefault.jpg",
+    "title": "Beyond the Broker: What Event Gateways Are Really Trying to Solve - Daniel Kocot",
+    "description": "",
+    "videoId": "kR8JVx1NZpQ"
   }
 ]
