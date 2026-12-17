@@ -32,7 +32,7 @@ CodeRabbitAI has a knowledge base feature: it reads guideline files from your re
 
 To fix that, we pulled everything into one file, [AGENTS.md](https://github.com/asyncapi/generator/blob/master/AGENTS.md), and added it to the same configuration, so the agents writing code and the bot reviewing it follow the same rules. It opens with a map of the monorepo, then covers the rules that apply everywhere (tooling versions, linting, commit format, documentation, releases). After that, each package gets its own section describing its role and conventions.
 
-To check whether this worked, we compared two groups of 60 merged pull requests written by people: every pull request opened after [AGENTS.md](https://github.com/asyncapi/generator/blob/master/AGENTS.md) was merged, and the last 60 merged before we changed the bot's configuration. Each review thread CodeRabbitAI opened counts as one suggestion.
+To check whether this worked, we compared two groups of 61 merged pull requests written by people: every pull request opened after [AGENTS.md](https://github.com/asyncapi/generator/blob/master/AGENTS.md) was merged, and the last 61 merged before we changed the bot's configuration. Each review thread CodeRabbitAI opened counts as one suggestion.
 
 | Metric | Before | After |
 |:--|--:|--:|
@@ -67,7 +67,7 @@ Coding agents have made it cheap to open a pull request, and many open source pr
 
 Every new issue gets an `Awaiting Approval` label. If the work makes sense, a core maintainer comments `/approve` and the label changes to `Approved Issue`. If anyone other than a maintainer opens a pull request that links to an unapproved issue, or to no issue at all, it is closed automatically with a comment explaining why. The full flow is in our [issue approval process](https://www.asyncapi.com/docs/tools/generator/contributing#issue-approval-process).
 
-This helps with security too. An unexpected pull request from someone we don't know is closed before a maintainer spends time on it or runs its code. Approval covers the idea and not the code, so every pull request that gets through still needs a full review.
+This helps with security too. If someone we don't know opens a pull request without an approved issue, it is closed before a maintainer spends time on it or runs its code. Approval covers the idea and not the code, so every pull request that gets through still needs a full review.
 
 ## Turning repeated work into skills
 
