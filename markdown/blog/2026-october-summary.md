@@ -11,7 +11,6 @@ authors:
     link: https://www.linkedin.com/in/v-thulisile-sibanda/
     byline: Community Builder and Open Source Fanatic!
 excerpt: 'AsyncAPI community and project updates for October 2026'
-featured: true
 ---
 
 As we near the end of the year, we also take time to reflect on our community goals and consider where we stand, the challenges ahead, and how we can work together to sustain the future of AsyncAPI.
