@@ -14,7 +14,7 @@
           "color": "ededed"
         }
       ],
-      "score": 37.332696537403635
+      "score": 38.76856948114993
     },
     {
       "id": "I_kwDOBW5R_c6VGYzo",
@@ -38,7 +38,7 @@
           "color": "708090"
         }
       ],
-      "score": 26.420062164931807
+      "score": 26.132887576182547
     },
     {
       "id": "I_kwDOFLhIt88AAAABSgjN-g",
@@ -49,18 +49,7 @@
       "resourcePath": "/asyncapi/community/issues/3634",
       "repo": "asyncapi/community",
       "labels": [],
-      "score": 17.517649913704783
-    },
-    {
-      "id": "PR_kwDOCHlHJM7srbNz",
-      "isPR": true,
-      "isAssigned": true,
-      "title": "feat: add slack support to JS Client",
-      "author": "batchu5",
-      "resourcePath": "/asyncapi/generator/pull/2142",
-      "repo": "asyncapi/generator",
-      "labels": [],
-      "score": 14.358729437462937
+      "score": 17.804824502454043
     },
     {
       "id": "PR_kwDOCHlHJM8AAAABSbC_QQ",
@@ -76,34 +65,38 @@
           "color": "708090"
         }
       ],
-      "score": 13.210031082465903
+      "score": 13.78438025996442
     },
     {
-      "id": "PR_kwDOCHlHJM8AAAABNXUvKA",
+      "id": "PR_kwDOB5hCo88AAAABDllZgQ",
       "isPR": true,
       "isAssigned": false,
-      "title": "fix: resolve server variable defaults",
-      "author": "Khush7Chauhan",
-      "resourcePath": "/asyncapi/generator/pull/2312",
-      "repo": "asyncapi/generator",
+      "title": "feat(632): review and actualize AsyncAPI JSON Schemas",
+      "author": "Pakisan",
+      "resourcePath": "/asyncapi/spec-json-schemas/pull/665",
+      "repo": "asyncapi/spec-json-schemas",
       "labels": [],
-      "score": 9.763936017474798
+      "score": 11.48698354997035
     },
     {
-      "id": "I_kwDOCHlHJM61Y1X2",
+      "id": "I_kwDOFLhIt88AAAABmgLtKQ",
       "isPR": false,
-      "isAssigned": true,
-      "title": "explore how to handle `reply` operation in code generation",
-      "author": "derberg",
-      "resourcePath": "/asyncapi/generator/issues/1547",
-      "repo": "asyncapi/generator",
+      "isAssigned": false,
+      "title": "Initial 2027 budget proposal",
+      "author": "princerajpoot20",
+      "resourcePath": "/asyncapi/community/issues/3674",
+      "repo": "asyncapi/community",
       "labels": [
         {
-          "name": "enhancement",
-          "color": "a2eeef"
+          "name": "gitvote",
+          "color": "ededed"
+        },
+        {
+          "name": "gitvote/open",
+          "color": "ededed"
         }
       ],
-      "score": 9.18958683997628
+      "score": 9.476761428725538
     },
     {
       "id": "PR_kwDOCVQpZM8AAAABQ8n3OA",
@@ -117,19 +110,14 @@
       "score": 8.902412251227021
     },
     {
-      "id": "PR_kwDOBW5R_c75L5uF",
+      "id": "PR_kwDOCHlHJM8AAAABSD_pUA",
       "isPR": true,
       "isAssigned": false,
-      "title": "fix: resolve page selection issue in the \"Go to page\" dropdown on desktop",
-      "author": "swarupasaroogumma",
-      "resourcePath": "/asyncapi/website/pull/5678",
-      "repo": "asyncapi/website",
-      "labels": [
-        {
-          "name": "waiting-for-author",
-          "color": "BDDB3C"
-        }
-      ],
+      "title": "ci: detect force-pushes on pull requests",
+      "author": "devxdh",
+      "resourcePath": "/asyncapi/generator/pull/2337",
+      "repo": "asyncapi/generator",
+      "labels": [],
       "score": 8.040888484979245
     },
     {
@@ -150,18 +138,7 @@
           "color": "708090"
         }
       ],
-      "score": 6.89219012998221
-    },
-    {
-      "id": "PR_kwDOCHlHJM8AAAABMw3umw",
-      "isPR": true,
-      "isAssigned": false,
-      "title": "fix: prevent repeated JavaScript connections from leaking sockets",
-      "author": "SHUBHANSHU602",
-      "resourcePath": "/asyncapi/generator/pull/2304",
-      "repo": "asyncapi/generator",
-      "labels": [],
-      "score": 6.605015541232952
+      "score": 7.466539307480728
     },
     {
       "id": "I_kwDODou01c7kI0f6",
@@ -176,6 +153,42 @@
           "name": "enhancement",
           "color": "a2eeef"
         },
+        {
+          "name": "stale",
+          "color": "ededed"
+        }
+      ],
+      "score": 6.317840952483692
+    },
+    {
+      "id": "I_kwDODwv8N88AAAABV0KUkw",
+      "isPR": false,
+      "isAssigned": true,
+      "title": "[FEATURE] Extend Cypress e2e coverage to the rest of the site",
+      "author": "TenzDelek",
+      "resourcePath": "/asyncapi/conference-website/issues/1097",
+      "repo": "asyncapi/conference-website",
+      "labels": [
+        {
+          "name": "enhancement",
+          "color": "a2eeef"
+        },
+        {
+          "name": "microgrant",
+          "color": "708090"
+        }
+      ],
+      "score": 6.317840952483692
+    },
+    {
+      "id": "PR_kwDOCVQpZM6V-39r",
+      "isPR": true,
+      "isAssigned": false,
+      "title": "feat: x-linkedin extension support",
+      "author": "catosaurusrex2003",
+      "resourcePath": "/asyncapi/asyncapi-react/pull/1155",
+      "repo": "asyncapi/asyncapi-react",
+      "labels": [
         {
           "name": "stale",
           "color": "ededed"
