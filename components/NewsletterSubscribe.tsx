@@ -64,14 +64,15 @@ export default function NewsletterSubscribe({
       setName('');
       setEmail('');
     }
-    setTimeout(() => {
-      setStatus(FormStatus.NORMAL);
-    }, 10000);
+  };
+
+  const resetForm = () => {
+    setStatus(FormStatus.NORMAL);
   };
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    setStatus(FormStatus.LOADING);
     event.preventDefault();
+    setStatus(FormStatus.LOADING);
     const data = {
       name,
       email,
@@ -108,6 +109,7 @@ export default function NewsletterSubscribe({
         <Paragraph className='mb-8' textColor={paragraphTextColor}>
           {ready ? t('subtitle') : subtitle}
         </Paragraph>
+        <Button type={ButtonType.BUTTON} text={ready ? t('subscribeAgainBtn') : 'Subscribe again'} onClick={resetForm} />
       </div>
     );
   }
@@ -124,6 +126,7 @@ export default function NewsletterSubscribe({
             {ready ? t('errorLinkText') : 'here'}
           </TextLink>
         </Paragraph>
+        <Button type={ButtonType.BUTTON} text={ready ? t('tryAgainBtn') : 'Try again'} onClick={resetForm} />
       </div>
     );
   }
