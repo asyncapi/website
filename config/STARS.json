@@ -385,6 +385,37 @@
           "Maintainer"
         ]
       }
+    },
+    {
+      "id": "aishat-muibudeen",
+      "name": "Aishat Muibudeen",
+      "years": [
+        2026
+      ],
+      "github": "Mayaleeeee",
+      "linkedin": "aishatmuibudeen",
+      "recognition": {
+        "labels": [
+          "TSC",
+          "Board",
+          "Maintainer"
+        ]
+      }
+    },
+    {
+      "id": "pavel-bodiachevskii",
+      "name": "Pavel Bodiachevskii",
+      "years": [
+        2026
+      ],
+      "github": "Pakisan",
+      "linkedin": "pavel-bo",
+      "recognition": {
+        "labels": [
+          "TSC",
+          "Maintainer"
+        ]
+      }
     }
   ]
 }
