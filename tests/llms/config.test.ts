@@ -17,6 +17,7 @@ describe('llms classification', () => {
   });
 
   it('skips explorer and v2 stub pages from llms-full.txt', () => {
+    expect(isSkippedFromFull(undefined)).toBe(true);
     expect(isSkippedFromFull('/docs/reference/specification/v3.1.0-explorer')).toBe(true);
     expect(isSkippedFromFull('/docs/reference/specification/v2.x')).toBe(true);
     expect(isSkippedFromFull('/docs/concepts/protocol')).toBe(false);
@@ -26,6 +27,7 @@ describe('llms classification', () => {
     expect(isOlderSpecificationPage(LATEST_SPEC_SLUG)).toBe(false);
     expect(isOlderSpecificationPage('/docs/reference/specification/v3.0.0')).toBe(true);
     expect(isOlderSpecificationPage('/docs/reference/specification')).toBe(false);
+    expect(isOlderSpecificationPage('/docs/reference/specification/')).toBe(false);
   });
 
   it('reads the latest spec slug from the HTML latest redirect', () => {
@@ -63,6 +65,9 @@ describe('llms classification', () => {
 
     expect(replaceLatestMarkdownRedirect(redirects, '/docs/reference/specification/v9.9.9')).toContain(
       '/docs/reference/specification/latest.md /docs/reference/specification/v9.9.9.md 302!'
+    );
+    expect(replaceLatestMarkdownRedirect('plain text without end marker', '/docs/reference/specification/v9.9.9')).toBe(
+      'plain text without end marker'
     );
   });
 
