@@ -22,7 +22,7 @@ In particular, Glee allows users to create WebSocket servers, which necessitates
 
 ## 2) [Automate listing of members of technical steering committee: Community](https://github.com/asyncapi/community) ✅
 
-Our [open governance model](https://github.com/asyncapi/.github/blob/master/CHARTER.md) introduces a TSC that consists of all the CODEOWNERS that want to use their right to have a vote in TSC decisions making process. We need a bot/GitHub action that will read VOTERS files from all repos, maintain a single list, and put it on the website.
+Our [open governance model](https://www.asyncapi.com/docs/community/020-governance-and-policies/CHARTER) introduces a TSC that consists of all the CODEOWNERS that want to use their right to have a vote in TSC decisions making process. We need a bot/GitHub action that will read VOTERS files from all repos, maintain a single list, and put it on the website.
 
 **Key Features:**
 - GitHub action that reacts on any push to master and checks if voters file was edited
