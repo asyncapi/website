@@ -8,6 +8,20 @@ import remarkGfm from 'remark-gfm';
 import withMDX from '@next/mdx';
 
 /**
+ * Exposes the metastring of fenced code blocks (for example `{1,3-5}` in ```yaml {1,3-5}) to the `code` component.
+ */
+function rehypeCodeMeta() {
+  const visit = (node) => {
+    if (node.type === 'element' && node.tagName === 'code' && node.data?.meta) {
+      node.properties.metastring = node.data.meta;
+    }
+    node.children?.forEach(visit);
+  };
+
+  return visit;
+}
+
+/**
  * @type {import('next').NextConfig}
  */
 const nextConfig = {
@@ -31,7 +45,7 @@ const mdxConfig = withMDX({
   providerImportSource: "@mdx-js/react",
   options: {
     remarkPlugins: [frontmatter, gemoji, headingId, slug, images, a11yEmoji, remarkGfm],
-    rehypePlugins: []
+    rehypePlugins: [rehypeCodeMeta]
   }
 });
 
