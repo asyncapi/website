@@ -1,7 +1,6 @@
 import HomePage from './pages/homepage';
 import TSCPage from './pages/tscpage';
 import tscBoardMembers from '../config/TSC_BOARD_MEMBERS.json';
-import ambesdorsList from '../config/AMBASSADORS_MEMBERS.json';
 
 let homePage;
 let tscPage;
@@ -13,15 +12,15 @@ const activeTscMembers = tscBoardMembers
     name: member.name || member.github,
   }));
   
-  const ambassadorHandles = new Set(ambesdorsList.map((a)=>a.github?.toLowerCase()));
 
-const ambassadorTscMembers = activeTscMembers.filter((member) =>
-  ambassadorHandles.has(member.github?.toLowerCase())
+const ambassadorTscMembers = activeTscMembers.filter(
+  (member) => Array.isArray(member.contributions)
 );
 
 const nonAmbassadorTscMember = activeTscMembers.find(
-  (member) => !ambassadorHandles.has(member.github?.toLowerCase())
+  (member) => !Array.isArray(member.contributions)
 );
+
 
 beforeEach(() => {
   homePage = new HomePage();
@@ -113,22 +112,23 @@ describe('TSC Page', () => {
       });
   });
 
-  it('verifies Show less button collapses repos back to default', () => {
+   it('verifies Show less button collapses repos back to default', () => {
     const memberWithMoreRepos = activeTscMembers.find(
       (member) => Array.isArray(member.repos) && member.repos.length > 2
     );
 
     tscPage.expandRepos(memberWithMoreRepos.name);
-    tscPage.collapseRepos(memberWithMoreRepos.name);
 
     cy.contains('h3', memberWithMoreRepos.name)
       .closest('[class*="rounded-xl"]')
       .within(() => {
+        cy.get('[data-testid="repo-collapse-button"]').should('be.visible').click();
         cy.get('[data-testid="repo-pill"]').should('have.length', 2);
         cy.get('[data-testid="repo-expand-button"]').should('be.visible');
         cy.get('[data-testid="repo-collapse-button"]').should('not.exist');
       });
   });
+
 
 
   it('verifies ambassador badge is shown for TSC members who are also Ambassadors', () => {
