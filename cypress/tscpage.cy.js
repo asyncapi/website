@@ -148,5 +148,4 @@ describe('TSC Page', () => {
 
     tscPage.clearFilter();
   });
-
 });
