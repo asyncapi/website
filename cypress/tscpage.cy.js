@@ -1,8 +1,27 @@
 import HomePage from './pages/homepage';
 import TSCPage from './pages/tscpage';
+import tscBoardMembers from '../config/TSC_BOARD_MEMBERS.json';
+import ambesdorsList from '../config/AMBASSADORS_MEMBERS.json';
 
 let homePage;
 let tscPage;
+
+const activeTscMembers = tscBoardMembers
+  .filter((member) => Boolean(member.isTscMember))
+  .map((member) => ({
+    ...member,
+    name: member.name || member.github,
+  }));
+  
+  const ambassadorHandles = new Set(ambesdorsList.map((a)=>a.github?.toLowerCase()));
+
+const ambassadorTscMembers = activeTscMembers.filter((member) =>
+  ambassadorHandles.has(member.github?.toLowerCase())
+);
+
+const nonAmbassadorTscMember = activeTscMembers.find(
+  (member) => !ambassadorHandles.has(member.github?.toLowerCase())
+);
 
 beforeEach(() => {
   homePage = new HomePage();
@@ -50,63 +69,59 @@ describe('TSC Page', () => {
   });
 
   it('verifies social links for selected TSC members', () => {
-    const tscMembers = [
-      {
-        name: 'Aishat Muibudeen',
-        links: {
-          GitHub: 'https://www.github.com/Mayaleeeee',
-          Twitter: 'https://www.twitter.com/maya_ux_ui',
-          Linkedin: 'https://www.linkedin.com/in/aishatmuibudeen'
-        }
+    const selectedMembers = activeTscMembers.slice(0, 3).map((member) => ({
+      name: member.name,
+      links: {
+        GitHub: member.github ? 'https://www.github.com/' + member.github : undefined,
+        Twitter: member.twitter ? 'https://www.twitter.com/' + member.twitter : undefined,
+        Linkedin: member.linkedin ? 'https://www.linkedin.com/in/' + member.linkedin : undefined,
       },
-      {
-        name: 'Akshat Nema',
-        links: {
-          GitHub: 'https://www.github.com/akshatnema',
-          Twitter: 'https://www.twitter.com/AksNema',
-          Linkedin: 'https://www.linkedin.com/in/akshat-nema'
-        }
-      },
-      {
-        name: 'Lukasz Gornicki',
-        links: {
-          GitHub: 'https://www.github.com/derberg',
-          Twitter: 'https://www.twitter.com/derberq',
-          Linkedin: 'https://www.linkedin.com/in/lukasz-gornicki-a621914'
-        }
-      }
-    ];
+    }));
 
-    tscMembers.forEach(({ name, links }) => {
+
+    selectedMembers.forEach(({ name, links }) => {
       tscPage.verifyTSCMemberSocialLinks(name, links);
     });
   });
 
+
   it('verifies repo pills are clickable links to the correct GitHub repository', () => {
-    // Aishat Muibudeen maintains the "website" repo — verify the pill is an <a> with the correct href
-    tscPage.verifyRepoPillIsLink('Aishat Muibudeen', 'website');
-    tscPage.verifyRepoPillIsLink('Aishat Muibudeen', 'conference-website');
+    const memberWithRepos = activeTscMembers.find(
+      (member) => Array.isArray(member.repos) && member.repos.length > 0
+    );
+
+    memberWithRepos.repos.slice(0, 2).forEach((repo) => {
+      tscPage.verifyRepoPillIsLink(memberWithRepos.name, repo);
+    });
     cy.get('[data-testid="repo-pill"]').should('exist');
   });
 
-  it('verifies +N button expands all remaining repos inline', () => {
-    // Aishat Muibudeen has 3 repos; 2 are shown by default and 1 is hidden behind the +1 button
-    tscPage.expandRepos('Aishat Muibudeen');
 
-    cy.contains('h3', 'Aishat Muibudeen')
+  it('verifies +N button expands all remaining repos inline', () => {
+    const memberWithMoreRepos = activeTscMembers.find(
+      (member) => Array.isArray(member.repos) && member.repos.length > 2
+    );
+
+    tscPage.expandRepos(memberWithMoreRepos.name);
+
+    cy.contains('h3', memberWithMoreRepos.name)
       .closest('[class*="rounded-xl"]')
       .within(() => {
-        cy.get('[data-testid="repo-pill"]').should('have.length', 3);
+        cy.get('[data-testid="repo-pill"]').should('have.length', memberWithMoreRepos.repos.length);
         cy.get('[data-testid="repo-expand-button"]').should('not.exist');
         cy.get('[data-testid="repo-collapse-button"]').should('be.visible');
       });
   });
 
   it('verifies Show less button collapses repos back to default', () => {
-    tscPage.expandRepos('Aishat Muibudeen');
-    tscPage.collapseRepos('Aishat Muibudeen');
+    const memberWithMoreRepos = activeTscMembers.find(
+      (member) => Array.isArray(member.repos) && member.repos.length > 2
+    );
 
-    cy.contains('h3', 'Aishat Muibudeen')
+    tscPage.expandRepos(memberWithMoreRepos.name);
+    tscPage.collapseRepos(memberWithMoreRepos.name);
+
+    cy.contains('h3', memberWithMoreRepos.name)
       .closest('[class*="rounded-xl"]')
       .within(() => {
         cy.get('[data-testid="repo-pill"]').should('have.length', 2);
@@ -115,29 +130,23 @@ describe('TSC Page', () => {
       });
   });
 
-  it('verifies ambassador badge is shown for TSC members who are also Ambassadors', () => {
-    const ambassadorTscMembers = [
-      { name: 'Daniel Kocot', github: 'danielkocot' },
-      { name: 'Ivan Garcia Sainz-Aja', github: 'ivangsa' },
-    ];
 
-    ambassadorTscMembers.forEach(({ name, github }) => {
+  it('verifies ambassador badge is shown for TSC members who are also Ambassadors', () => {
+    ambassadorTscMembers.slice(0, 2).forEach(({ name, github }) => {
       tscPage.verifyAmbassadorBadge(name, github);
     });
 
-    cy.get('input[aria-label="Search TSC members"]').clear().type('Daniel Kocot');
+    cy.get('input[aria-label="Search TSC members"]').clear().type(ambassadorTscMembers[0].name);
     cy.get('[data-testid="ambassador-badge"]').should('be.visible');
   });
 
   it('verifies ambassador filter shows only TSC members who are also Ambassadors', () => {
     tscPage.filterByAmbassador();
 
-    // Known ambassador+TSC member must be visible after filtering
-    cy.contains('h3', 'Daniel Kocot').should('be.visible');
-
-    // Non-ambassador TSC member must not be visible after filtering
-    cy.contains('h3', 'Akshat Nema').should('not.exist');
+    cy.contains('h3', ambassadorTscMembers[0].name).should('be.visible');
+    cy.contains('h3', nonAmbassadorTscMember.name).should('not.exist');
 
     tscPage.clearFilter();
   });
+
 });
