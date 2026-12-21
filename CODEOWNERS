@@ -8,11 +8,11 @@
 * @derberg @akshatnema @anshgoyalevil @sambhavgupta0705 @princerajpoot20 @mayaleeeee @asyncapi-bot-eve
 
 # All .md files
-*.md @thulieblack @TRohit20 @asyncapi-bot-eve @anshgoyalevil @princerajpoot20 @bandantonio
+*.md @thulieblack @TRohit20 @asyncapi-bot-eve @anshgoyalevil @princerajpoot20 @bandantonio @Aahil13
 
-markdown/blog/*.md @thulieblack @TRohit20 @anshgoyalevil @princerajpoot20 @bandantonio
-markdown/community/*.md @thulieblack @bandantonio @TRohit20 @anshgoyalevil @princerajpoot20
+markdown/blog/*.md @thulieblack @TRohit20 @anshgoyalevil @princerajpoot20 @bandantonio @Aahil13
+markdown/community/*.md @thulieblack @bandantonio @TRohit20 @anshgoyalevil @princerajpoot20 @Aahil13
 
-README.md @thulieblack @derberg @akshatnema @mayaleeeee @TRohit20 @asyncapi-bot-eve @anshgoyalevil @princerajpoot20 @bandantonio
+README.md @thulieblack @derberg @akshatnema @mayaleeeee @TRohit20 @asyncapi-bot-eve @anshgoyalevil @princerajpoot20 @bandantonio @Aahil13
 #docTriagers: CBID2 
 #codeTriagers: 
