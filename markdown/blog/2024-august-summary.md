@@ -18,13 +18,13 @@ The summer holidays are almost over, but the community hasn't slowed down. We've
 We're excited to welcome [HDI Global](https://www.hdi.global/) as our first end-user non-software vendor company as our Silver Sponsor. We're grateful to [Manuel Ottlik](https://www.linkedin.com/in/manuelottlik) for helping us secure this sponsorship.
 
 <a href='https://www.hdi.global/' target='_blank'>
-<img src='/img/sponsors/hdi_logo.png' alt='hdiglobal' width='500px' />
+<img src='/img/posts/sponsors/hdi_logo.png' alt='hdiglobal' width='500px' />
 </a>
 
 Additionally, we'd like to welcome [Route4Me](https://www.route4me.com/) as our Silver Sponsor for the initiative. We're thankful for their support.
 
 <a href='https://www.route4me.com/' target='_blank'>
-<img src='/img/sponsors/route4me_logo.png' alt='route4me' width='500px' />
+<img src='/img/posts/sponsors/route4me_logo.png' alt='route4me' width='500px' />
 </a>
 
 Finally, we've received the transfers from [Postman](https://www.postman.com/). As promised, they've elevated their support from Gold to Platinum level and become a Platinum sponsor for the [AsyncAPI Conf on Tour](https://conference.asyncapi.com/). They've also allocated an extra $10,000 to further initiatives within the AsyncAPI ecosystem.
