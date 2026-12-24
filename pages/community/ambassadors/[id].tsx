@@ -121,22 +121,32 @@ export default function Index({ contributor }: IndexProps) {
       </Heading>
       <div className='mt-10 grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3'>
         {contributor.contributions.map((contribution) => {
+          const content = (
+            <div className='flex h-full flex-col justify-between'>
+              <Heading typeStyle={HeadingTypeStyle.bodyLg}>{contribution.title}</Heading>
+              <div className='mt-4 flex justify-between'>
+                <div> {contribution.type}</div>{' '}
+                <div>
+                  {contribution.date.month}-{contribution.date.year}
+                </div>
+              </div>
+            </div>
+          );
+
           return (
             <div
               key={contribution.title}
-              className='mt-5 rounded-lg border p-5 text-gray-600 hover:border-primary-600 hover:text-pink-600'
+              className={`mt-5 rounded-lg border p-5 text-gray-600 ${
+                contribution.link ? 'hover:border-primary-600 hover:text-pink-600' : ''
+              }`}
             >
-              <a key={contribution.title} href={contribution.link} target='_blank' rel='noreferrer'>
-                <div className='flex h-full flex-col justify-between'>
-                  <Heading typeStyle={HeadingTypeStyle.bodyLg}>{contribution.title}</Heading>
-                  <div className='mt-4 flex justify-between'>
-                    <div> {contribution.type}</div>{' '}
-                    <div>
-                      {contribution.date.month}-{contribution.date.year}
-                    </div>
-                  </div>
-                </div>
-              </a>
+              {contribution.link ? (
+                <a href={contribution.link} target='_blank' rel='noreferrer'>
+                  {content}
+                </a>
+              ) : (
+                content
+              )}
             </div>
           );
         })}
