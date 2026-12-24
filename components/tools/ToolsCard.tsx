@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 
 import type { ToolData, VisibleDataListType } from '@/types/components/tools/ToolDataType';
 import { HeadingTypeStyle } from '@/types/typography/Heading';
@@ -27,12 +27,18 @@ export default function ToolsCard({ toolData }: ToolsCardProp) {
   const descriptionRef = useRef<HTMLDivElement>(null);
 
   // Decide whether to show full description or not in the card based on
-  // the number of lines occupied by the description.
-  useEffect(() => {
-    if (descriptionRef.current) {
-      setIsTruncated(descriptionRef.current?.scrollHeight! > descriptionRef.current?.clientHeight!);
+  // the number of lines occupied by the description. This is checked on hover, because
+  // filters, font loading and window resizing can change it after the card is mounted.
+  const handleDescriptionHover = () => {
+    const element = descriptionRef.current;
+    const truncated = element !== null && element.scrollHeight > element.clientHeight;
+
+    setIsTruncated(truncated);
+
+    if (truncated) {
+      setTimeout(() => setShowDescription(true), 500);
     }
-  }, []);
+  };
 
   let onGit = false;
 
@@ -89,18 +95,8 @@ export default function ToolsCard({ toolData }: ToolsCardProp) {
           </div>
           <div className='relative'>
             <Paragraph typeStyle={ParagraphTypeStyle.sm} className='dark:text-gray-300'>
-              <span
-                className={`w-full ${isTruncated ? 'cursor-pointer' : ''}`}
-                onMouseEnter={() =>
-                  setTimeout(() => {
-                    if (isTruncated) setShowDescription(true);
-                  }, 500)
-                }
-              >
-                <span
-                  ref={descriptionRef}
-                  className={`line-clamp-3 ${isTruncated && 'after:ml-1 after:content-["..."]'}`}
-                >
+              <span className={`w-full ${isTruncated ? 'cursor-pointer' : ''}`} onMouseEnter={handleDescriptionHover}>
+                <span ref={descriptionRef} className='line-clamp-3'>
                   {toolData.description}
                 </span>
               </span>
