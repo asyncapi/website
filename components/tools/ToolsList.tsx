@@ -40,7 +40,10 @@ export default function ToolsList({ toolsListData }: ToolsListProp) {
               <div className='flex grid-cols-3 flex-col gap-8 lg:grid'>
                 {toolsListData[categoryName].toolsList.map((tool, toolIndex) => (
                   // The key identifies the tool, so a filtered list does not reuse the state of another tool's card.
-                  <ToolsCard key={`${tool.title}-${tool.links?.repoUrl}-${toolIndex}`} toolData={tool} />
+                  <ToolsCard
+                    key={`${tool.title}-${tool.links?.repoUrl}-${tool.description}-${toolIndex}`}
+                    toolData={tool}
+                  />
                 ))}
               </div>
             </div>
