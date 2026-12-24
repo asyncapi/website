@@ -25,6 +25,7 @@ export default function ToolsCard({ toolData }: ToolsCardProp) {
   const [isTruncated, setIsTruncated] = useState<boolean>(false);
   const [readMore, setReadMore] = useState<boolean>(false);
   const descriptionRef = useRef<HTMLDivElement>(null);
+  const descriptionTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   // Decide whether to show full description or not in the card based on
   // the number of lines occupied by the description. This is checked on hover, because
@@ -36,9 +37,12 @@ export default function ToolsCard({ toolData }: ToolsCardProp) {
     setIsTruncated(truncated);
 
     if (truncated) {
-      setTimeout(() => setShowDescription(true), 500);
+      descriptionTimer.current = setTimeout(() => setShowDescription(true), 500);
     }
   };
+
+  // Do not open the popup if the user leaves the description before the delay is over.
+  const handleDescriptionLeave = () => clearTimeout(descriptionTimer.current);
 
   let onGit = false;
 
@@ -95,7 +99,11 @@ export default function ToolsCard({ toolData }: ToolsCardProp) {
           </div>
           <div className='relative'>
             <Paragraph typeStyle={ParagraphTypeStyle.sm} className='dark:text-gray-300'>
-              <span className={`w-full ${isTruncated ? 'cursor-pointer' : ''}`} onMouseEnter={handleDescriptionHover}>
+              <span
+                className={`w-full ${isTruncated ? 'cursor-pointer' : ''}`}
+                onMouseEnter={handleDescriptionHover}
+                onMouseLeave={handleDescriptionLeave}
+              >
                 <span ref={descriptionRef} className='line-clamp-3'>
                   {toolData.description}
                 </span>
