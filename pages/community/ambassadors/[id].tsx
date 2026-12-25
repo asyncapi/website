@@ -135,7 +135,7 @@ export default function Index({ contributor }: IndexProps) {
 
           return (
             <div
-              key={contribution.title}
+              key={`${contribution.title}-${contribution.type}-${contribution.date.month}-${contribution.date.year}`}
               className={`mt-5 rounded-lg border p-5 text-gray-600 ${
                 contribution.link ? 'hover:border-primary-600 hover:text-pink-600' : ''
               }`}
