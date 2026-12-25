@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 import type { ToolData, VisibleDataListType } from '@/types/components/tools/ToolDataType';
 import { HeadingTypeStyle } from '@/types/typography/Heading';
@@ -24,13 +24,15 @@ export default function ToolsCard({ toolData }: ToolsCardProp) {
   const [showDescription, setShowDescription] = useState<boolean>(false);
   const [isTruncated, setIsTruncated] = useState<boolean>(false);
   const [readMore, setReadMore] = useState<boolean>(false);
-  const descriptionRef = useRef<HTMLDivElement>(null);
+  const descriptionRef = useRef<HTMLSpanElement>(null);
   const descriptionTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   // Decide whether to show full description or not in the card based on
   // the number of lines occupied by the description. This is checked on hover, because
   // filters, font loading and window resizing can change it after the card is mounted.
   const handleDescriptionHover = () => {
+    clearTimeout(descriptionTimer.current);
+
     const element = descriptionRef.current;
     const truncated = element !== null && element.scrollHeight > element.clientHeight;
 
@@ -43,6 +45,9 @@ export default function ToolsCard({ toolData }: ToolsCardProp) {
 
   // Do not open the popup if the user leaves the description before the delay is over.
   const handleDescriptionLeave = () => clearTimeout(descriptionTimer.current);
+
+  // Cancel the pending popup if the card is removed, for example by a filter.
+  useEffect(() => () => clearTimeout(descriptionTimer.current), []);
 
   let onGit = false;
 
