@@ -138,4 +138,22 @@ Hello <Text content="world" /> there.
     expect(result).not.toContain('import OpenAPIComparison');
     expect(result).toContain('Hello  there.');
   });
+
+  it('keeps a single title heading when the source uses CRLF line endings', () => {
+    const source =
+      '---\r\ntitle: Hello world\r\ndescription: Desc line\r\n---\r\n\r\n# Hello world\r\n\r\nBody text.\r\n';
+    const result = convertMarkdown(source);
+
+    expect(result.match(/^# /gm)).toHaveLength(1);
+    expect(result).not.toContain('\r');
+    expect(result.startsWith('# Hello world\n')).toBe(true);
+  });
+
+  it('keeps a single title heading when the source uses CR line endings', () => {
+    const source = '---\rtitle: Carriage\r---\r\r# Carriage\r\rBody text.\r';
+    const result = convertMarkdown(source);
+
+    expect(result.match(/^# /gm)).toHaveLength(1);
+    expect(result).not.toContain('\r');
+  });
 });
