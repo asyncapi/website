@@ -11,8 +11,9 @@ class MyDocument extends Document {
   }
 
   render() {
+    // Localized pages live under pages/[lang]/, so the locale is the `lang` route parameter.
     // eslint-disable-next-line no-underscore-dangle
-    const currentLocale = this.props.__NEXT_DATA__.query.locale || i18nextConfig.i18n.defaultLocale;
+    const currentLocale = this.props.__NEXT_DATA__.query.lang || i18nextConfig.i18n.defaultLocale;
 
     return (
       <Html lang={currentLocale as string}>

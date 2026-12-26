@@ -3,7 +3,7 @@ import '../styles/globals.css';
 import type { AppProps } from 'next/app';
 import Head from 'next/head';
 import { appWithTranslation } from 'next-i18next';
-import React from 'react';
+import React, { useEffect } from 'react';
 
 import AlgoliaSearch from '@/components/AlgoliaSearch';
 import ScrollButton from '@/components/buttons/ScrollButton';
@@ -14,11 +14,20 @@ import Layout from '@/components/layout/Layout';
 import NavBar from '@/components/navigation/NavBar';
 import StickyNavbar from '@/components/navigation/StickyNavbar';
 import AppContext from '@/context/AppContext';
+import { defaultLanguage, languages } from '@/utils/i18n';
 
 /**
  * @description The MyApp component is the root component for the application.
  */
 function MyApp({ Component, pageProps, router }: AppProps) {
+  const queryLang = router.query.lang;
+  const lang = typeof queryLang === 'string' && languages.includes(queryLang) ? queryLang : defaultLanguage;
+
+  // _document sets <html lang> only for the first page load; keep it in sync on client-side navigation.
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   return (
     <AppContext.Provider value={{ path: router.asPath }}>
       {/* <MDXProvider components={mdxComponents}> */}
