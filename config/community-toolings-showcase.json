@@ -31,7 +31,7 @@
     "displayName": "Converter",
     "description": "Converts old versions of AsyncAPI files into the latest version.",
     "language": "TypeScript",
-    "link": "https://www.asyncapi.com/tools/converter",
+    "link": "https://github.com/asyncapi/converter-js",
     "color": "border-green-400 text-green-600 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/20",
     "badge": "Open Source"
   },
