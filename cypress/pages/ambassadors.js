@@ -6,7 +6,7 @@ class AmbassadorsPage extends BasePage {
   }
 
   verifyKeySectionsAndLinks() {
-    cy.get('a[href="https://github.com/asyncapi/community/blob/master/docs/020-governance-and-policies/AMBASSADOR_PROGRAM.md"]'
+    cy.get('a[href="https://github.com/asyncapi/community/blob/master/docs/010-contribution-guidelines/AMBASSADOR_PROGRAM.md"]'
     )
       .should('be.visible');
     cy.get('[data-testid="Ambassadors-Iframe"]')
