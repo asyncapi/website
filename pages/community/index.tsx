@@ -246,7 +246,7 @@ export default function CommunityIndexPage() {
           <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8'>
             {/* Community Goal Card */}
             <a
-              href='https://github.com/asyncapi/community/blob/master/docs/030-project-vision-strategy-goals/2026_Community_Goals.md'
+              href='https://github.com/asyncapi/community/blob/master/docs/030-project-vision-strategy-goals/2026-community-goals.md'
               target='_blank'
               rel='noopener noreferrer'
               className='relative group bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all border border-purple-200 dark:border-purple-700 hover:scale-[1.02] cursor-pointer'
