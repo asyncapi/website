@@ -162,14 +162,14 @@ If you are interested in more details, follow the [release milestone](https://gi
 
 ## Jobs
 
-If you missed it, we have a [Jobs](/jobs) board on our website where different companies can share opportunities involving working with AsyncAPI. There are 4 open positions at the moment.
+If you missed it, we have a Jobs board on our website where different companies can share opportunities involving working with AsyncAPI. There are 4 open positions at the moment.
 
 <Figure
   src="/img/posts/june-2021-at-asyncapi/jobs.webp"
   className="text-center"
 />
 
-We also generate an [RSS feed](https://www.asyncapi.com/jobs/rss.xml), so you can subscribe for notifications on new jobs only.
+We also generate an RSS feed, so you can subscribe for notifications on new jobs only.
 
 ## Good learning materials
 

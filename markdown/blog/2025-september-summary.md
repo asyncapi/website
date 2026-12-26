@@ -64,7 +64,7 @@ It's time to start preparing for the Community Building and Goals for 2026. Befo
 
 These achievements wouldn't be possible without the community builders who are leading different initiatives. Now, it's your turn to participate in building and sustaining our community. Once the goals are finalized, please get involved!
 
-[You can read about the 2025 community building goals to learn more on the approach we take](https://www.asyncapi.com/docs/community/030-project-vision-strategy-goals/2025_Community_Goals).
+[You can read about the 2025 community building goals to learn more on the approach we take](https://www.asyncapi.com/docs/community/030-project-vision-strategy-goals/2025-community-goals).
 
 ## AsyncAPI Case Studies
 We are excited to have our 3rd case study published from [TransferGo](https://www.transfergo.com/), a company that operates in over 160 countries, providing international money transfer services with a focus on accessibility, speed, and affordability for migrants.

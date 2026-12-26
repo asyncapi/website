@@ -94,7 +94,7 @@ There is also a [live stream](https://www.youtube.com/watch?v=8tFBcf31e_c) I did
 
 Is your company looking for an AsyncAPI expert? Now you can share your job description on the AsyncAPI website to share it directly with the AsyncAPI community. In April, we had 300 individual users looking at Jobs view even though we do not actively promote it. Once the list of jobs grows, we will promote it more to increase the traffic and job offers visibility.
 
-Head on [here](https://www.asyncapi.com/jobs) and check out instructions on getting your job posting published. 
+Head on here and check out instructions on getting your job posting published. 
 
 This option to add custom job offers, including jobs filtering, was contributed by [Acebuild](https://twitter.com/_acebuild) :pray:.
 
