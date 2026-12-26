@@ -108,12 +108,12 @@ const BlogPostItem = ({ post, className = '', id = '' }: BlogPostItemProps, ref:
                   <TextTruncate element='span' line={2} text={post.excerpt} />
                 </Paragraph>
               </div>
-              <div className='mt-4 flex items-center justify-between border-t border-gray-100 dark:border-gray-700 pt-3'>
-                <div className='flex items-center'>
+              <div className='mt-4 flex items-center justify-between gap-2 border-t border-gray-100 dark:border-gray-700 pt-3'>
+                <div className='flex min-w-0 items-center'>
                   <div className='relative shrink-0'>
                     <AuthorAvatars authors={post.authors} />
                   </div>
-                  <div className='ml-2'>
+                  <div className='ml-2 min-w-0'>
                     <Heading
                       level={HeadingLevel.h3}
                       typeStyle={HeadingTypeStyle.xsSemibold}
@@ -133,7 +133,7 @@ const BlogPostItem = ({ post, className = '', id = '' }: BlogPostItemProps, ref:
                     </Paragraph>
                   </div>
                 </div>
-                <div className='text-right'>
+                <div className='shrink-0 whitespace-nowrap text-right'>
                   <Paragraph typeStyle={ParagraphTypeStyle.sm} className='text-xs text-gray-500 dark:text-gray-400'>
                     {post.readingTime} min read
                   </Paragraph>
