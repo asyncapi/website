@@ -34,9 +34,9 @@ If you did not follow the previous tutorial and do not have an `asyncapi.yaml` f
 ## Create a Glee project
 
 1. Trigger the creation of the Glee project:
-    <CodeBlock language="bash">
-    {`asyncapi new glee --name=tutorial --template=tutorial`}
-    </CodeBlock>
+    ```bash
+    asyncapi new glee --name=tutorial --template=tutorial
+    ```
 
     Let's break down the previous command:
     - `asyncapi new glee` is how you use Glee via the AsyncAPI CLI. 
@@ -44,48 +44,48 @@ If you did not follow the previous tutorial and do not have an `asyncapi.yaml` f
     - `--template=tutorial` is how you tell the AsyncAPI CLI to use the template of a Glee project that was created specifically for this tutorial. 
 
 2. List all files in the directory and confirm your Glee project creation:
-    <CodeBlock language="bash">
-    {`cd tutorial && ls`}
-    </CodeBlock>
+    ```bash
+    cd tutorial && ls
+    ```
 
     Upon execution of the command above, the following is an example of the expected result:
-    <CodeBlock language="bash">
-    {`$ ls
+    ```bash
+    $ ls
     LICENSE
     README.md
     asyncapi.yaml
     functions
-    package.json`}
-    </CodeBlock>
+    package.json
+    ```
 
 ## Start generated application
 1. Install dependencies of the newly generated application:
-    <CodeBlock language="bash">
-    {`npm install`}
-    </CodeBlock>
+    ```bash
+    npm install
+    ```
 
 2. Start the application:
-    <CodeBlock language="bash">
-    {`npm run dev`}
-    </CodeBlock>
+    ```bash
+    npm run dev
+    ```
 
 ## Send message to broker
 1. In another terminal install the MQTT.js library:
-    <CodeBlock language="bash">
-    {`npm install mqtt -g`}
-    </CodeBlock>
+    ```bash
+    npm install mqtt -g
+    ```
 
 2. Send a message to the MQTT broker that's connected to your generated application. Run the following MQTT client command:
-    <CodeBlock language="bash">
-    {`mqtt pub -t 'light/measured' -h 'test.mosquitto.org' -m '{"id": 1, "lumens": 3, "sentAt": "2017-06-07T12:34:32.000Z"}'`}
-    </CodeBlock>
+    ```bash
+    mqtt pub -t 'light/measured' -h 'test.mosquitto.org' -m '{"id": 1, "lumens": 3, "sentAt": "2017-06-07T12:34:32.000Z"}'
+    ```
 
 3. Go back to the previous terminal to check if your application logged the streetlight condition you just sent. You should see something like this displayed in the terminal:
-    <CodeBlock language="bash">
-    {`lightMeasured was received from mosquitto:
+    ```bash
+    lightMeasured was received from mosquitto:
     { id: 1, lumens: 3, sentAt: '2017-06-07T12:34:32.000Z' }
-    Streetlight with id "1" updated its lighting information to 3 lumens at 2017-06-07T12:34:32.000Z.`}
-    </CodeBlock>
+    Streetlight with id "1" updated its lighting information to 3 lumens at 2017-06-07T12:34:32.000Z.
+    ```
 ## Summary
 In this tutorial, you learned how to create a Glee project from the [Streetlights API specification document created in a previous tutorial](https://asyncapi.com/docs/tutorials/create-asyncapi-document). 
 
