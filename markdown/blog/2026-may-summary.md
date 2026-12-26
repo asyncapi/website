@@ -37,7 +37,7 @@ The work on [repo audit and consolidation is underway](https://github.com/asynca
 
 Lastly, the work for the Working Group cleanup is now complete, and all the community docs have been updated. With only the Community and Conference WG still active, we look forward to having more diverse groups join and leading the work within AsyncAPI.
 
-For more details on the work we’re focusing on this year, [please do check out the Community Goals doc](https://www.asyncapi.com/docs/community/030-project-vision-strategy-goals/2026_Community_Goals).
+For more details on the work we’re focusing on this year, [please do check out the Community Goals doc](https://www.asyncapi.com/docs/community/030-project-vision-strategy-goals/2026-community-goals).
 
 
 ## AsyncAPI Microgrant Program

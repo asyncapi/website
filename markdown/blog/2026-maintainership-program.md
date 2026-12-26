@@ -147,7 +147,7 @@ Below is what the full cycle looks like:
 
 - **Post-Program Pathways - Late October onwards**: The program doesn't just end. Mentees are invited to join working groups, continue contributing, or return as mentors for the next cohort. Speaking opportunities at AsyncAPI conferences and open-source leadership resources are also shared here.
 
-If you want the full breakdown, the [Maintainership Program documentation](https://www.asyncapi.com/docs/community/maintainership-guide) has everything laid out in detail.
+If you want the full breakdown, the [Maintainership Program documentation](https://www.asyncapi.com/docs/community/051-maintainership-guide) has everything laid out in detail.
 
 ## You missed this cycle, so now what?
 
