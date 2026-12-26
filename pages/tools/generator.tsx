@@ -94,8 +94,8 @@ export default function GeneratorPage() {
                 Installation & Usage
               </Heading>
               <Paragraph className='mt-3 lg:pr-4'>
-                Start using Generator really quickly. Select one of the multiple templates we offer and start generating
-                documentation and code in a few seconds.
+                Start using Generator really quickly. Select one of the templates we offer and start generating
+                documentation in a few seconds.
               </Paragraph>
               {renderButtons()}
             </div>
