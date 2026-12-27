@@ -33,7 +33,7 @@ And because everything is hidden behind interfaces, we can encapsulate many Ente
 - Enterprise Envelope: when your organization uses a common Envelope for messages, you can still express your AsyncAPI definition in terms of your business payload.
 
 
-See [AsyncAPI and Spring Cloud Streams 3 Configuration Options](https://zenwave360.github.io/zenwave-sdk/plugins/asyncapi-spring-cloud-streams3/#options) and [ZenWave Maven Plugin](/ZenWave-Code-Generator/Maven-Plugin) for more details.
+See [AsyncAPI and Spring Cloud Streams 3 Configuration Options](https://zenwave360.github.io/zenwave-sdk/plugins/asyncapi-spring-cloud-streams3/#options) and [ZenWave Maven Plugin](https://www.zenwave360.io/zenwave-sdk/zenwave-sdk-maven-plugin/) for more details.
 
 ```xml
 <plugin>
@@ -342,7 +342,7 @@ Because access to the underlying implementation is encapsulated behind the gener
 - Enterprise Envelop
 - Automatic headers
 
-Jump to (https://zenwave360.github.io/zenwave-sdk/plugins/asyncapi-spring-cloud-streams3/[ZenWave SDK Spring-Cloud-Streams plugin] for more details on how to configure this.
+Jump to [ZenWave SDK Spring-Cloud-Streams plugin](https://zenwave360.github.io/zenwave-sdk/plugins/asyncapi-spring-cloud-streams3/) for more details on how to configure this.
 
 ---
 Originally published at [https://zenwave360.github.io](https://zenwave360.github.io/Event-Driven-Architectures/AsyncAPI-Code-Generator).
