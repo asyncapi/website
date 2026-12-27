@@ -13,6 +13,7 @@ import IconExternalLink from '../../components/icons/ExternalLink';
 import IconStar from '../../components/icons/Star';
 import GenericLayout from '../../components/layout/GenericLayout';
 import NewsletterSubscribe from '../../components/NewsletterSubscribe';
+import ThemeImage from '../../components/ThemeImage';
 import Heading from '../../components/typography/Heading';
 import Paragraph from '../../components/typography/Paragraph';
 
@@ -107,10 +108,10 @@ export default function CommunityIndexPage() {
           {/* Right Preview Image */}
           <div className='flex-1 w-full lg:max-w-2xl'>
             <div className='relative bg-white dark:bg-dark-card rounded-lg shadow-2xl dark:shadow-primary-500/20 overflow-hidden border border-gray-200 dark:border-gray-700'>
-              <img
-                src='/img/social/communitypage.webp'
+              <ThemeImage
+                lightSrc='/img/community/github-org-light.webp'
+                darkSrc='/img/community/github-org-dark.webp'
                 alt='AsyncAPI GitHub Community Preview'
-                className='w-full h-auto'
               />
             </div>
           </div>
@@ -146,10 +147,10 @@ export default function CommunityIndexPage() {
           {/* Right Slack Screenshot */}
           <div className='flex-1 w-full lg:max-w-2xl'>
             <div className='relative rounded-lg shadow-2xl dark:shadow-primary-500/20 overflow-hidden'>
-              <img
-                src='/img/social/slack-ss.webp'
+              <ThemeImage
+                lightSrc='/img/community/slack-introductions-light.webp'
+                darkSrc='/img/community/slack-introductions-dark.webp'
                 alt='AsyncAPI Slack Community Screenshot'
-                className='w-full h-auto'
               />
             </div>
           </div>
@@ -186,10 +187,10 @@ export default function CommunityIndexPage() {
           {/* Bottom Slack Events Screenshot */}
           <div className='mt-12 flex justify-center'>
             <div className='relative rounded-lg shadow-2xl dark:shadow-primary-500/20 overflow-hidden bg-white dark:bg-gray-800 max-w-4xl w-full'>
-              <img
-                src='/img/social/community-3.webp'
+              <ThemeImage
+                lightSrc='/img/community/slack-events-light.webp'
+                darkSrc='/img/community/slack-events-dark.webp'
                 alt='AsyncAPI Community Events and Meetings'
-                className='w-full h-auto'
               />
             </div>
           </div>
@@ -245,7 +246,7 @@ export default function CommunityIndexPage() {
           <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8'>
             {/* Community Goal Card */}
             <a
-              href='https://github.com/asyncapi/community/blob/master/docs/030-project-vision-strategy-goals/2026_Community_Goals.md'
+              href='https://github.com/asyncapi/community/blob/master/docs/030-project-vision-strategy-goals/2026-community-goals.md'
               target='_blank'
               rel='noopener noreferrer'
               className='relative group bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all border border-purple-200 dark:border-purple-700 hover:scale-[1.02] cursor-pointer'
