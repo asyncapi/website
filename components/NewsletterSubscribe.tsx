@@ -43,8 +43,8 @@ interface NewsletterSubscribeProps {
 export default function NewsletterSubscribe({
   className = 'p-8 text-center',
   dark = false,
-  title = 'Subscribe to our newsletter to receive news about AsyncAPI.',
-  subtitle = 'We respect your inbox. No spam, promise ✌️',
+  title,
+  subtitle,
   type = 'Newsletter',
   errorSubtitle = 'Subscription failed, please let us know about it by submitting a bug'
 }: NewsletterSubscribeProps) {
@@ -55,6 +55,9 @@ export default function NewsletterSubscribe({
   const { t, ready } = useTranslation('common', { keyPrefix: 'newsletterCTA' });
 
   const headTextColor = dark ? 'text-white' : 'text-darkGunMetal dark:text-white';
+  // A title or subtitle passed by the page takes priority over the translated newsletter text.
+  const titleText = title ?? (ready ? t('title') : 'Subscribe to our newsletter to receive news about AsyncAPI.');
+  const subtitleText = subtitle ?? (ready ? t('subtitle') : 'We respect your inbox. No spam, promise ✌️');
   const paragraphTextColor = dark ? 'text-gray-300' : 'text-gray-700 dark:text-gray-300';
 
   const setFormStatus = (formResponse: FormStatus) => {
@@ -106,7 +109,7 @@ export default function NewsletterSubscribe({
           {ready ? t('successTitle') : 'Thank you for subscribing!'}
         </Heading>
         <Paragraph className='mb-8' textColor={paragraphTextColor}>
-          {ready ? t('subtitle') : subtitle}
+          {subtitleText}
         </Paragraph>
       </div>
     );
@@ -131,10 +134,10 @@ export default function NewsletterSubscribe({
   return (
     <div className={className} data-testid='NewsletterSubscribe-main'>
       <Heading level={HeadingLevel.h3} textColor={headTextColor} typeStyle={HeadingTypeStyle.lg} className='mb-4'>
-        {ready ? t('title') : title}
+        {titleText}
       </Heading>
       <Paragraph className='mb-8' textColor={paragraphTextColor}>
-        {ready ? t('subtitle') : subtitle}
+        {subtitleText}
       </Paragraph>
       {status === 'loading' ? (
         <Loader loaderText={'Waiting for response...'} loaderIcon={<IconCircularLoader dark />} dark={dark} />
