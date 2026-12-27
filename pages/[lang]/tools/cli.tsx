@@ -98,7 +98,7 @@ export default function CliPage() {
     );
   }
 
-  const description = 'cli.description';
+  const description = t('cli.description');
   const image = '/img/social/cli-card.jpg';
 
   const getPkgCode = () => {
@@ -122,7 +122,7 @@ export default function CliPage() {
               <span className='hidden md:block'>{t('cli.title')}</span>
               <span className='md:hidden'>AsyncAPI CLI</span>
             </Heading>
-            <Paragraph className='mx-auto mt-4 max-w-3xl text-center'>{t(description)}</Paragraph>
+            <Paragraph className='mx-auto mt-4 max-w-3xl text-center'>{description}</Paragraph>
           </div>
 
           <div className='relative mt-12 lg:mt-20 lg:grid lg:grid-cols-2 lg:items-center lg:gap-8'>
