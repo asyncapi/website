@@ -49,34 +49,6 @@
         "githubID": 60972989
     },
     {
-        "name": "Akshat Nema",
-        "github": "akshatnema",
-        "linkedin": "akshat-nema",
-        "slack": "U02TAMG2VKN",
-        "twitter": "AksNema",
-        "availableForHire": true,
-        "isTscMember": true,
-        "tscMemberSince": "2023-07-05",
-        "repos": [
-            "website"
-        ],
-        "githubID": 76521428
-    },
-    {
-        "name": "Ansh Goyal",
-        "github": "anshgoyalevil",
-        "linkedin": "thisisanshg",
-        "slack": "U057J527M24",
-        "twitter": "thisisanshg",
-        "availableForHire": true,
-        "isTscMember": true,
-        "tscMemberSince": "2024-05-29",
-        "repos": [
-            "website"
-        ],
-        "githubID": 94157520
-    },
-    {
         "name": "Ashish Padhy",
         "github": "Shurtu-gal",
         "linkedin": "ashish-padhy3023",
@@ -174,45 +146,6 @@
             "diff"
         ],
         "githubID": 6995927
-    },
-    {
-        "name": "Maciej Urba\u0144czyk",
-        "github": "magicmatatjahu",
-        "availableForHire": false,
-        "linkedin": "maciej-urba\u0144czyk-909547164",
-        "slack": "U01EB02BP7A",
-        "company": "Travelping GmbH",
-        "isTscMember": true,
-        "tscMemberSince": "2023-07-05",
-        "repos": [
-            "generator",
-            "asyncapi-react",
-            "parser-js",
-            "converter-js",
-            "studio",
-            "html-template",
-            "markdown-template",
-            "modelina",
-            "cli",
-            "diff",
-            "EDAVisualiser"
-        ],
-        "githubID": 20404945
-    },
-    {
-        "name": "Azeez Elegbede",
-        "linkedin": "acebuild",
-        "github": "AceTheCreator",
-        "twitter": "_acebuild",
-        "slack": "U01RWDD69PZ",
-        "availableForHire": false,
-        "isTscMember": true,
-        "tscMemberSince": "2023-07-05",
-        "repos": [
-            "asyncapi-react",
-            "conference-website"
-        ],
-        "githubID": 40604284
     },
     {
         "name": "Pavel Bodiachevskii",
@@ -813,59 +746,6 @@
                     "month": "December"
                 },
                 "link": "https://www.youtube.com/watch?v=_kIE-qtpwTA&t=9s"
-            }
-        ]
-    },
-    {
-        "name": "Naresh Jain",
-        "github": "nashjain",
-        "githubID": 38799,
-        "slack": "U07QPEBAC9Y",
-        "twitter": "nashjain",
-        "linkedin": "http://linkedin.com/in/nareshjain/",
-        "country": "\ud83c\uddee\ud83c\uddf3",
-        "isTscMember": true,
-        "tscMemberSince": "2025-05-28",
-        "bio": "Naresh is an internationally recognised Technology & Product Development Expert. Over the last 25 years, he has played a key role in streamlining the product engineering culture at many unicorns and fortune 500 companies. Naresh is the Founder, CEO of several companies - Xnsio, ConfEngine and Specmatic. Naresh is also the local organiser of API Days India. In 2004, Naresh started the Agile movement in India. More details: https://nareshjain.com",
-        "company": "Specmatic, Xnsio, ConfEngine",
-        "title": "Founder, CEO at Specmatic, Xnsio and ConfEngine",
-        "img": "https://avatars.githubusercontent.com/u/38799?v=4",
-        "contributions": [
-            {
-                "type": "talk",
-                "title": "Multi-Protocol APIs: Designing a Unified Interface for EDA",
-                "date": {
-                    "year": 2025,
-                    "month": "April"
-                },
-                "link": "https://www.youtube.com/watch?v=mQVo498NtOI"
-            },
-            {
-                "type": "talk",
-                "title": "TMForum's AsyncAPIs For a New Era of Event-Driven Architecture",
-                "date": {
-                    "year": 2024,
-                    "month": "December"
-                },
-                "link": "https://www.youtube.com/watch?v=L2W1058nPyU"
-            },
-            {
-                "type": "talk",
-                "title": "Project API Forge: Streamlining Dev-First API Lifecycle Management",
-                "date": {
-                    "year": 2024,
-                    "month": "December"
-                },
-                "link": "https://www.youtube.com/watch?v=AfopdGddnLc"
-            },
-            {
-                "type": "talk",
-                "title": "10x DevEx: Shift-Left API Governance = CycleTime/2",
-                "date": {
-                    "year": 2024,
-                    "month": "October"
-                },
-                "link": "https://www.youtube.com/watch?v=I5eplxVQrhI"
             }
         ]
     }
