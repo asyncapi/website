@@ -14,7 +14,7 @@
           "color": "ededed"
         }
       ],
-      "score": 37.04552194865438
+      "score": 37.332696537403635
     },
     {
       "id": "I_kwDOBW5R_c6VGYzo",
@@ -49,7 +49,7 @@
       "resourcePath": "/asyncapi/community/issues/3634",
       "repo": "asyncapi/community",
       "labels": [],
-      "score": 16.943300736206268
+      "score": 17.517649913704783
     },
     {
       "id": "PR_kwDOCHlHJM7srbNz",
@@ -61,6 +61,22 @@
       "repo": "asyncapi/generator",
       "labels": [],
       "score": 14.358729437462937
+    },
+    {
+      "id": "PR_kwDOCHlHJM8AAAABSbC_QQ",
+      "isPR": true,
+      "isAssigned": false,
+      "title": "feat: add baked-in nodejs websocket server template",
+      "author": "Adi-204",
+      "resourcePath": "/asyncapi/generator/pull/2339",
+      "repo": "asyncapi/generator",
+      "labels": [
+        {
+          "name": "microgrant",
+          "color": "708090"
+        }
+      ],
+      "score": 13.210031082465903
     },
     {
       "id": "PR_kwDOCHlHJM8AAAABNXUvKA",
@@ -101,17 +117,6 @@
       "score": 8.902412251227021
     },
     {
-      "id": "I_kwDOFLhIt874rNRL",
-      "isPR": false,
-      "isAssigned": true,
-      "title": "[2026 Goals][S1] Repository Audit & Consolidation (Targets O1, O2)",
-      "author": "princerajpoot20",
-      "resourcePath": "/asyncapi/community/issues/3495",
-      "repo": "asyncapi/community",
-      "labels": [],
-      "score": 8.615237662477762
-    },
-    {
       "id": "PR_kwDOBW5R_c75L5uF",
       "isPR": true,
       "isAssigned": false,
@@ -148,22 +153,6 @@
       "score": 6.89219012998221
     },
     {
-      "id": "I_kwDOCoBobc5p7LyT",
-      "isPR": false,
-      "isAssigned": false,
-      "title": "\"messageId\" must be unique across all the messages.",
-      "author": "wiegell",
-      "resourcePath": "/asyncapi/parser-js/issues/793",
-      "repo": "asyncapi/parser-js",
-      "labels": [
-        {
-          "name": "stale",
-          "color": "ededed"
-        }
-      ],
-      "score": 6.605015541232952
-    },
-    {
       "id": "PR_kwDOCHlHJM8AAAABMw3umw",
       "isPR": true,
       "isAssigned": false,
@@ -173,6 +162,26 @@
       "repo": "asyncapi/generator",
       "labels": [],
       "score": 6.605015541232952
+    },
+    {
+      "id": "I_kwDODou01c7kI0f6",
+      "isPR": false,
+      "isAssigned": false,
+      "title": "Studio settings should be in dark mode for UI consistency",
+      "author": "Harsh16gupta",
+      "resourcePath": "/asyncapi/studio/issues/1256",
+      "repo": "asyncapi/studio",
+      "labels": [
+        {
+          "name": "enhancement",
+          "color": "a2eeef"
+        },
+        {
+          "name": "stale",
+          "color": "ededed"
+        }
+      ],
+      "score": 6.317840952483692
     }
   ],
   "goodFirstIssues": [
