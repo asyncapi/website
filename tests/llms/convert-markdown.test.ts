@@ -138,4 +138,59 @@ Hello <Text content="world" /> there.
     expect(result).not.toContain('import OpenAPIComparison');
     expect(result).toContain('Hello  there.');
   });
+
+  it('normalizes CRLF input so headings and callouts are not duplicated or polluted with CR', () => {
+    const source = [
+      '---',
+      'title: Hello world',
+      'description: Short description',
+      '---',
+      '',
+      '# Hello world',
+      '',
+      '<Remember>',
+      'Line 1',
+      'Line 2',
+      '</Remember>',
+      ''
+    ].join('\r\n');
+
+    const result = convertMarkdown(source);
+
+    expect(result).not.toContain('\r');
+    expect(result).toBe('# Hello world\n\n> Short description\n\n> **Remember**\n>\n> Line 1\n> Line 2');
+  });
+
+  it('handles CodeBlock without language, Figure/YouTube without attributes, href links, and comparison notes', () => {
+    const source = [
+      '<CodeBlock>',
+      'plain snippet',
+      '</CodeBlock>',
+      '',
+      '<Figure caption="Missing src" />',
+      "<Figure src='https://cdn.example.com/pic.png' altOnly='External' />",
+      '<YouTube title="Missing id" />',
+      '',
+      'Read [already md](/docs/concepts.md), <a href="/docs/guides/start#top">Start</a>, and <a href="/docs/unknown">Other</a>.',
+      '',
+      '<OpenAPIComparison />'
+    ].join('\n');
+
+    const result = convertMarkdown(source, {
+      title: 'Edge cases',
+      description: 'Guide summary',
+      slug: '/docs/edge',
+      knownMarkdownSlugs: new Set(['/docs/concepts', '/docs/guides/start'])
+    });
+
+    expect(result).toContain('```\nplain snippet\n```');
+    expect(result).toContain('![External](https://cdn.example.com/pic.png)');
+    expect(result).not.toContain('Missing src');
+    expect(result).not.toContain('Missing id');
+    expect(result).toContain('[already md](/docs/concepts.md)');
+    expect(result).toContain('href="/docs/guides/start.md#top"');
+    expect(result).toContain('href="/docs/unknown"');
+    expect(result).toContain('See the interactive comparison on the HTML page: https://www.asyncapi.com/docs/edge');
+    expect(result).toContain('# Edge cases\n\n> Guide summary');
+  });
 });
