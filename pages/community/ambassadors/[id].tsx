@@ -57,7 +57,7 @@ export async function getStaticPaths(): Promise<{ paths: { params: { id: string 
  * @param {Ambassador} props.contributor - The ambassador data.
  */
 export default function Index({ contributor }: IndexProps) {
-  const image = '/img/social/website-card.png';
+  const image = '/img/social/website-card.jpg';
 
   return (
     <GenericLayout
