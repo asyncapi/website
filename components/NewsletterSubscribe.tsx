@@ -109,7 +109,7 @@ export default function NewsletterSubscribe({
         <Paragraph className='mb-8' textColor={paragraphTextColor}>
           {ready ? t('subtitle') : subtitle}
         </Paragraph>
-        <Button type={ButtonType.BUTTON} text={ready ? t('subscribeAgainBtn') : 'Subscribe again'} onClick={resetForm} />
+        <Button text={ready ? t('subscribeAgainBtn') : 'Subscribe again'} onClick={resetForm} />
       </div>
     );
   }
@@ -126,7 +126,7 @@ export default function NewsletterSubscribe({
             {ready ? t('errorLinkText') : 'here'}
           </TextLink>
         </Paragraph>
-        <Button type={ButtonType.BUTTON} text={ready ? t('tryAgainBtn') : 'Try again'} onClick={resetForm} />
+        <Button text={ready ? t('tryAgainBtn') : 'Try again'} onClick={resetForm} />
       </div>
     );
   }
