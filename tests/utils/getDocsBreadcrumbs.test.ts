@@ -8,7 +8,7 @@ const docs = [
   { title: 'Structure', slug: '/docs/concepts/asyncapi-document/structure' }
 ];
 
-const crumb = (title: string, slug: string, isCurrent = false) => ({ title, slug, isCurrent });
+const crumb = (title: string, slug: string, isCurrent = false, href = slug) => ({ title, slug, href, isCurrent });
 
 const rootCrumb = crumb('Docs', '/docs');
 const conceptsCrumb = crumb('Concepts', '/docs/concepts');
@@ -29,6 +29,22 @@ describe('getDocsBreadcrumbs', () => {
     const post = { title: 'Server', slug: '/docs/concepts/server' };
 
     expect(getDocsBreadcrumbs(docs, post)).toEqual([rootCrumb, conceptsCrumb, crumb('Server', post.slug, true)]);
+  });
+
+  test('links a section without its own page to the page set in its href', () => {
+    const latestSpec = { title: '3.1.0', slug: '/docs/reference/specification/v3.1.0' };
+    const specDocs = [
+      { title: 'Reference', slug: '/docs/reference', isSection: true },
+      { title: 'Specification', slug: '/docs/reference/specification', href: latestSpec.slug, isSection: true },
+      latestSpec
+    ];
+
+    expect(getDocsBreadcrumbs(specDocs, latestSpec)).toEqual([
+      rootCrumb,
+      crumb('Reference', '/docs/reference'),
+      crumb('Specification', '/docs/reference/specification', false, latestSpec.slug),
+      crumb('3.1.0', latestSpec.slug, true)
+    ]);
   });
 
   test('marks the last crumb as the current page', () => {
