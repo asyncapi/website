@@ -1,5 +1,17 @@
 [
   {
+    "image_url": "https://i.ytimg.com/vi/3onnV-ixT5U/hqdefault.jpg",
+    "title": "End of Year Community Meeting and Celebration, 15:00 UTC Friday December 18th 2026",
+    "description": "https://github.com/asyncapi/community/issues/3673.",
+    "videoId": "3onnV-ixT5U"
+  },
+  {
+    "image_url": "https://i.ytimg.com/vi/sGK16AlHtjI/hqdefault.jpg",
+    "title": "Catching API Drift in Event-Driven Systems: From IDE to Production",
+    "description": "Your API spec says one thing. Your code does another. In event-driven systems, that gap is even harder to see, because ...",
+    "videoId": "sGK16AlHtjI"
+  },
+  {
     "image_url": "https://i.ytimg.com/vi/JUMlStv9XFQ/hqdefault.jpg",
     "title": "AsyncAPI Docs Meeting, 16:00 UTC Wednesday December 2nd 2026",
     "description": "https://github.com/asyncapi/community/issues/3662.",
@@ -16,17 +28,5 @@
     "title": "AI Learned From Open Source. What Does It Owe Open Source?",
     "description": "AI has learned a lot from open source. The code, documentation, issue discussions, examples, and years of knowledge shared by ...",
     "videoId": "ZHs4JPCr624"
-  },
-  {
-    "image_url": "https://i.ytimg.com/vi/HCj1H1JElOE/hqdefault.jpg",
-    "title": "AsyncAPI Docs Meeting, 16:00 UTC Wednesday November 4th 2026",
-    "description": "https://github.com/asyncapi/community/issues/3650.",
-    "videoId": "HCj1H1JElOE"
-  },
-  {
-    "image_url": "https://i.ytimg.com/vi/u4WvwzCtkIc/hqdefault.jpg",
-    "title": "Stop API Drift: Provision Kafka from AsyncAPI  - Iván García Sainz-Aja",
-    "description": "",
-    "videoId": "u4WvwzCtkIc"
   }
 ]
