@@ -28,7 +28,7 @@ const HEADING_ID_REGEX = /[\s]*(?:\{#([a-zA-Z0-9\-_]+)\}|<a[\s]+name="([a-zA-Z0-
 
 const EXCERPT_MAX_LENGTH = 200;
 const CODE_FENCE_REGEX = /^(?:`{3,}|~{3,})/;
-const CODE_BLOCK_COMPONENT_REGEX = /<CodeBlock\b[\s\S]*?<\/CodeBlock>/g;
+const INLINE_CODE_OR_CODE_BLOCK_REGEX = /(`[^`\n]+`)|<CodeBlock\b[\s\S]*?<\/CodeBlock>/g;
 const MDX_IMPORT_REGEX = /^import\s(?:[\w$*{},\s]+\sfrom\s+)?(['"])[^'"\n]+\1;?\s*$/gm;
 const MDX_EXPORT_REGEX = /^export\s+(?:default|const|let|var|function|async|class|\{|\*)[^\n]*(?:\n[^\n]*\S[^\n]*)*/gm;
 const ADMONITION_MARKER_REGEX = /^([ \t]*>[ \t]*)\[!(?:NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]/gim;
@@ -163,8 +163,11 @@ export function truncateAtWord(text: string, maxLength: number) {
     return text;
   }
 
-  const candidate = text.slice(0, maxLength + 1);
-  const boundary = Math.max(candidate.lastIndexOf(' '), candidate.lastIndexOf('\n'));
+  let boundary = maxLength;
+
+  while (boundary > 0 && !/\s/.test(text[boundary])) {
+    boundary -= 1;
+  }
 
   return text.slice(0, boundary > 0 ? boundary : maxLength).trimEnd();
 }
@@ -218,25 +221,15 @@ function getJsxTagEnd(content: string, start: number) {
     const char = content[index];
 
     if (quote) {
-      if (char === quote) {
-        quote = '';
-      }
+      quote = char === quote ? '' : quote;
+    } else if (braceDepth === 0 && '<>'.includes(char)) {
+      return char === '>' ? index + 1 : -1;
+    } else if (braceDepth === 0 && '"\''.includes(char)) {
+      quote = char;
     } else if (char === '{') {
       braceDepth += 1;
     } else if (char === '}') {
       braceDepth -= 1;
-    } else if (braceDepth === 0) {
-      if (char === '>') {
-        return index + 1;
-      }
-
-      if (char === '<') {
-        return -1;
-      }
-
-      if (char === '"' || char === "'") {
-        quote = char;
-      }
     }
   }
 
@@ -274,7 +267,7 @@ function stripJsxTags(content: string) {
  */
 export function generateExcerpt(content: string) {
   const prose = stripFencedCode(content)
-    .replace(CODE_BLOCK_COMPONENT_REGEX, '')
+    .replace(INLINE_CODE_OR_CODE_BLOCK_REGEX, '$1')
     .replace(MDX_IMPORT_REGEX, '')
     .replace(MDX_EXPORT_REGEX, '')
     .replace(ADMONITION_MARKER_REGEX, '$1');

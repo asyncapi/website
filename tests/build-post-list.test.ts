@@ -317,6 +317,16 @@ describe('buildPostList', () => {
       expect(generateExcerpt(text.replace('<Text>', '`<Text>`'))).toBe(text);
     });
 
+    it('keeps a CodeBlock component shown as inline code', () => {
+      expect(generateExcerpt('Use `<CodeBlock>example</CodeBlock>` to show code.')).toBe(
+        'Use <CodeBlock>example</CodeBlock> to show code.'
+      );
+    });
+
+    it('does not treat inline code with triple backticks as a code fence', () => {
+      expect(generateExcerpt('```literal```\n\nKeep this.\n\n```js\nignored()\n```')).toBe('literal\n\nKeep this.');
+    });
+
     it('ends at a word boundary', () => {
       const text = 'word '.repeat(38).trim();
 
@@ -329,6 +339,7 @@ describe('buildPostList', () => {
       ['keeps text that fits', 'one two', 7, 'one two'],
       ['keeps a word that ends exactly at the limit', 'one two three', 7, 'one two'],
       ['drops a word that does not fit', 'one two three', 9, 'one two'],
+      ['treats a tab as a word boundary', 'one\ttwo three', 5, 'one'],
       ['cuts a single word longer than the limit', 'abcdefgh', 5, 'abcde']
     ])('%s', (_description, text, maxLength, expected) => {
       expect(truncateAtWord(text, maxLength)).toBe(expected);
