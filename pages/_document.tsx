@@ -11,8 +11,9 @@ class MyDocument extends Document {
   }
 
   render() {
+    // Localized pages live under pages/[lang]/, so the locale is the `lang` route parameter.
     // eslint-disable-next-line no-underscore-dangle
-    const currentLocale = this.props.__NEXT_DATA__.query.locale || i18nextConfig.i18n.defaultLocale;
+    const currentLocale = this.props.__NEXT_DATA__.query.lang || i18nextConfig.i18n.defaultLocale;
 
     return (
       <Html lang={currentLocale as string}>
@@ -24,10 +25,8 @@ class MyDocument extends Document {
                 (function() {
                   try {
                     var theme = localStorage.getItem('theme');
-                    // Temporarily disabled system theme detection to default to light theme
-                    // var systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                    // var shouldUseDark = theme === 'dark' || (!theme && systemPrefersDark);
-                    var shouldUseDark = theme === 'dark';
+                    // Visitors with no saved choice get dark mode. A stored "light" choice stays light.
+                    var shouldUseDark = theme !== 'light';
                     if (shouldUseDark) {
                       document.documentElement.classList.add('dark');
                     }
