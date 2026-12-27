@@ -87,7 +87,6 @@ const config: Config = {
       eventCover: "url('/img/homepage/event-cover.webp')",
       channelCover: "url('/img/homepage/slack-cover.webp')",
       usecases: "url('/img/homepage/usecases.webp')",
-      roadmapCover: "url('/img/homepage/roadmap.webp')",
       confBg: "url('/img/homepage/confBlurBg.webp')",
       ambassadorCover: "url('/img/homepage/gathering.webp')",
       mapCover: "url('/img/homepage/mapbase.webp')"
@@ -218,6 +217,25 @@ const config: Config = {
       },
       screens: {
         xs: '475px'
+      },
+      keyframes: {
+        'star-glow': {
+          '0%, 100%': { opacity: '0.45', transform: 'scale(1)' },
+          '50%': { opacity: '0.85', transform: 'scale(1.06)' }
+        },
+        'star-drift': {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-10px)' }
+        },
+        'star-float': {
+          '0%, 100%': { transform: 'translate(-50%, -50%) translateY(0)' },
+          '50%': { transform: 'translate(-50%, -50%) translateY(-6px)' }
+        }
+      },
+      animation: {
+        'star-glow': 'star-glow 7s ease-in-out infinite',
+        'star-drift': 'star-drift 9s ease-in-out infinite',
+        'star-float': 'star-float 5.5s ease-in-out infinite'
       }
     }
   },

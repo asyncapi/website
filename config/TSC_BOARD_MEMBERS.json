@@ -8,6 +8,7 @@
         "availableForHire": true,
         "isTscMember": true,
         "tscMemberSince": "2023-07-13",
+        "isBoardMember": true,
         "repos": [
             "website",
             "conference-website",
@@ -25,6 +26,7 @@
         "isTscMember": true,
         "tscMemberSince": "2023-07-05",
         "repos": [
+            "cli",
             "diff"
         ],
         "githubID": 54525741
@@ -38,54 +40,13 @@
         "availableForHire": true,
         "isTscMember": true,
         "tscMemberSince": "2025-01-13",
+        "isBoardMember": true,
         "repos": [
             "parser-js",
             "openapi-schema-parser",
             "cli"
         ],
         "githubID": 60972989
-    },
-    {
-        "name": "Abir Pal",
-        "linkedin": "imabp",
-        "slack": "U01S8EQ9LQ2",
-        "twitter": "imabptweets",
-        "github": "imabp",
-        "availableForHire": false,
-        "isTscMember": true,
-        "tscMemberSince": "2023-07-05",
-        "repos": [
-            "problem"
-        ],
-        "githubID": 53480076
-    },
-    {
-        "name": "Akshat Nema",
-        "github": "akshatnema",
-        "linkedin": "akshat-nema",
-        "slack": "U02TAMG2VKN",
-        "twitter": "AksNema",
-        "availableForHire": true,
-        "isTscMember": true,
-        "tscMemberSince": "2023-07-05",
-        "repos": [
-            "website"
-        ],
-        "githubID": 76521428
-    },
-    {
-        "name": "Ansh Goyal",
-        "github": "anshgoyalevil",
-        "linkedin": "thisisanshg",
-        "slack": "U057J527M24",
-        "twitter": "thisisanshg",
-        "availableForHire": true,
-        "isTscMember": true,
-        "tscMemberSince": "2024-05-29",
-        "repos": [
-            "website"
-        ],
-        "githubID": 94157520
     },
     {
         "name": "Ashish Padhy",
@@ -116,6 +77,7 @@
         "repos": [
             "spec",
             "spec-json-schemas",
+            "parser-js",
             "bindings",
             "avro-schema-parser",
             "java-template"
@@ -136,10 +98,8 @@
             "extensions-catalog",
             "converter-js",
             "bindings",
-            "enterprise-patterns",
             "html-template",
-            "markdown-template",
-            "nodejs-ws-template"
+            "markdown-template"
         ],
         "githubID": 242119
     },
@@ -178,61 +138,14 @@
             "generator",
             "extensions-catalog",
             "bindings",
-            "enterprise-patterns",
             "html-template",
             "markdown-template",
-            "nodejs-template",
-            "nodejs-ws-template",
-            "java-spring-template",
             ".github",
-            "template-for-generator-templates",
+            "cli",
             "community",
-            "diff",
-            "chatbot"
+            "diff"
         ],
         "githubID": 6995927
-    },
-    {
-        "name": "Maciej Urba\u0144czyk",
-        "github": "magicmatatjahu",
-        "availableForHire": false,
-        "linkedin": "maciej-urba\u0144czyk-909547164",
-        "slack": "U01EB02BP7A",
-        "company": "Travelping GmbH",
-        "isTscMember": true,
-        "tscMemberSince": "2023-07-05",
-        "repos": [
-            "generator",
-            "asyncapi-react",
-            "parser-js",
-            "converter-js",
-            "studio",
-            "html-template",
-            "markdown-template",
-            "template-for-generator-templates",
-            "modelina",
-            "diff",
-            "chatbot",
-            "EDAVisualiser",
-            "problem"
-        ],
-        "githubID": 20404945
-    },
-    {
-        "name": "Azeez Elegbede",
-        "linkedin": "acebuild",
-        "github": "AceTheCreator",
-        "twitter": "_acebuild",
-        "slack": "U01RWDD69PZ",
-        "availableForHire": false,
-        "isTscMember": true,
-        "tscMemberSince": "2023-07-05",
-        "repos": [
-            "asyncapi-react",
-            "conference-website",
-            "chatbot"
-        ],
-        "githubID": 40604284
     },
     {
         "name": "Pavel Bodiachevskii",
@@ -272,11 +185,14 @@
         "availableForHire": true,
         "isTscMember": true,
         "tscMemberSince": "2023-11-30",
+        "isBoardMember": true,
         "repos": [
             "website",
             "parser-js",
             "studio",
             "openapi-schema-parser",
+            "conference-website",
+            "cli",
             "optimizer",
             "bundler"
         ],
@@ -330,19 +246,6 @@
         "githubID": 41781438
     },
     {
-        "name": "Semen Tenishchev",
-        "github": "Tenischev",
-        "linkedin": "semen-tenishchev",
-        "availableForHire": true,
-        "slack": "U011D1DAU6S",
-        "isTscMember": true,
-        "tscMemberSince": "2023-07-05",
-        "repos": [
-            "java-spring-template"
-        ],
-        "githubID": 4137916
-    },
-    {
         "name": "Samridhi Agrawal",
         "github": "Samridhi-98",
         "slack": "U02T2MY9W5T",
@@ -366,6 +269,7 @@
         "isTscMember": true,
         "tscMemberSince": "2023-07-05",
         "repos": [
+            "bindings",
             "vs-asyncapi-preview"
         ],
         "githubID": 1246876,
@@ -534,20 +438,6 @@
         "githubID": 98899
     },
     {
-        "name": "Kenneth Aasan",
-        "github": "kennethaasan",
-        "slack": "U037S2HK4TS",
-        "twitter": "kennethaasan",
-        "availableForHire": false,
-        "company": "Sportradar",
-        "isTscMember": true,
-        "tscMemberSince": "2023-07-05",
-        "repos": [
-            "modelina"
-        ],
-        "githubID": 1437394
-    },
-    {
         "name": "Thulisile Sibanda",
         "github": "thulieblack",
         "linkedin": "v-thulisile-sibanda",
@@ -558,6 +448,7 @@
         "isTscMember": true,
         "tscMemberSince": "2023-07-05",
         "isBoardMember": true,
+        "isBoardChair": true,
         "repos": [
             "website",
             "conference-website",
@@ -705,6 +596,18 @@
         "githubID": 114283933
     },
     {
+        "name": "Ruchi Pakhle",
+        "github": "Ruchip16",
+        "slack": "U02L0Q7JMQX",
+        "twitter": "Ruchicodess",
+        "availableForHire": true,
+        "isTscMember": true,
+        "repos": [
+            "vs-asyncapi-preview"
+        ],
+        "githubID": 72685035
+    },
+    {
         "name": "TenzDelek",
         "github": "TenzDelek",
         "linkedin": "tenzdelek",
@@ -843,59 +746,6 @@
                     "month": "December"
                 },
                 "link": "https://www.youtube.com/watch?v=_kIE-qtpwTA&t=9s"
-            }
-        ]
-    },
-    {
-        "name": "Naresh Jain",
-        "github": "nashjain",
-        "githubID": 38799,
-        "slack": "U07QPEBAC9Y",
-        "twitter": "nashjain",
-        "linkedin": "http://linkedin.com/in/nareshjain/",
-        "country": "\ud83c\uddee\ud83c\uddf3",
-        "isTscMember": true,
-        "tscMemberSince": "2025-05-28",
-        "bio": "Naresh is an internationally recognised Technology & Product Development Expert. Over the last 25 years, he has played a key role in streamlining the product engineering culture at many unicorns and fortune 500 companies. Naresh is the Founder, CEO of several companies - Xnsio, ConfEngine and Specmatic. Naresh is also the local organiser of API Days India. In 2004, Naresh started the Agile movement in India. More details: https://nareshjain.com",
-        "company": "Specmatic, Xnsio, ConfEngine",
-        "title": "Founder, CEO at Specmatic, Xnsio and ConfEngine",
-        "img": "https://avatars.githubusercontent.com/u/38799?v=4",
-        "contributions": [
-            {
-                "type": "talk",
-                "title": "Multi-Protocol APIs: Designing a Unified Interface for EDA",
-                "date": {
-                    "year": 2025,
-                    "month": "April"
-                },
-                "link": "https://www.youtube.com/watch?v=mQVo498NtOI"
-            },
-            {
-                "type": "talk",
-                "title": "TMForum's AsyncAPIs For a New Era of Event-Driven Architecture",
-                "date": {
-                    "year": 2024,
-                    "month": "December"
-                },
-                "link": "https://www.youtube.com/watch?v=L2W1058nPyU"
-            },
-            {
-                "type": "talk",
-                "title": "Project API Forge: Streamlining Dev-First API Lifecycle Management",
-                "date": {
-                    "year": 2024,
-                    "month": "December"
-                },
-                "link": "https://www.youtube.com/watch?v=AfopdGddnLc"
-            },
-            {
-                "type": "talk",
-                "title": "10x DevEx: Shift-Left API Governance = CycleTime/2",
-                "date": {
-                    "year": 2024,
-                    "month": "October"
-                },
-                "link": "https://www.youtube.com/watch?v=I5eplxVQrhI"
             }
         ]
     }

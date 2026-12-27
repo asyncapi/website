@@ -1,33 +1,202 @@
 {
-  "hotDiscussions": [],
+  "hotDiscussions": [
+    {
+      "id": "I_kwDOFLhIt88AAAABSPEgqQ",
+      "isPR": false,
+      "isAssigned": true,
+      "title": "Budget 2027 | Planning and discussion",
+      "author": "princerajpoot20",
+      "resourcePath": "/asyncapi/community/issues/3633",
+      "repo": "asyncapi/community",
+      "labels": [
+        {
+          "name": "gitvote",
+          "color": "ededed"
+        }
+      ],
+      "score": 37.332696537403635
+    },
+    {
+      "id": "I_kwDOBW5R_c6VGYzo",
+      "isPR": false,
+      "isAssigned": true,
+      "title": "[FEATURE] Performance + Accessibility Improvement of website",
+      "author": "akshatnema",
+      "resourcePath": "/asyncapi/website/issues/3186",
+      "repo": "asyncapi/website",
+      "labels": [
+        {
+          "name": "enhancement",
+          "color": "84b6eb"
+        },
+        {
+          "name": "Epic",
+          "color": "3E4B9E"
+        },
+        {
+          "name": "microgrant",
+          "color": "708090"
+        }
+      ],
+      "score": 26.420062164931807
+    },
+    {
+      "id": "I_kwDOFLhIt88AAAABSgjN-g",
+      "isPR": false,
+      "isAssigned": false,
+      "title": "Sustaining the Community Forward - Planning for 2027",
+      "author": "thulieblack",
+      "resourcePath": "/asyncapi/community/issues/3634",
+      "repo": "asyncapi/community",
+      "labels": [],
+      "score": 17.517649913704783
+    },
+    {
+      "id": "PR_kwDOCHlHJM7srbNz",
+      "isPR": true,
+      "isAssigned": true,
+      "title": "feat: add slack support to JS Client",
+      "author": "batchu5",
+      "resourcePath": "/asyncapi/generator/pull/2142",
+      "repo": "asyncapi/generator",
+      "labels": [],
+      "score": 14.358729437462937
+    },
+    {
+      "id": "PR_kwDOCHlHJM8AAAABSbC_QQ",
+      "isPR": true,
+      "isAssigned": false,
+      "title": "feat: add baked-in nodejs websocket server template",
+      "author": "Adi-204",
+      "resourcePath": "/asyncapi/generator/pull/2339",
+      "repo": "asyncapi/generator",
+      "labels": [
+        {
+          "name": "microgrant",
+          "color": "708090"
+        }
+      ],
+      "score": 13.210031082465903
+    },
+    {
+      "id": "PR_kwDOCHlHJM8AAAABNXUvKA",
+      "isPR": true,
+      "isAssigned": false,
+      "title": "fix: resolve server variable defaults",
+      "author": "Khush7Chauhan",
+      "resourcePath": "/asyncapi/generator/pull/2312",
+      "repo": "asyncapi/generator",
+      "labels": [],
+      "score": 9.763936017474798
+    },
+    {
+      "id": "I_kwDOCHlHJM61Y1X2",
+      "isPR": false,
+      "isAssigned": true,
+      "title": "explore how to handle `reply` operation in code generation",
+      "author": "derberg",
+      "resourcePath": "/asyncapi/generator/issues/1547",
+      "repo": "asyncapi/generator",
+      "labels": [
+        {
+          "name": "enhancement",
+          "color": "a2eeef"
+        }
+      ],
+      "score": 9.18958683997628
+    },
+    {
+      "id": "PR_kwDOCVQpZM8AAAABQ8n3OA",
+      "isPR": true,
+      "isAssigned": false,
+      "title": "refactor: decouple and improve the no-parser support from the parser dependencies",
+      "author": "Ishita-190",
+      "resourcePath": "/asyncapi/asyncapi-react/pull/1387",
+      "repo": "asyncapi/asyncapi-react",
+      "labels": [],
+      "score": 8.902412251227021
+    },
+    {
+      "id": "PR_kwDOBW5R_c75L5uF",
+      "isPR": true,
+      "isAssigned": false,
+      "title": "fix: resolve page selection issue in the \"Go to page\" dropdown on desktop",
+      "author": "swarupasaroogumma",
+      "resourcePath": "/asyncapi/website/pull/5678",
+      "repo": "asyncapi/website",
+      "labels": [
+        {
+          "name": "waiting-for-author",
+          "color": "BDDB3C"
+        }
+      ],
+      "score": 8.040888484979245
+    },
+    {
+      "id": "I_kwDOBW5R_c8AAAABX70TNQ",
+      "isPR": false,
+      "isAssigned": true,
+      "title": "Implement remaining pages and prepare the website for dark theme by default",
+      "author": "princerajpoot20",
+      "resourcePath": "/asyncapi/website/issues/5844",
+      "repo": "asyncapi/website",
+      "labels": [
+        {
+          "name": "triaged",
+          "color": "0052cc"
+        },
+        {
+          "name": "microgrant",
+          "color": "708090"
+        }
+      ],
+      "score": 6.89219012998221
+    },
+    {
+      "id": "PR_kwDOCHlHJM8AAAABMw3umw",
+      "isPR": true,
+      "isAssigned": false,
+      "title": "fix: prevent repeated JavaScript connections from leaking sockets",
+      "author": "SHUBHANSHU602",
+      "resourcePath": "/asyncapi/generator/pull/2304",
+      "repo": "asyncapi/generator",
+      "labels": [],
+      "score": 6.605015541232952
+    },
+    {
+      "id": "I_kwDODou01c7kI0f6",
+      "isPR": false,
+      "isAssigned": false,
+      "title": "Studio settings should be in dark mode for UI consistency",
+      "author": "Harsh16gupta",
+      "resourcePath": "/asyncapi/studio/issues/1256",
+      "repo": "asyncapi/studio",
+      "labels": [
+        {
+          "name": "enhancement",
+          "color": "a2eeef"
+        },
+        {
+          "name": "stale",
+          "color": "ededed"
+        }
+      ],
+      "score": 6.317840952483692
+    }
+  ],
   "goodFirstIssues": [
     {
-      "id": "I_kwDOBW5R_c8AAAABFzEUtw",
-      "title": "Remove the Roadmap from the website",
+      "id": "I_kwDOBW5R_c8AAAABRjfNEA",
+      "title": "Bug: \"Go to page\" dropdown does not correctly select pages on desktop",
       "isAssigned": false,
-      "resourcePath": "/asyncapi/website/issues/5572",
+      "resourcePath": "/asyncapi/website/issues/5755",
       "repo": "asyncapi/website",
-      "author": "thulieblack",
+      "author": "swarupasaroogumma",
       "area": "Unknown",
       "labels": [
         {
           "name": "triaged",
           "color": "0052cc"
-        }
-      ]
-    },
-    {
-      "id": "I_kwDODwv8N88AAAABFFvB1w",
-      "title": "[DESIGN]: Navbar & Footer Layout Issues",
-      "isAssigned": true,
-      "resourcePath": "/asyncapi/conference-website/issues/1029",
-      "repo": "asyncapi/conference-website",
-      "author": "AceTheCreator",
-      "area": "Unknown",
-      "labels": [
-        {
-          "name": "enhancement",
-          "color": "a2eeef"
         }
       ]
     },
@@ -132,44 +301,6 @@
       ]
     },
     {
-      "id": "I_kwDODou01c7kIx47",
-      "title": "Governance issues is not properly allined.",
-      "isAssigned": false,
-      "resourcePath": "/asyncapi/studio/issues/1255",
-      "repo": "asyncapi/studio",
-      "author": "Harsh16gupta",
-      "area": "Unknown",
-      "labels": [
-        {
-          "name": "bug",
-          "color": "d73a4a"
-        },
-        {
-          "name": "triaged",
-          "color": "0052cc"
-        }
-      ]
-    },
-    {
-      "id": "I_kwDOBW5R_c7gRD8m",
-      "title": "Refactor(navbar): Use twMerge for z-index className management instead of template literal",
-      "isAssigned": false,
-      "resourcePath": "/asyncapi/website/issues/4779",
-      "repo": "asyncapi/website",
-      "author": "Sam-61s",
-      "area": "Unknown",
-      "labels": [
-        {
-          "name": "enhancement",
-          "color": "84b6eb"
-        },
-        {
-          "name": "stale",
-          "color": "ededed"
-        }
-      ]
-    },
-    {
       "id": "I_kwDOFDnrNc7T8y98",
       "title": "Fix Sonar Cloud issues in the CLI Project",
       "isAssigned": true,
@@ -226,36 +357,10 @@
         {
           "name": "enhancement",
           "color": "84b6eb"
-        }
-      ]
-    },
-    {
-      "id": "I_kwDOCoBobc6nflHk",
-      "title": "[BUG] Missing server.summary() function",
-      "isAssigned": true,
-      "resourcePath": "/asyncapi/parser-js/issues/1076",
-      "repo": "asyncapi/parser-js",
-      "author": "fmvilas",
-      "area": "Unknown",
-      "labels": [
+        },
         {
-          "name": "bug",
-          "color": "d73a4a"
-        }
-      ]
-    },
-    {
-      "id": "I_kwDOCoBobc6nSxfV",
-      "title": "[BUG] Missing server.title() function",
-      "isAssigned": true,
-      "resourcePath": "/asyncapi/parser-js/issues/1075",
-      "repo": "asyncapi/parser-js",
-      "author": "fmvilas",
-      "area": "Unknown",
-      "labels": [
-        {
-          "name": "bug",
-          "color": "d73a4a"
+          "name": "stale",
+          "color": "ededed"
         }
       ]
     },
@@ -271,63 +376,6 @@
         {
           "name": "bug",
           "color": "d73a4a"
-        }
-      ]
-    },
-    {
-      "id": "I_kwDOCoBobc5zosuk",
-      "title": "Parser do not validate and throw error when `parameters` are provided but address is null",
-      "isAssigned": true,
-      "resourcePath": "/asyncapi/parser-js/issues/875",
-      "repo": "asyncapi/parser-js",
-      "author": "derberg",
-      "area": "typescript",
-      "labels": [
-        {
-          "name": "bug",
-          "color": "d73a4a"
-        },
-        {
-          "name": "keep-open",
-          "color": "fce14b"
-        }
-      ]
-    },
-    {
-      "id": "I_kwDODtTERs5wDOAH",
-      "title": "Support decimal min and max",
-      "isAssigned": false,
-      "resourcePath": "/asyncapi/java-spring-template/issues/326",
-      "repo": "asyncapi/java-spring-template",
-      "author": "Tenischev",
-      "area": "java",
-      "labels": [
-        {
-          "name": "bug",
-          "color": "d73a4a"
-        },
-        {
-          "name": "stale",
-          "color": "ededed"
-        }
-      ]
-    },
-    {
-      "id": "I_kwDOIUldZc5XXsGH",
-      "title": "Filter out application which are not in use",
-      "isAssigned": false,
-      "resourcePath": "/asyncapi/EDAVisualiser/issues/14",
-      "repo": "asyncapi/EDAVisualiser",
-      "author": "jonaslagoni",
-      "area": "Unknown",
-      "labels": [
-        {
-          "name": "enhancement",
-          "color": "a2eeef"
-        },
-        {
-          "name": "stale",
-          "color": "ededed"
         }
       ]
     }

@@ -1,32 +1,32 @@
 [
   {
-    "image_url": "https://i.ytimg.com/vi/tnXm-zGRD0I/hqdefault.jpg",
-    "title": "AsyncAPI Community WG Meeting, 15:00 UTC Tuesday July 7th 2026",
-    "description": "https://github.com/asyncapi/community/issues/3591.",
-    "videoId": "tnXm-zGRD0I"
+    "image_url": "https://i.ytimg.com/vi/JUMlStv9XFQ/hqdefault.jpg",
+    "title": "AsyncAPI Docs Meeting, 16:00 UTC Wednesday December 2nd 2026",
+    "description": "https://github.com/asyncapi/community/issues/3662.",
+    "videoId": "JUMlStv9XFQ"
   },
   {
-    "image_url": "https://i.ytimg.com/vi/CUhWYHAZ65o/hqdefault.jpg",
-    "title": "AsyncAPI Docs Meeting, 16:00 UTC Wednesday June 24th 2026",
-    "description": "https://github.com/asyncapi/community/issues/3572.",
-    "videoId": "CUhWYHAZ65o"
+    "image_url": "https://i.ytimg.com/vi/gZBGXGyfBO0/hqdefault.jpg",
+    "title": "AsyncAPI Community WG Meeting, 15:00 UTC Tuesday November 17th 2026",
+    "description": "https://github.com/asyncapi/community/issues/3661.",
+    "videoId": "gZBGXGyfBO0"
   },
   {
-    "image_url": "https://i.ytimg.com/vi/eQTBXG7spgk/hqdefault.jpg",
-    "title": "AsyncAPI Maintainership Program Kickoff, 12:00 UTC Tuesday June 23rd 2026",
-    "description": "https://github.com/asyncapi/community/issues/3586.",
-    "videoId": "eQTBXG7spgk"
+    "image_url": "https://i.ytimg.com/vi/ZHs4JPCr624/hqdefault.jpg",
+    "title": "AI Learned From Open Source. What Does It Owe Open Source?",
+    "description": "AI has learned a lot from open source. The code, documentation, issue discussions, examples, and years of knowledge shared by ...",
+    "videoId": "ZHs4JPCr624"
   },
   {
-    "image_url": "https://i.ytimg.com/vi/XF_iP5KkHC8/hqdefault.jpg",
-    "title": "AsyncAPI Community WG Meeting, 15:00 UTC Tuesday June 16th 2026",
-    "description": "https://github.com/asyncapi/community/issues/3570.",
-    "videoId": "XF_iP5KkHC8"
+    "image_url": "https://i.ytimg.com/vi/HCj1H1JElOE/hqdefault.jpg",
+    "title": "AsyncAPI Docs Meeting, 16:00 UTC Wednesday November 4th 2026",
+    "description": "https://github.com/asyncapi/community/issues/3650.",
+    "videoId": "HCj1H1JElOE"
   },
   {
-    "image_url": "https://i.ytimg.com/vi/uIQsYEswD4s/hqdefault.jpg",
-    "title": "AsyncAPI Docs Meeting, 16:00 UTC Wednesday May 27th 2026",
-    "description": "https://github.com/asyncapi/community/issues/3549.",
-    "videoId": "uIQsYEswD4s"
+    "image_url": "https://i.ytimg.com/vi/u4WvwzCtkIc/hqdefault.jpg",
+    "title": "Stop API Drift: Provision Kafka from AsyncAPI  - Iván García Sainz-Aja",
+    "description": "",
+    "videoId": "u4WvwzCtkIc"
   }
 ]
