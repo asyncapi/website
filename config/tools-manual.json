@@ -622,7 +622,7 @@
                 "title": "API documentation generation on Bump.sh",
                 "description": "With this GitHub Action you can automatically generate your API reference (with the changelog and diff) on Bump.sh from any AsyncAPI file.",
                 "links": {
-                    "websiteUrl": "https://github.com/marketplace/actions/api-documentation-on-bump",
+                    "websiteUrl": "https://github.com/marketplace/actions/bump-sh-api-documentation-changelog",
                     "repoUrl": "https://github.com/bump-sh/github-action"
                 },
                 "filters": {
