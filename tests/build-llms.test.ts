@@ -184,6 +184,14 @@ describe('oneSentenceExcerpt', () => {
       oneSentenceExcerpt("import Notes from '@/assets/docs/fragments/notes.md'; Welcome to AsyncAPI Concepts!")
     ).toBe('Welcome to AsyncAPI Concepts!');
   });
+
+  it('does not cut a URL in half when truncating a long sentence', () => {
+    const text = 'word '.repeat(30).trim();
+
+    expect(oneSentenceExcerpt(`${text} https://crowdfunding.lfx.linuxfoundation.org/projects/asyncapi`)).toBe(
+      `${text}...`
+    );
+  });
 });
 
 describe('collectLlmsSections and indexes', () => {

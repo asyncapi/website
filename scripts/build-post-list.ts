@@ -26,6 +26,15 @@ const releaseNotes: (string | undefined)[] = [];
 // 2. <a name="my-heading-id">
 const HEADING_ID_REGEX = /[\s]*(?:\{#([a-zA-Z0-9\-_]+)\}|<a[\s]+name="([a-zA-Z0-9\-_]+)")/;
 
+const EXCERPT_MAX_LENGTH = 200;
+const FENCED_CODE_REGEX = /^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\1[`~]*\s*$/gm;
+const CODE_BLOCK_COMPONENT_REGEX = /<CodeBlock\b[\s\S]*?<\/CodeBlock>/g;
+const MDX_IMPORT_REGEX = /^import\s(?:[\w$*{},\s]+\sfrom\s+)?(['"])[^'"\n]+\1;?\s*$/gm;
+const MDX_EXPORT_REGEX = /^export\s+(?:default|const|let|var|function|async|class|\{|\*)[^\n]*(?:\n[^\n]*\S[^\n]*)*/gm;
+const ADMONITION_MARKER_REGEX = /^(\s*>\s*)\[!(?:NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]/gim;
+const INLINE_CODE_OR_JSX_TAG_REGEX =
+  /(`[^`\n]+`)|<\/?[A-Z][\w.]*(?:"[^"]*"|'[^']*'|\{(?:[^{}]|\{[^{}]*\})*\}|[^<>"'{}])*>/g;
+
 /**
  * Removes an explicit markdown heading id from the end of a heading.
  *
@@ -141,6 +150,42 @@ function stripHtmlTags(content: string) {
  */
 export function normalizeTocContent(content: string) {
   return stripHtmlTags(stripMarkdownLinks(removeTrailingHeadingId(content)));
+}
+
+/**
+ * Shortens text to a maximum length without cutting a word or URL in half.
+ *
+ * @param text - The text to shorten.
+ * @param maxLength - The maximum length of the result.
+ * @returns The text, cut at the last word boundary that fits. A single word longer than the limit is cut at the limit.
+ */
+export function truncateAtWord(text: string, maxLength: number) {
+  if (text.length <= maxLength) {
+    return text;
+  }
+
+  return text
+    .slice(0, maxLength + 1)
+    .replace(/\s+\S*$/, '')
+    .slice(0, maxLength);
+}
+
+/**
+ * Builds a plain text excerpt from the body of a page that has no excerpt in its front matter.
+ *
+ * @param content - The MDX content without front matter.
+ * @returns The beginning of the page text, without code blocks, MDX statements, JSX tags or admonition markers.
+ */
+export function generateExcerpt(content: string) {
+  const prose = content
+    .replace(FENCED_CODE_REGEX, '')
+    .replace(CODE_BLOCK_COMPONENT_REGEX, '')
+    .replace(MDX_IMPORT_REGEX, '')
+    .replace(MDX_EXPORT_REGEX, '')
+    .replace(ADMONITION_MARKER_REGEX, '$1')
+    .replace(INLINE_CODE_OR_JSX_TAG_REGEX, '$1');
+
+  return truncateAtWord(markdownToTxt(prose), EXCERPT_MAX_LENGTH);
 }
 
 /**
@@ -365,7 +410,7 @@ async function walkDirectories(
             content: normalizeTocContent(item.content)
           }));
           details.readingTime = Math.ceil(readingTime(content).minutes);
-          details.excerpt = details.excerpt || markdownToTxt(content).substr(0, 200);
+          details.excerpt = details.excerpt || generateExcerpt(content);
           details.sectionSlug = sectionSlug || slug.replace(/\.mdx$/, '');
           details.sectionWeight = sectionWeight;
           details.sectionTitle = sectionTitle;
