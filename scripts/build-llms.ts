@@ -8,6 +8,7 @@ import type { GenerateLlmsOptions, LlmsContentKind, LlmsSection } from '@/types/
 import type { Details, Result } from '@/types/scripts/build-posts-list';
 
 import { convertDocPosts } from './build-docs';
+import { truncateAtWord } from './build-post-list';
 import {
   GENERATED_ROOT_FILES,
   isOptionalSection,
@@ -115,7 +116,7 @@ export function oneSentenceExcerpt(excerpt?: string): string {
     return sentence;
   }
 
-  return `${sentence.slice(0, 177).trim()}...`;
+  return `${truncateAtWord(sentence, 177)}...`;
 }
 
 /**
