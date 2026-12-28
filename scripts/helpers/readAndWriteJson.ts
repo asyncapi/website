@@ -31,11 +31,13 @@ export async function writeJSON(readPath: string, writePath: string, dereference
     return Promise.reject(err);
   }
 
-  const dereferenced = await $RefParser.dereference(jsonContent);
+  // Only dereference $ref pointers when the caller asked for it; otherwise
+  // the converted content is written as-is.
+  const outputContent = dereference ? await $RefParser.dereference(jsonContent) : jsonContent;
 
   // Attempt to write the JSON content to file
   try {
-    await writeFile(writePath, JSON.stringify(dereferenced));
+    await writeFile(writePath, JSON.stringify(outputContent));
   } catch (err) {
     return Promise.reject(err);
   }
