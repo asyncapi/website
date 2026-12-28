@@ -74,15 +74,15 @@ export default function CliPage() {
   const image = '/img/social/cli-card.jpg';
 
   const getPkgCode = () => {
-    return '# Download latest PKG file\ncurl -OL https://github.com/asyncapi/cli/releases/latest/download/asyncapi.pkg\n# Install application on MacOS\nsudo installer -pkg asyncapi.pkg -target /';
+    return '# Download latest PKG file for Apple silicon\ncurl -OL https://github.com/asyncapi/cli/releases/latest/download/asyncapi.arm64.pkg\n# On an Intel Mac, download asyncapi.x64.pkg instead\n# Install application on MacOS\nsudo installer -pkg asyncapi.arm64.pkg -target /';
   };
 
   const setUpWin = () => {
-    return '# Download latest asyncapi.x64.exe for 64-bit Windows\n https://github.com/asyncapi/cli/releases/latest/download/asyncapi.x64.exe\n# Download asyncapi.x86.exe for 32-bit Windows\n https://github.com/asyncapi/cli/releases/latest/download/asyncapi.x86.exe';
+    return '# Download latest asyncapi.x64.exe for 64-bit Windows\n https://github.com/asyncapi/cli/releases/latest/download/asyncapi.x64.exe';
   };
 
   const setUpLinux = () => {
-    return '# For Debian based distros, you can install the AsycAPI CLI using the dpkg package manager for Debian\ncurl -OL https://github.com/asyncapi/cli/releases/latest/download/asyncapi.deb\n# To download a specific release of the CLI, run this command in your terminal\ncurl -OL https://github.com/asyncapi/cli/releases/download/<replace this with the specific CLI version e.g v0.13.0>/asyncapi.deb /';
+    return '# Download the latest release tarball\ncurl -OL https://github.com/asyncapi/cli/releases/latest/download/asyncapi.tar.gz\n# Unpack it and run the binary\ntar -xzf asyncapi.tar.gz\n# To download a specific release of the CLI, replace latest with the version tag\ncurl -OL https://github.com/asyncapi/cli/releases/download/<replace this with the specific CLI version e.g v6.3.1>/asyncapi.tar.gz';
   };
 
   return (
