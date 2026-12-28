@@ -1,6 +1,6 @@
 import { CheckIcon } from '@heroicons/react/24/outline';
 import dynamic from 'next/dynamic';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import type { SyntaxHighlighterProps } from 'react-syntax-highlighter';
 
 import Caption from '../Caption';
@@ -237,11 +237,12 @@ export default function CodeBlock({
   startingLineNumber = 1,
   textSizeClassName = 'text-xs'
 }: CodeBlockProps): React.ReactNode {
-  const [activeBlock, setActiveBlock] = useState<number>(0);
-  const [showIsCopied, setShowIsCopied] = useState<boolean>(false);
-  const [isMounted, setIsMounted] = useState<boolean>(false);
+  const [activeBlock, setActiveBlock] = React.useState<number>(0);
+  const [showIsCopied, setShowIsCopied] = React.useState<boolean>(false);
+  const [isMounted, setIsMounted] = React.useState<boolean>(false);
+  const tabRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
 
-  useEffect(() => {
+  React.useEffect(() => {
     setIsMounted(true);
   }, []);
 
@@ -249,9 +250,32 @@ export default function CodeBlock({
   codeBlocks = codeBlocks && codeBlocks.length ? codeBlocks : [{ code: children.replace(/\n$/, '') }];
 
   const tabItemsCommonClassNames =
-    'inline-block border-teal-300 py-1 px-2 mx-px cursor-pointer hover:text-teal-300 font-bold';
+    'inline-block border-teal-300 py-1 px-2 cursor-pointer hover:text-teal-300 font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-400 focus-visible:ring-offset-1 focus-visible:ring-offset-code-editor-dark rounded-t-sm';
   const tabItemsClassNames = `${tabItemsCommonClassNames} text-gray-300`;
   const tabItemsActiveClassNames = `${tabItemsCommonClassNames} text-teal-300 border-b-2`;
+
+  /**
+   * @description Handles keyboard navigation across code block tabs using Arrow keys.
+   */
+  function handleKeyDown(event: React.KeyboardEvent<HTMLButtonElement>, currentIndex: number) {
+    if (!codeBlocks || codeBlocks.length <= 1) {
+      return;
+    }
+
+    let targetIndex: number | null = null;
+
+    if (event.key === 'ArrowRight') {
+      targetIndex = (currentIndex + 1) % codeBlocks.length;
+    } else if (event.key === 'ArrowLeft') {
+      targetIndex = (currentIndex - 1 + codeBlocks.length) % codeBlocks.length;
+    }
+
+    if (targetIndex !== null) {
+      event.preventDefault();
+      setActiveBlock(targetIndex);
+      tabRefs.current[targetIndex]?.focus();
+    }
+  }
 
   /**
    * @description This function handles the copy button click event by copying the active code block to the clipboard.
@@ -283,14 +307,22 @@ export default function CodeBlock({
         {codeBlocks && codeBlocks.length > 1 && (
           <div className='pb-3 pl-1 pt-0 text-xs'>
             <nav>
-              <ul>
+              <ul role='tablist' aria-label='Code block tabs'>
                 {codeBlocks?.map((block, index) => (
-                  <li
-                    key={index}
-                    className={activeBlock === index ? tabItemsActiveClassNames : tabItemsClassNames}
-                    onClick={() => setActiveBlock(index)}
-                  >
-                    {block.title || block.language}
+                  <li key={index} role='presentation' className='inline-block mx-px'>
+                    <button
+                      ref={(element) => {
+                        tabRefs.current[index] = element;
+                      }}
+                      type='button'
+                      role='tab'
+                      aria-selected={activeBlock === index}
+                      onClick={() => setActiveBlock(index)}
+                      onKeyDown={(event) => handleKeyDown(event, index)}
+                      className={activeBlock === index ? tabItemsActiveClassNames : tabItemsClassNames}
+                    >
+                      {block.title || block.language}
+                    </button>
                   </li>
                 ))}
               </ul>
