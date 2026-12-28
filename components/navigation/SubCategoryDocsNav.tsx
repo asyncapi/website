@@ -39,42 +39,42 @@ export default function SubCategoryDocsNav({ subCategory, activeItem, onClick }:
     setOpenSubCategoryChildren(activeItem.startsWith(subCategory.item.slug));
   }, [activeItem, subCategory.item.slug]);
 
+  const hasChildren = Boolean(subCategory.children?.length);
+
   return (
     <li key={subCategory.item.title} data-testid='DocsNav-subitem'>
       <div className='flex gap-2'>
         <DocsArrow
-          isDropDown={!!subCategory.children}
+          isDropDown={hasChildren}
           activeDropDownItem={openSubCategoryChildren}
           onClick={() => setOpenSubCategoryChildren(!openSubCategoryChildren)}
+          label={subCategory.item.title}
         />
         <DocsNavItem
           {...subCategory.item}
           activeSlug={activeItem}
           defaultClassName={`font-body text-sm text-black dark:text-dark-text leading-8 ${
-            subCategory.children ? 'hover:font-semibold' : 'hover:text-secondary-600 dark:hover:text-secondary-500'
+            hasChildren ? 'hover:font-semibold' : 'hover:text-secondary-600 dark:hover:text-secondary-500'
           }`}
           inactiveClassName='font-regular'
-          activeClassName={
-            subCategory.children ? 'font-semibold dark:text-white' : 'text-secondary-600 dark:text-secondary-500'
-          }
+          activeClassName={hasChildren ? 'font-semibold dark:text-white' : 'text-secondary-600 dark:text-secondary-500'}
           onClick={onClickHandler}
         />
       </div>
-      {openSubCategoryChildren && (
+      {openSubCategoryChildren && hasChildren && (
         <ul className='ml-8 border-l border-gray-200 pl-4'>
-          {subCategory.children &&
-            subCategory.children.map((subItem) => (
-              <li key={subItem.title}>
-                <DocsNavItem
-                  {...subItem}
-                  activeSlug={activeItem}
-                  defaultClassName='font-body text-sm text-gray-700 dark:text-dark-text leading-7 hover:text-secondary-600 dark:hover:text-secondary-500'
-                  inactiveClassName='font-regular'
-                  activeClassName='text-secondary-600 dark:text-secondary-500'
-                  onClick={onClick}
-                />
-              </li>
-            ))}
+          {subCategory.children!.map((subItem) => (
+            <li key={subItem.title}>
+              <DocsNavItem
+                {...subItem}
+                activeSlug={activeItem}
+                defaultClassName='font-body text-sm text-gray-700 dark:text-dark-text leading-7 hover:text-secondary-600 dark:hover:text-secondary-500'
+                inactiveClassName='font-regular'
+                activeClassName='text-secondary-600 dark:text-secondary-500'
+                onClick={onClick}
+              />
+            </li>
+          ))}
         </ul>
       )}
     </li>

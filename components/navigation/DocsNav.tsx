@@ -85,6 +85,7 @@ export default function DocsNav({ item, active, onClick = () => {} }: DocsNavPro
           isDropDown={Object.values(subCategories).length > 0}
           activeDropDownItem={openSubCategory}
           onClick={() => setOpenSubCategory(!openSubCategory)}
+          label={item.item.title}
         />
         <DocsNavItem
           {...item.item}
