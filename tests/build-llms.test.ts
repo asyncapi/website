@@ -185,6 +185,14 @@ describe('oneSentenceExcerpt', () => {
     ).toBe('Welcome to AsyncAPI Concepts!');
   });
 
+  it('does not cut a URL in half when truncating a long sentence', () => {
+    const text = 'word '.repeat(30).trim();
+
+    expect(oneSentenceExcerpt(`${text} https://crowdfunding.lfx.linuxfoundation.org/projects/asyncapi`)).toBe(
+      `${text}...`
+    );
+  });
+
   it('returns an empty string when excerpt only contains an MDX import and truncates long sentences', () => {
     expect(oneSentenceExcerpt("import Notes from '@/assets/docs/fragments/notes.md';   ")).toBe('');
 

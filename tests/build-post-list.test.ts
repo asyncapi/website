@@ -3,7 +3,14 @@ import { join, resolve } from 'path';
 
 import type { Details, Result } from '@/types/scripts/build-posts-list';
 
-import { addItem, buildPostList, normalizeTocContent, slugifyToC } from '../scripts/build-post-list';
+import {
+  addItem,
+  buildPostList,
+  generateExcerpt,
+  normalizeTocContent,
+  slugifyToC,
+  truncateAtWord
+} from '../scripts/build-post-list';
 import { generateTempDirPath, setupTestDirectories } from './helper/buildPostListSetup';
 
 describe('buildPostList', () => {
@@ -261,6 +268,82 @@ describe('buildPostList', () => {
     const entry = output.docs.find((item) => item.slug!.includes('/section2'));
 
     expect(entry!.title).toBe('Section2');
+  });
+
+  it('generates a clean excerpt only when front matter has none', async () => {
+    const body = "import Notes from '@/assets/docs/fragments/notes.md';\n\nPage text.\n\n<Notes />\n";
+
+    await fs.writeFile(join(tempDir, 'blog', 'generated.mdx'), `---\ntitle: Generated\n---\n${body}`);
+    await fs.writeFile(join(tempDir, 'blog', 'authored.mdx'), `---\ntitle: Authored\nexcerpt: Mine\n---\n${body}`);
+    await buildPostList(postDirectories, tempDir, writeFilePath);
+
+    const output = JSON.parse(await fs.readFile(writeFilePath, 'utf-8')) as Result;
+
+    expect(output.blog.find((item) => item.slug === '/blog/generated')!.excerpt).toBe('Page text.');
+    expect(output.blog.find((item) => item.slug === '/blog/authored')!.excerpt).toBe('Mine');
+  });
+
+  describe('generateExcerpt', () => {
+    it.each([
+      [
+        'import lines and Mermaid diagrams',
+        "import BindingsOverview from '@/assets/docs/fragments/bindings-overview.md'\n\nThe diagram:\n\n```mermaid\ngraph TD\n  A[AsyncAPI Document] --> B((Servers))\n```\n\n<BindingsOverview />\n\nAfter.",
+        'The diagram:\n\nAfter.'
+      ],
+      ['side-effect and multi-line imports', 'import "a.css";\nimport {\n  A,\n  B\n} from "b";\n\nText.', 'Text.'],
+      ['export statements', "export const meta = {\n  title: 'x'\n};\n\nText.", 'Text.'],
+      [
+        'admonition markers',
+        '> [!NOTE]\n> Create new docs directories only when needed.',
+        'Create new docs directories only when needed.'
+      ],
+      [
+        'JSX tags with nested JSX in their props',
+        '<Warning\ntitle="HacktoberFest 2020 has finished"\ndescription={\n<span>Check out our <Link href="/blog/x">summary</Link>. There\'s more!</span>\n}\n/>\n\n## What is AsyncAPI',
+        'What is AsyncAPI'
+      ],
+      ['CodeBlock components', '<CodeBlock language="yaml">\n{`asyncapi: 3.0.0`}\n</CodeBlock>\n\nText.', 'Text.']
+    ])('removes %s', (_description, input, expected) => {
+      expect(generateExcerpt(input)).toBe(expected);
+    });
+
+    it('keeps the text inside paired JSX tags', () => {
+      expect(generateExcerpt('<Remember>\nKeep this.\n</Remember>')).toBe('Keep this.');
+    });
+
+    it('keeps inline code and prose that only looks like MDX', () => {
+      const text = 'import your document from the CLI, then use <Text> to render it.';
+
+      expect(generateExcerpt(text.replace('<Text>', '`<Text>`'))).toBe(text);
+    });
+
+    it('keeps a CodeBlock component shown as inline code', () => {
+      expect(generateExcerpt('Use `<CodeBlock>example</CodeBlock>` to show code.')).toBe(
+        'Use <CodeBlock>example</CodeBlock> to show code.'
+      );
+    });
+
+    it('does not treat inline code with triple backticks as a code fence', () => {
+      expect(generateExcerpt('```literal```\n\nKeep this.\n\n```js\nignored()\n```')).toBe('literal\n\nKeep this.');
+    });
+
+    it('ends at a word boundary', () => {
+      const text = 'word '.repeat(38).trim();
+
+      expect(generateExcerpt(`${text} https://crowdfunding.lfx.linuxfoundation.org/projects/asyncapi`)).toBe(text);
+    });
+  });
+
+  describe('truncateAtWord', () => {
+    it.each([
+      ['keeps text that fits', 'one two', 7, 'one two'],
+      ['keeps a word that ends exactly at the limit', 'one two three', 7, 'one two'],
+      ['drops a word that does not fit', 'one two three', 9, 'one two'],
+      ['treats a tab as a word boundary', 'one\ttwo three', 5, 'one'],
+      ['cuts a single word longer than the limit', 'abcdefgh', 5, 'abcde']
+    ])('%s', (_description, text, maxLength, expected) => {
+      expect(truncateAtWord(text, maxLength)).toBe(expected);
+    });
   });
 
   describe('slugifyToC', () => {
