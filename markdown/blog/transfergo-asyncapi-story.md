@@ -2,7 +2,6 @@
 title: How TransferGo adopted AsyncAPI
 date: 2025-10-15T7:26:58+02:00
 type: Communication
-canonical: transfergo-asyncapi
 tags: ['transfergo', 'fintech', 'asyncapi', 'modelina', 'event-catalog', 'microcks']
 cover: /img/posts/may-2021-at-asyncapi/cover.webp
 authors:
