@@ -153,7 +153,7 @@ export default function EventsAndUpdates() {
                   We meet every week to discuss the future of AsyncAPI and event-driven architectures. Join us to share
                   your ideas, ask questions, and connect with the community.{' '}
                   <TextLink
-                    href='/community/meetings'
+                    href='/docs/community/060-meetings-and-communication/MEETINGS_ORGANIZATION'
                     className='text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300'
                   >
                     Learn more about our meetings
@@ -164,7 +164,7 @@ export default function EventsAndUpdates() {
                     <GoogleCalendarButton href='https://calendar.google.com/calendar/u/0?cid=Y19xOXRzZWlnbG9tZHNqNm5qdWh2YnB0czExY0Bncm91cC5jYWxlbmRhci5nb29nbGUuY29t' />
                   </li>
                   <li>
-                    <SubscribeButton href='/community/meetings' />
+                    <SubscribeButton href='#meetings-newsletter' target='_self' />
                   </li>
                   <li>
                     <ICSFileButton href='https://calendar.google.com/calendar/ical/c_q9tseiglomdsj6njuhvbpts11c%40group.calendar.google.com/public/basic.ics' />
@@ -172,6 +172,21 @@ export default function EventsAndUpdates() {
                 </ul>
               </div>
             </section>
+          </div>
+
+          {/* Weekly Meetings Email Section */}
+          <div
+            id='meetings-newsletter'
+            className='mt-16 scroll-mt-24 rounded-3xl p-8 shadow-xl sm:p-12'
+            style={{ background: 'linear-gradient(90deg, #5B4EFF 0%, #06b6d4 100%)' }}
+          >
+            <NewsletterSubscribe
+              type='Meetings'
+              title='Get a weekly email in your inbox'
+              subtitle="You'll receive a weekly email with a summary of all the planned meetings for this week."
+              className='text-center'
+              dark
+            />
           </div>
         </Container>
       </div>
