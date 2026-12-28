@@ -184,6 +184,16 @@ describe('oneSentenceExcerpt', () => {
       oneSentenceExcerpt("import Notes from '@/assets/docs/fragments/notes.md'; Welcome to AsyncAPI Concepts!")
     ).toBe('Welcome to AsyncAPI Concepts!');
   });
+
+  it('returns an empty string when excerpt only contains an MDX import and truncates long sentences', () => {
+    expect(oneSentenceExcerpt("import Notes from '@/assets/docs/fragments/notes.md';   ")).toBe('');
+
+    const longSentence = 'A'.repeat(200);
+    const truncated = oneSentenceExcerpt(longSentence);
+
+    expect(truncated).toHaveLength(180);
+    expect(truncated.endsWith('...')).toBe(true);
+  });
 });
 
 describe('collectLlmsSections and indexes', () => {
@@ -389,5 +399,90 @@ describe('generateLlmsFiles', () => {
 
     expect(redirects).toContain('/docs/reference/specification/latest.md /docs/reference/specification/v3.1.0.md 302!');
     expect(redirects).not.toContain('/docs/reference/specification/latest.md /docs/reference/specification/v3.0.0.md');
+  });
+
+  it('loads config/posts.json from disk, inlines fragments, sorts blogs, and groups leftover docs sections', async () => {
+    const posts = fixturePosts();
+
+    posts.docsTree.welcome = {
+      item: { title: 'Welcome', isRootSection: true, isSection: true, weight: 0 },
+      children: {}
+    };
+    posts.docs.push(
+      {
+        title: 'Protocol Deep Dive',
+        slug: '/docs/concepts/deep',
+        id: 'pages/docs/concepts/deep.mdx',
+        rootSectionId: 'concepts'
+      },
+      {
+        title: 'Custom Guide',
+        slug: '/docs/guides/intro',
+        id: 'pages/docs/guides/intro.mdx',
+        rootSectionId: 'guides'
+      }
+    );
+    posts.blog.unshift({
+      title: 'Older blog',
+      slug: '/blog/older',
+      id: 'pages/blog/older.mdx'
+    });
+
+    await writeSource(siteRoot, 'config/posts.json', JSON.stringify(posts));
+    await writeSource(siteRoot, 'assets/docs/fragments/note.md', 'Shared fragment note.');
+    await writeSource(
+      siteRoot,
+      'markdown/docs/concepts/deep.md',
+      [
+        "import Note from '@/assets/docs/fragments/note.md';",
+        "import Missing from '@/assets/docs/fragments/missing.md';",
+        '',
+        'Deep body.',
+        '',
+        '<Note />',
+        '<Missing />'
+      ].join('\n')
+    );
+    await writeSource(siteRoot, 'markdown/docs/guides/intro.md', 'Guides intro.');
+    await writeSource(siteRoot, 'markdown/blog/older.md', 'Older post body.');
+    await writeSource(siteRoot, 'public/docs/nested/sub/old.md', 'stale nested file');
+
+    await generateLlmsFiles({
+      siteRoot,
+      markdownDir: join(siteRoot, 'markdown'),
+      publicDir: join(siteRoot, 'public')
+    });
+
+    const deep = await readFile(join(siteRoot, 'public/docs/concepts/deep.md'), 'utf8');
+    const llmsTxt = await readFile(join(siteRoot, 'public/llms.txt'), 'utf8');
+    const sections = llmsTxt.split(/\n(?=## )/);
+    const conceptsSection = sections.find((section) => section.startsWith('## Concepts'));
+    const guidesSection = sections.find((section) => section.startsWith('## Guides'));
+    const helloIdx = llmsTxt.indexOf('[Hello blog]');
+    const olderIdx = llmsTxt.indexOf('[Older blog]');
+
+    expect(deep).toContain('Shared fragment note.');
+    expect(conceptsSection).toContain('[Protocol Deep Dive](https://www.asyncapi.com/docs/concepts/deep.md)');
+    expect(guidesSection).toContain('[Custom Guide](https://www.asyncapi.com/docs/guides/intro.md)');
+    expect(helloIdx).toBeGreaterThan(-1);
+    expect(olderIdx).toBeGreaterThan(-1);
+    expect(helloIdx).toBeLessThan(olderIdx);
+    await expect(readFile(join(siteRoot, 'public/docs/nested/sub/old.md'), 'utf8')).rejects.toThrow();
+  });
+
+  it('ignores non-directory blog placeholders during cleanup when no blogs are generated', async () => {
+    const posts = fixturePosts();
+
+    posts.blog = [];
+    await writeSource(siteRoot, 'public/blog', 'not a directory');
+
+    await generateLlmsFiles({
+      posts,
+      siteRoot,
+      markdownDir: join(siteRoot, 'markdown'),
+      publicDir: join(siteRoot, 'public')
+    });
+
+    expect(await readFile(join(siteRoot, 'public/blog'), 'utf8')).toBe('not a directory');
   });
 });
