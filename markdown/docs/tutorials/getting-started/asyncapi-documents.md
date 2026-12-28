@@ -11,8 +11,8 @@ An AsyncAPI document is a file that defines and annotates the different componen
 
 The file format must be JSON or YAML; however, only the subset of YAML that matches the JSON capabilities is allowed.
 
-<CodeBlock>
-{`asyncapi: 3.1.0
+```yaml
+asyncapi: 3.1.0
 info:
   title: Example application
   version: '0.1.0'
@@ -38,8 +38,8 @@ operations:
   publishUserSignedup:
     action: 'send'
     channel:
-      $ref: '#/channels/userSignup'`}
-</CodeBlock>
+      $ref: '#/channels/userSignup'
+```
 
 The AsyncAPI document is a machine-readable definition of your Event-Driven API. That document can be used afterward to generate documentation and code, validate the messages that `Example application` sends, and even apply API management policies to your messages before they arrive at the broker.
 
