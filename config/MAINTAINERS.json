@@ -55,8 +55,7 @@
         "slack": "U02TAMG2VKN",
         "twitter": "AksNema",
         "availableForHire": true,
-        "isTscMember": true,
-        "tscMemberSince": "2023-07-05",
+        "isTscMember": false,
         "repos": [
             "website"
         ],
@@ -69,8 +68,7 @@
         "slack": "U057J527M24",
         "twitter": "thisisanshg",
         "availableForHire": true,
-        "isTscMember": true,
-        "tscMemberSince": "2024-05-29",
+        "isTscMember": false,
         "repos": [
             "website"
         ],
@@ -254,8 +252,7 @@
         "linkedin": "maciej-urba\u0144czyk-909547164",
         "slack": "U01EB02BP7A",
         "company": "Travelping GmbH",
-        "isTscMember": true,
-        "tscMemberSince": "2023-07-05",
+        "isTscMember": false,
         "repos": [
             "generator",
             "asyncapi-react",
@@ -278,8 +275,7 @@
         "twitter": "_acebuild",
         "slack": "U01RWDD69PZ",
         "availableForHire": false,
-        "isTscMember": true,
-        "tscMemberSince": "2023-07-05",
+        "isTscMember": false,
         "repos": [
             "asyncapi-react",
             "conference-website"
@@ -889,5 +885,16 @@
             "community"
         ],
         "githubID": 16149591
+    },
+    {
+        "name": "Prince Onyeanuna",
+        "github": "Aahil13",
+        "twitter": "OnyeanunaE",
+        "availableForHire": true,
+        "isTscMember": false,
+        "repos": [
+            "community"
+        ],
+        "githubID": 63567230
     }
 ]
