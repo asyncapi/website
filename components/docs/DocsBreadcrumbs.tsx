@@ -35,7 +35,7 @@ export default function DocsBreadcrumbs({ breadcrumbs }: Readonly<IDocsBreadcrum
               </span>
             ) : (
               <Link
-                href={crumb.slug}
+                href={crumb.href}
                 className='transition-colors hover:text-secondary-500 hover:underline focus:text-secondary-500 focus:outline-none'
               >
                 {crumb.title}
