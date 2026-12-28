@@ -16,9 +16,17 @@ import IconLanguage from '../icons/Language';
 export default function LanguageSelect({ className = '', onChange = () => {}, options = [], selected }: SelectProps) {
   const { langMap } = i18nextConfig;
 
+
+
+ const languageLabel = options[0]
+  ? langMap[options[0].text.toLowerCase() as keyof typeof langMap] ||
+    options[0].text
+  : null;
+
   return (
     <div className='relative inline-block'>
-      <div className='relative flex items-center gap-2'>
+      {options.length > 1 ? (
+        <div className='relative flex items-center gap-2'>
         {/* Display Icon Next to the Select Box */}
         <IconLanguage className='pointer-events-none absolute left-3 text-gray-600' />
         <select
@@ -36,6 +44,11 @@ export default function LanguageSelect({ className = '', onChange = () => {}, op
           ))}
         </select>
       </div>
+        ): options.length ===1 ?(
+           <span className="text-sm font-medium text-gray-700">
+             {languageLabel}
+            </span>
+        ):null}
     </div>
   );
 }
