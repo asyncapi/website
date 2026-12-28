@@ -6,9 +6,11 @@
         "emailInput": "Your email",
         "subscribeBtn": "Subscribe",
         "successTitle": "Thank you for subscribing!",
+        "subscribeAgainBtn": "Subscribe again",
         "errorTitle": "Something went wrong",
         "errorSubtitle": "Subscription failed, please let us know about it by submitting a bug",
-        "errorLinkText": "here"
+        "errorLinkText": "here",
+        "tryAgainBtn": "Try again"
     },
     "newsroomSection": {
         "title": "Latest news and blogs",
