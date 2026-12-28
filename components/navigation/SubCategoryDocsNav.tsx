@@ -46,6 +46,7 @@ export default function SubCategoryDocsNav({ subCategory, activeItem, onClick }:
           isDropDown={!!subCategory.children}
           activeDropDownItem={openSubCategoryChildren}
           onClick={() => setOpenSubCategoryChildren(!openSubCategoryChildren)}
+          label={subCategory.item.title}
         />
         <DocsNavItem
           {...subCategory.item}
