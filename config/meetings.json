@@ -1,72 +1,93 @@
 [
   {
     "title": "AsyncAPI Docs Meeting",
-    "calLink": "https://www.google.com/calendar/event?eid=ZzlqcTcyYzhnYmI0bzlnbG9qbnZsczlwaGMgY19xOXRzZWlnbG9tZHNqNm5qdWh2YnB0czExY0Bn",
-    "url": "https://github.com/asyncapi/community/issues/3507",
+    "calLink": "https://www.google.com/calendar/event?eid=ZDFkaWVnYTU4MGkwM3Q0ZTVkMnF1dTZmZWMgY19xOXRzZWlnbG9tZHNqNm5qdWh2YnB0czExY0Bn",
+    "url": "https://github.com/asyncapi/community/issues/3607",
     "banner": "",
-    "date": "2026-04-29T16:00:00.000Z"
+    "date": "2026-09-02T16:00:00.000Z"
   },
   {
     "title": "AsyncAPI Community WG Meeting",
-    "calLink": "https://www.google.com/calendar/event?eid=bGxpNWJpMnF2YWltbDJ2dG1vMTVibTcwMGsgY19xOXRzZWlnbG9tZHNqNm5qdWh2YnB0czExY0Bn",
-    "url": "https://github.com/asyncapi/community/issues/3548",
+    "calLink": "https://www.google.com/calendar/event?eid=azlvZzBlMGNhaWptMDY3Ym11MTNncmlpOG8gY19xOXRzZWlnbG9tZHNqNm5qdWh2YnB0czExY0Bn",
+    "url": "https://github.com/asyncapi/community/issues/3623",
     "banner": "https://github.com/user-attachments/assets/b4e255b8-5c7e-4821-82c9-3bcbc18b68ef",
-    "date": "2026-05-26T15:00:00.000Z"
+    "date": "2026-09-15T15:00:00.000Z"
   },
   {
-    "title": "AsyncAPI Docs Meeting",
-    "calLink": "https://www.google.com/calendar/event?eid=OGxpajEwa2IycW40OWl1b3Azbm9mbzZzb2sgY19xOXRzZWlnbG9tZHNqNm5qdWh2YnB0czExY0Bn",
-    "url": "https://github.com/asyncapi/community/issues/3549",
+    "title": " AsyncAPI Docs Meeting",
+    "calLink": "https://www.google.com/calendar/event?eid=YzJub2trMWY0MWtwZmo4M28wZ2luajFncnMgY19xOXRzZWlnbG9tZHNqNm5qdWh2YnB0czExY0Bn",
+    "url": "https://github.com/asyncapi/community/issues/3628",
     "banner": "",
-    "date": "2026-05-27T16:00:00.000Z"
+    "date": "2026-09-30T16:00:00.000Z"
   },
   {
-    "title": "AsyncAPI Community WG Meeting",
-    "calLink": "https://www.google.com/calendar/event?eid=cWozYmhwa2lobTVoZGhvcmZkNzNzbzFhczAgY19xOXRzZWlnbG9tZHNqNm5qdWh2YnB0czExY0Bn",
-    "url": "https://github.com/asyncapi/community/issues/3570",
+    "title": " AsyncAPI Community WG Meeting",
+    "calLink": "https://www.google.com/calendar/event?eid=NDdramFjNWdtbjdvYjBhZTZoN2Y3ZHN1ZjAgY19xOXRzZWlnbG9tZHNqNm5qdWh2YnB0czExY0Bn",
+    "url": "https://github.com/asyncapi/community/issues/3629",
     "banner": "https://github.com/user-attachments/assets/b4e255b8-5c7e-4821-82c9-3bcbc18b68ef",
-    "date": "2026-06-16T15:00:00.000Z"
+    "date": "2026-10-06T15:00:00.000Z"
   },
   {
     "title": "Governance Board Meeting",
-    "calLink": "https://www.google.com/calendar/event?eid=dmpoZmhlbTZ0ZGU0ajZrMHFta2RucTNvbWMgY19xOXRzZWlnbG9tZHNqNm5qdWh2YnB0czExY0Bn",
-    "url": "https://github.com/asyncapi/community/issues/3571",
+    "calLink": "https://www.google.com/calendar/event?eid=M3ByNm5rNmwydTV1aTRsYnVzNTZxdGtzYmcgY19xOXRzZWlnbG9tZHNqNm5qdWh2YnB0czExY0Bn",
+    "url": "https://github.com/asyncapi/community/issues/3630",
     "banner": "",
-    "date": "2026-06-03T15:00:00.000Z"
+    "date": "2026-09-22T15:30:00.000Z"
   },
   {
-    "title": "AsyncAPI Docs Meeting",
-    "calLink": "https://www.google.com/calendar/event?eid=YmtyMWVucjg3MTZwZzJidTRmNjVsNHBiMGcgY19xOXRzZWlnbG9tZHNqNm5qdWh2YnB0czExY0Bn",
-    "url": "https://github.com/asyncapi/community/issues/3572",
+    "title": "Governance Board Meeting",
+    "calLink": "https://www.google.com/calendar/event?eid=OGlsYjI1dDc5NW9nNnAzbzVodDZ0cWl1czggY19xOXRzZWlnbG9tZHNqNm5qdWh2YnB0czExY0Bn",
+    "url": "https://github.com/asyncapi/community/issues/3637",
     "banner": "",
-    "date": "2026-06-24T16:00:00.000Z"
+    "date": "2026-10-06T15:30:00.000Z"
   },
   {
-    "title": "AsyncAPI Maintainership Program Kickoff",
-    "calLink": "https://www.google.com/calendar/event?eid=Z3B0NmE3aGUwNTQ1aGs3N2I2Ym05OHNqaGMgY19xOXRzZWlnbG9tZHNqNm5qdWh2YnB0czExY0Bn",
-    "url": "https://github.com/asyncapi/community/issues/3586",
+    "title": "Governance Board Meeting",
+    "calLink": "https://www.google.com/calendar/event?eid=bWRmdHYyYTBlNXFtZHIyMWNsYXJnYW1kZDAgY19xOXRzZWlnbG9tZHNqNm5qdWh2YnB0czExY0Bn",
+    "url": "https://github.com/asyncapi/community/issues/3648",
     "banner": "",
-    "date": "2026-06-23T12:00:00.000Z"
+    "date": "2026-10-20T15:30:00.000Z"
   },
   {
     "title": "AsyncAPI Community WG Meeting",
-    "calLink": "https://www.google.com/calendar/event?eid=MjliaWcwajZia3NkNWg3bzY3bXBrZTdicjAgY19xOXRzZWlnbG9tZHNqNm5qdWh2YnB0czExY0Bn",
-    "url": "https://github.com/asyncapi/community/issues/3591",
+    "calLink": "https://www.google.com/calendar/event?eid=N3VtcGNjdHNydDF2a210bW0xcm52amtqZm8gY19xOXRzZWlnbG9tZHNqNm5qdWh2YnB0czExY0Bn",
+    "url": "https://github.com/asyncapi/community/issues/3649",
     "banner": "https://github.com/user-attachments/assets/b4e255b8-5c7e-4821-82c9-3bcbc18b68ef",
-    "date": "2026-07-07T15:00:00.000Z"
+    "date": "2026-10-27T15:00:00.000Z"
   },
   {
     "title": "AsyncAPI Docs Meeting",
-    "calLink": "https://www.google.com/calendar/event?eid=NGsxYXNwZ281Z2pyYTRlZ2w3OGc2ZmdndmMgY19xOXRzZWlnbG9tZHNqNm5qdWh2YnB0czExY0Bn",
-    "url": "https://github.com/asyncapi/community/issues/3600",
+    "calLink": "https://www.google.com/calendar/event?eid=cmNucHVmbjZyOWtoMmRwdW1wMDZha29zcWcgY19xOXRzZWlnbG9tZHNqNm5qdWh2YnB0czExY0Bn",
+    "url": "https://github.com/asyncapi/community/issues/3650",
     "banner": "",
-    "date": "2026-07-29T16:00:00.000Z"
+    "date": "2026-11-04T16:00:00.000Z"
+  },
+  {
+    "title": "Governance Board Meeting",
+    "calLink": "https://www.google.com/calendar/event?eid=YzFqMmtqcjE0OWkyamlpdDBxa3FpNWlkb2cgY19xOXRzZWlnbG9tZHNqNm5qdWh2YnB0czExY0Bn",
+    "url": "https://github.com/asyncapi/community/issues/3658",
+    "banner": "",
+    "date": "2026-11-03T15:30:00.000Z"
+  },
+  {
+    "title": "Governance Board Meeting",
+    "calLink": "https://www.google.com/calendar/event?eid=dGtzcm81bmV1OHZoZjdwY2VocWlwMWpvOHMgY19xOXRzZWlnbG9tZHNqNm5qdWh2YnB0czExY0Bn",
+    "url": "https://github.com/asyncapi/community/issues/3659",
+    "banner": "",
+    "date": "2026-11-17T15:30:00.000Z"
   },
   {
     "title": "AsyncAPI Community WG Meeting",
-    "calLink": "https://www.google.com/calendar/event?eid=bmU4cmY4N2dvOWxsMGJkODRrcDJhZ2M1MGMgY19xOXRzZWlnbG9tZHNqNm5qdWh2YnB0czExY0Bn",
-    "url": "https://github.com/asyncapi/community/issues/3601",
+    "calLink": "https://www.google.com/calendar/event?eid=MGVybGdsNnBuMHJtdnBnMnJsdG1hZTkyNHMgY19xOXRzZWlnbG9tZHNqNm5qdWh2YnB0czExY0Bn",
+    "url": "https://github.com/asyncapi/community/issues/3661",
     "banner": "https://github.com/user-attachments/assets/b4e255b8-5c7e-4821-82c9-3bcbc18b68ef",
-    "date": "2026-07-28T15:00:00.000Z"
+    "date": "2026-11-17T15:00:00.000Z"
+  },
+  {
+    "title": "AsyncAPI Docs Meeting",
+    "calLink": "https://www.google.com/calendar/event?eid=amV2Y3FvZDNoZ25wYTFlaXFlazZjYTh0dnMgY19xOXRzZWlnbG9tZHNqNm5qdWh2YnB0czExY0Bn",
+    "url": "https://github.com/asyncapi/community/issues/3662",
+    "banner": "",
+    "date": "2026-12-02T16:00:00.000Z"
   }
 ]

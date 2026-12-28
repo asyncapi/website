@@ -19,6 +19,7 @@ Templates are grouped by **type**, which must be one of the following:
 - `client`: Templates that generate clients
 - `sdk` (not yet implemented): Template that generate full sdk's
 - `config` (not yet implemented): Template that generate configuration files
+- `server` (not yet implemented): Templates that generate a server application implementing the API, e.g. a WebSocket server
 
 > **Note:**  
 > The **directory name is always plural** (e.g., `clients`), but the **type recorded in metadata and package name is singular** (e.g., `client`), except for `docs`.
@@ -32,16 +33,16 @@ All template directories must follow this convention:
 packages/templates/{type}/[protocol]/[target]/[stack]
 ```
 
-- `type`: One of `docs`, `clients`, `sdks`, or `configs`.
-- `protocol`: (Only for `clients` and `sdks`) The protocol this template supports, e.g. `websocket`, `http`, `kafka`.
+- `type`: One of `docs`, `clients`, `sdks`, `configs`, or `servers`.
+- `protocol`: (Only for `clients`, `sdks`, and `servers`) The protocol this template supports, e.g. `websocket`, `http`, `kafka`.
 - `target`: The output language, markup, or format, e.g. `javascript`, `python`, `html`, `yaml`.
-- `stack`: (Optional, for `clients` and `sdks`) Used for technology stack, e.g. `express`, `quarkus`.
+- `stack`: (Optional, for `clients`, `sdks`, and `servers`) Used for technology stack, e.g. `express`, `quarkus`.
 
 #### Type-specific rules
 
 - **docs/configs**:  
   Path must be `type/target` (e.g., `docs/html` or `configs/yaml`).
-- **clients/sdks**:  
+- **clients/sdks/servers**:  
   Path must be `type/protocol/target` or `type/protocol/target/stack` (e.g., `clients/websocket/javascript`, `sdks/kafka/java/spring`).
 
 ### Required files
@@ -52,10 +53,13 @@ Every template directory **must include**:
 
 ## Metadata and naming conventions
 
-Generator build runs a script that normalize metadata for baked-in templates and their naming:
+Generator build runs a script that normalizes metadata for baked-in templates and their naming:
 - Adds/updates metadata in `.ageneratorrc` file. You do not have to maintain it manually.
 - Validates/updates template name in `package.json` file of given template. The name always starts with `core-template-` prefix.
-- Generates JSON file with list of baked in templates and stores the list inside the generator: `apps/generator/lib/templates/BakedInTemplatesList.json`
+- Generates JSON file with list of baked-in templates and stores the list inside the generator: `apps/generator/lib/templates/BakedInTemplatesList.json`
+
+> **Note:**
+> The `metadata` block in `.ageneratorrc` and the `name` in `package.json` are auto-generated from the template's folder path by [`apps/generator/scripts/build-templates.js`](https://github.com/asyncapi/generator/blob/master/apps/generator/scripts/build-templates.js), which runs on every `npm run build` and automatically before tests. Do not edit them manually — the build overwrites them, and any other comments you add to `.ageneratorrc` are dropped when the file is re-serialized. To change a template's metadata, rename or move its directory and run `npm run build`.
 
 #### Example
 
