@@ -26,6 +26,14 @@ const releaseNotes: (string | undefined)[] = [];
 // 2. <a name="my-heading-id">
 const HEADING_ID_REGEX = /[\s]*(?:\{#([a-zA-Z0-9\-_]+)\}|<a[\s]+name="([a-zA-Z0-9\-_]+)")/;
 
+const EXCERPT_MAX_LENGTH = 200;
+const CODE_FENCE_REGEX = /^(?:`{3,}|~{3,})/;
+const INLINE_CODE_OR_CODE_BLOCK_REGEX = /(`[^`\n]+`)|<CodeBlock\b[\s\S]*?<\/CodeBlock>/g;
+const MDX_IMPORT_REGEX = /^import\s(?:[\w$*{},\s]+\sfrom\s+)?(['"])[^'"\n]+\1;?\s*$/gm;
+const MDX_EXPORT_REGEX = /^export\s+(?:default|const|let|var|function|async|class|\{|\*)[^\n]*(?:\n[^\n]*\S[^\n]*)*/gm;
+const ADMONITION_MARKER_REGEX = /^([ \t]*>[ \t]*)\[!(?:NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]/gim;
+const INLINE_CODE_OR_JSX_TAG_START_REGEX = /`[^`\n]+`|<\/?[A-Z]/g;
+
 /**
  * Removes an explicit markdown heading id from the end of a heading.
  *
@@ -141,6 +149,130 @@ function stripHtmlTags(content: string) {
  */
 export function normalizeTocContent(content: string) {
   return stripHtmlTags(stripMarkdownLinks(removeTrailingHeadingId(content)));
+}
+
+/**
+ * Shortens text to a maximum length without cutting a word or URL in half.
+ *
+ * @param text - The text to shorten.
+ * @param maxLength - The maximum length of the result.
+ * @returns The text, cut at the last word boundary that fits. A single word longer than the limit is cut at the limit.
+ */
+export function truncateAtWord(text: string, maxLength: number) {
+  if (text.length <= maxLength) {
+    return text;
+  }
+
+  let boundary = maxLength;
+
+  while (boundary > 0 && !/\s/.test(text[boundary])) {
+    boundary -= 1;
+  }
+
+  return text.slice(0, boundary > 0 ? boundary : maxLength).trimEnd();
+}
+
+/**
+ * Removes fenced code blocks from markdown content.
+ *
+ * @param content - The markdown content to clean.
+ * @returns The content without fenced code blocks.
+ */
+function stripFencedCode(content: string) {
+  let openFence = '';
+
+  return content
+    .split('\n')
+    .filter((line) => {
+      const trimmed = line.trim();
+      const fence = CODE_FENCE_REGEX.exec(trimmed)?.[0] ?? '';
+
+      if (openFence) {
+        if (fence.startsWith(openFence) && fence === trimmed) {
+          openFence = '';
+        }
+
+        return false;
+      }
+
+      if (!fence || (fence.startsWith('`') && trimmed.includes('`', fence.length))) {
+        return true;
+      }
+
+      openFence = fence;
+
+      return false;
+    })
+    .join('\n');
+}
+
+/**
+ * Finds the end of a JSX tag, skipping any `>` inside quoted or braced props.
+ *
+ * @param content - The content to inspect.
+ * @param start - The position of the opening `<`.
+ * @returns The index after the closing `>`, or -1 when the tag is never closed.
+ */
+function getJsxTagEnd(content: string, start: number) {
+  let quote = '';
+  let braceDepth = 0;
+
+  for (let index = start + 1; index < content.length; index += 1) {
+    const char = content[index];
+
+    if (quote) {
+      quote = char === quote ? '' : quote;
+    } else if (braceDepth === 0 && '<>'.includes(char)) {
+      return char === '>' ? index + 1 : -1;
+    } else if (braceDepth === 0 && '"\''.includes(char)) {
+      quote = char;
+    } else if (char === '{') {
+      braceDepth += 1;
+    } else if (char === '}') {
+      braceDepth -= 1;
+    }
+  }
+
+  return -1;
+}
+
+/**
+ * Removes JSX component tags, keeping the text between them and any inline code.
+ *
+ * @param content - The MDX content to clean.
+ * @returns The content without JSX component tags.
+ */
+function stripJsxTags(content: string) {
+  let result = '';
+  let lastIndex = 0;
+
+  for (const match of content.matchAll(INLINE_CODE_OR_JSX_TAG_START_REGEX)) {
+    const isTag = match[0].startsWith('<') && match.index >= lastIndex;
+    const tagEnd = isTag ? getJsxTagEnd(content, match.index) : -1;
+
+    if (tagEnd !== -1) {
+      result += content.slice(lastIndex, match.index);
+      lastIndex = tagEnd;
+    }
+  }
+
+  return result + content.slice(lastIndex);
+}
+
+/**
+ * Builds a plain text excerpt from the body of a page that has no excerpt in its front matter.
+ *
+ * @param content - The MDX content without front matter.
+ * @returns The beginning of the page text, without code blocks, MDX statements, JSX tags or admonition markers.
+ */
+export function generateExcerpt(content: string) {
+  const prose = stripFencedCode(content)
+    .replace(INLINE_CODE_OR_CODE_BLOCK_REGEX, '$1')
+    .replace(MDX_IMPORT_REGEX, '')
+    .replace(MDX_EXPORT_REGEX, '')
+    .replace(ADMONITION_MARKER_REGEX, '$1');
+
+  return truncateAtWord(markdownToTxt(stripJsxTags(prose)), EXCERPT_MAX_LENGTH);
 }
 
 /**
@@ -365,7 +497,7 @@ async function walkDirectories(
             content: normalizeTocContent(item.content)
           }));
           details.readingTime = Math.ceil(readingTime(content).minutes);
-          details.excerpt = details.excerpt || markdownToTxt(content).substr(0, 200);
+          details.excerpt = details.excerpt || generateExcerpt(content);
           details.sectionSlug = sectionSlug || slug.replace(/\.mdx$/, '');
           details.sectionWeight = sectionWeight;
           details.sectionTitle = sectionTitle;
