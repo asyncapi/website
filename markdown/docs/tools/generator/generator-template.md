@@ -30,7 +30,7 @@ Before you begin, make sure you have the following set up:
 > If you choose to run the broker on localhost, then in the further steps, replace all occurrences of `test.mosquitto.org` with `localhost` and run the following Docker command:  
 >  
 > ```sh
-> docker run -d --name mosquitto -p 1883:1883 eclipse-mosquitto
+> docker run -d --name mosquitto -p 1883:1883 eclipse-mosquitto:2.1.4-alpine mosquitto -c /mosquitto-no-auth.conf
 > ```
 >  
 > This starts an Eclipse Mosquitto broker locally on your machine, listening on port 1883.  
@@ -44,7 +44,7 @@ Before you create the template, you'll need to have an [AsyncAPI document](https
 
 ``` yml
 
-asyncapi: 3.0.1
+asyncapi: 3.0.0
 
 info:
   title: Temperature Service
@@ -88,14 +88,18 @@ components:
 1. Create a new directory for your template named **python-mqtt-client-template**.
 2. Install the AsyncAPI CLI using the command `npm install -g @asyncapi/cli`.
 3. Create a new folder **test/fixtures** with a file named **asyncapi.yml** in your fixtures directory. This file is used to define the **structure** of your template. You can copy the above example and paste it in your **asyncapi.yml** document.
-4. Create a new file named **package.json** in your **python-mqtt-client-template** directory. This file is used to define the **dependencies** for your template.
+4. Create a new file named **package.json** in your **python-mqtt-client-template** directory. This file is used to define the **dependencies** for your template. Make sure to include `@asyncapi/generator` alongside your other dependencies here.
 5. Create a new folder **python-mqtt-client-template/template**. Create a new file named **index.js** in your **template** directory. This file is used to define the **logic** for your template.
-6. Create a **test.py** file to validate the logic of your application. Don't worry about this file for now. The tutorial will tell you how to create it later.
+6. Navigate into your template directory and run a single installation command to install all defined dependencies locally (this is required for the CLI to execute template commands):
+   ```bash
+   cd python-mqtt-client-template
+   npm install
+   ```
 
 Now your directory should look like this:
 
-```
-python-mqtt-client-template 
+```text
+python-mqtt-client-template
 ├── template
 │   └── index.js
 ├── test
@@ -121,7 +125,7 @@ The **package.json** file is used to define the dependencies for your template. 
     "supportedProtocols": ["mqtt"]
   },
   "dependencies": {
-    "@asyncapi/generator-react-sdk": "^0.2.25"
+    "@asyncapi/generator-react-sdk": "^1.1.3"
   },
   "devDependencies": {
     "rimraf": "^5.0.0"
@@ -162,7 +166,7 @@ The code snippet above does the following:
 2. The `asyncapi` argument is an instance of the [AsyncAPI Parser](https://www.asyncapi.com/docs/tools/generator/parser). It will allow you to access the content of the AsyncAPI document in your template using helper functions.
 3. The `asyncapi.info().title()` is using the info() helper function to return the info object from the AsyncAPI document illustrated in the code snippet below:
 
-``` json
+``` yml
 info:
   title: Temperature Service
   version: 1.0.0
@@ -286,6 +290,12 @@ New temperature detected 72955029 sent to temperature/changed
 
 To make sure your **test.py** and client code works check if the broker really receives temperature-related messages. You can do it using an [MQTT CLI](https://hivemq.github.io/mqtt-cli/) using docker. Run the command `docker run hivemq/mqtt-cli sub -t temperature/changed -h test.mosquitto.org` in your terminal. It will download the image if you don't have it locally, then the CLI will connect to the broker, subscribe to the `temperature/changed` topic and then output the temperature ids on the terminal.
 
+> For testing against a local Docker broker, route to the host machine:
+
+```bash
+docker run hivemq/mqtt-cli sub -t temperature/changed -h host.docker.internal
+```
+
 ### 3. Update the template with client code
 
 Open [**index.js**](#indexjs-file) and copy the content of [**client.py**](#1-create-the-client) and replace `{asyncapi.info().title()}` with it. It should look like the code snippet below now:
@@ -335,7 +345,7 @@ In **package.json** you can have the scripts property that you invoke by calling
         "supportedProtocols": ["mqtt"]
       },
       "dependencies": {
-        "@asyncapi/generator-react-sdk": "^0.2.25"
+        "@asyncapi/generator-react-sdk": "^1.1.3"
       },
       "devDependencies": {
         "rimraf": "^5.0.0"
@@ -437,13 +447,13 @@ import { File, Text } from '@asyncapi/generator-react-sdk'
 export default function ({ asyncapi, params }) {
   return (
     <File name="client.py">
-    // 2
+      {/* 2 */}
       <Text newLines={2}>import paho.mqtt.client as mqtt</Text>
-    // 3
+      {/* 3 */}
       <Text newLines={2}>mqttBroker = "{asyncapi.servers().get(params.server).host()}"</Text>
-    // 4
+      {/* 4 */}
       <Text newLines={2}>class {asyncapi.info().title().replaceAll(' ', '')}Client:</Text>
-    // 5
+      {/* 5 */}
       <Text indent={2} newLines={2}>
         {`def __init__(self):
             self.client = mqtt.Client()
@@ -516,11 +526,11 @@ export function TopicFunction({ operations }) {
 }
 
 /*
- * This function returns a list of objects, one for each channel with two properties, name and topic
- * name - holds information about the operationId provided in the AsyncAPI document
- * topic - holds information about the address of the topic
+ * This function returns a list of objects, one for each operation with two properties, name and topic
+ * name - holds the ID of the operation from the AsyncAPI document
+ * topic - holds the address of the channel the operation uses
  *
- * As input it requires a list of Channel models from the parsed AsyncAPI document
+ * As input it requires a list of Operation models from the parsed AsyncAPI document
  */
 function getTopics(operations) {
   let topicsDetails = [];
@@ -530,20 +540,20 @@ function getTopics(operations) {
     if (!channels.length) return;
 
     const channel = channels[0];
-    const operationId = op.operationId() || op.id();
-    
+    const operationId = op.id();
+
     topicsDetails.push({
       name: operationId.charAt(0).toUpperCase() + operationId.slice(1),
       topic: channel.address()
     });
   });
-  
+
   return topicsDetails;
 }
 ```
 
-`{ operations }`: the `TopicFunction` component accepts a custom prop called operations and in your template code 
-`getTopics(operations)`: Returns a list of objects, one for each operation with two properties; name and topic. The **name** holds information about the `operationId` provided in the AsyncAPI document (or a generated ID if operationId is not set) while the **topic** holds information about the address of the topic from the operation's associated channel.
+- `{ operations }`: the `TopicFunction` component accepts a custom prop called `operations`. In your template code, you pass it the operations marked with `action: receive`.
+- `getTopics(operations)`: returns a list of objects, one for each operation, with two properties: `name` and `topic`. The `name` holds the operation ID, which is the key of the operation in the `operations` section of the AsyncAPI document. The `topic` holds the address of the channel the operation uses.
 
 Import the `TopicFunction` component in your template code in **index.js** and add the template code to generate the functions to topics that the `Temperature Service` application is subscribed to. In your case, the final version of your template code should look like this:
 

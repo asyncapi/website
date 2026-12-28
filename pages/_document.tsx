@@ -11,12 +11,31 @@ class MyDocument extends Document {
   }
 
   render() {
+    // Localized pages live under pages/[lang]/, so the locale is the `lang` route parameter.
     // eslint-disable-next-line no-underscore-dangle
-    const currentLocale = this.props.__NEXT_DATA__.query.locale || i18nextConfig.i18n.defaultLocale;
+    const currentLocale = this.props.__NEXT_DATA__.query.lang || i18nextConfig.i18n.defaultLocale;
 
     return (
       <Html lang={currentLocale as string}>
         <Head>
+          {/* Blocking script to apply dark mode before React hydrates - prevents flash */}
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `
+                (function() {
+                  try {
+                    var theme = localStorage.getItem('theme');
+                    // Visitors with no saved choice get dark mode. A stored "light" choice stays light.
+                    var shouldUseDark = theme !== 'light';
+                    if (shouldUseDark) {
+                      document.documentElement.classList.add('dark');
+                    }
+                    document.documentElement.classList.add('transitions-enabled');
+                  } catch (e) {}
+                })();
+              `
+            }}
+          />
           {/* Load Work Sans font */}
           <link rel='preconnect' href='https://fonts.googleapis.com' />
           <link rel='preconnect' href='https://fonts.gstatic.com' crossOrigin='anonymous' />

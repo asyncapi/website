@@ -16,7 +16,6 @@ describe('Home Page E2E Tests Using Base Components', () => {
     ['Case Studies', () => homePage.goToCaseStudiesPage()],
     ['Tools', () => homePage.goToToolsPage()],
     ['Community', () => homePage.goToCommunityPage()],
-    ['Roadmap', () => homePage.goToRoadmapPage()],
   ];
 
   navigationTests.forEach(([name, nav]) => {
@@ -35,11 +34,32 @@ describe('Home Page E2E Tests Using Base Components', () => {
     homePage.verifyGithubStarButton();
   });
 
-  it('should show the "Read the Docs" button', () => {
-    homePage.verifyReadTheDocsButton();
+  it('should show the primary CTA Slack button', () => {
+    homePage.verifySlackCTAButton();
   });
 
-  it('should display the "Let us know here!" link with correct URL', () => {
+  it('shows the Slack screenshot that matches the stored theme', () => {
+    const lightSrc = '/img/homepage/slack-wg-community-light.webp';
+    const darkSrc = '/img/homepage/slack-wg-community-dark.webp';
+
+    cy.visit('/en', {
+      onBeforeLoad(win) {
+        win.localStorage.setItem('theme', 'light');
+      }
+    });
+    cy.get(`img[src="${lightSrc}"]`).scrollIntoView().should('be.visible');
+    cy.get(`img[src="${darkSrc}"]`).should('not.be.visible');
+
+    cy.visit('/en', {
+      onBeforeLoad(win) {
+        win.localStorage.setItem('theme', 'dark');
+      }
+    });
+    cy.get(`img[src="${darkSrc}"]`).scrollIntoView().should('be.visible');
+    cy.get(`img[src="${lightSrc}"]`).should('not.be.visible');
+  });
+
+  it('should display the Google Calendar link', () => {
     homePage.verifyLetUsKnowLink();
   });
 

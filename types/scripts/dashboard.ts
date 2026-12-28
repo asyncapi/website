@@ -31,10 +31,6 @@ interface Assignees {
   totalCount: number;
 }
 
-interface TimelineItems {
-  updatedAt: string;
-}
-
 interface Comments {
   totalCount: number;
   pageInfo?: PageInfo;
@@ -70,31 +66,33 @@ export interface PullRequestById {
   node: {
     reactions: Reactions;
     reviews: Reviews;
-    timelineItems: TimelineItems;
+    updatedAt: string;
     comments: Comments;
   } & BasicIssueOrPR;
+  rateLimit: RateLimit;
 }
 
 export interface IssueById {
   node: {
-    timelineItems: TimelineItems;
+    updatedAt: string;
     reactions: Reactions;
     comments: Comments;
     reviews: Reviews;
   } & BasicIssueOrPR;
+  rateLimit: RateLimit;
 }
 
 export interface GoodFirstIssues extends BasicIssueOrPR {}
 
 export interface HotDiscussionsIssuesNode extends BasicIssueOrPR {
-  timelineItems: TimelineItems;
+  updatedAt: string;
   reactions: Reactions;
   comments: Comments;
   reviews: Reviews;
 }
 
 export interface HotDiscussionsPullRequestsNode extends BasicIssueOrPR {
-  timelineItems: TimelineItems;
+  updatedAt: string;
   reactions: Reactions;
   reviews: Reviews;
   comments: Comments;

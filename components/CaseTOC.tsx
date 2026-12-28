@@ -95,7 +95,7 @@ function TOCItem({ item, index, currSelected, closeMenu }: TOCItemProps) {
       <nav className='relative block max-w-max'>
         <a
           className={twMerge(
-            'font-normal mb-1 flex items-center font-sans text-sm text-gray-900 antialiased transition duration-100 ease-in-out hover:underline',
+            'font-normal mb-1 flex items-center font-sans text-sm dark:text-white text-gray-900 antialiased transition duration-100 ease-in-out hover:underline',
             active && 'font-bold text-primary-500'
           )}
           href={`#${item.slug}`}
@@ -106,11 +106,17 @@ function TOCItem({ item, index, currSelected, closeMenu }: TOCItemProps) {
           {item.content}
         </a>
         {item.children && item.children.length > 0 && (
-          <span onClick={() => setOpen(!open)} className='absolute -right-6 top-0 cursor-pointer '>
+          <button
+            type='button'
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-label={`${open ? 'Collapse' : 'Expand'} ${item.content} section`}
+            className='absolute -right-6 top-0 cursor-pointer'
+          >
             <ArrowRight
               className={`${open ? 'rotate-90' : '0'} h-5 text-gray-500 transition duration-200 ease-in-out`}
             />
-          </span>
+          </button>
         )}
       </nav>
       {item.children && item.children.length > 0 && (
@@ -168,23 +174,26 @@ export default function CaseTOC({ className, cssBreakingPoint = 'xl', toc }: Cas
               open && 'mb-4'
             } flex-1 text-primary-500 font-medium uppercase tracking-wide text-sm font-sans antialiased ${
               cssBreakingPoint === 'xl'
-                ? 'xl:mb-4 xl:text-xs xl:text-gray-900 xl:font-bold'
-                : 'lg:mb-4 lg:text-xs lg:text-gray-900 lg:font-bold'
+                ? 'xl:mb-4 xl:text-xs xl:text-gray-900 dark:text-gray-300 xl:font-bold'
+                : 'lg:mb-4 lg:text-xs lg:text-gray-900 dark:text-gray-300 lg:font-bold'
             }`
           )}
         >
           On this page
         </h5>
-        <div
+        <button
+          type='button'
           className={`text-underline p4 text-center ${cssBreakingPoint === 'xl' ? 'xl:hidden' : 'lg:hidden'}`}
           onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-label={`${open ? 'Collapse' : 'Expand'} table of contents`}
         >
           <ArrowRight
             className={`${
               open ? '-rotate-90' : 'rotate-90'
             } -mt-0.5 h-6 text-primary-500 transition duration-200 ease-in-out`}
           />
-        </div>
+        </button>
       </div>
       <div className={`${!open && 'hidden'} ${cssBreakingPoint === 'xl' ? 'xl:block' : 'lg:block'}`}>
         <ul className='mt-2'>

@@ -30,7 +30,7 @@ export default function SilverSponsors({ className = '' }: SilverSponsorsProps):
             <SponsorImage
               src={sponsor.imageSrc}
               alt={sponsor.altText}
-              className={sponsor.imageClass}
+              className={`${sponsor?.imageClass} rounded-lg bg-white p-2`}
               data-testid='SilverSponsors-img'
             />
           </a>

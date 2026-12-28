@@ -16,11 +16,21 @@ https://www.asyncapi.io/* https://www.asyncapi.com/:splat 301!
 /docs/getting-started/security /docs/tutorials/getting-started/security 301!
 /docs/tutorials/streetlights /docs/tutorials/create-asyncapi-document 301!
 /docs/community/tooling /docs/tools 301!
+/docs/community/030-project-vision-strategy-goals/2025_Community_Goals /docs/community/030-project-vision-strategy-goals/2025-community-goals 301!
+/docs/community/030-project-vision-strategy-goals/2025_marketing_strategy /docs/community/030-project-vision-strategy-goals/2025-marketing-strategy 301!
+/docs/community/030-project-vision-strategy-goals/2026_Community_Goals /docs/community/030-project-vision-strategy-goals/2026-community-goals 301!
+/docs/community/maintainership-guide /docs/community/051-maintainership-guide 301!
+/docs/community/maintainership-guide/* /docs/community/051-maintainership-guide/:splat 301!
+/docs/community/070-marketing/webinar_planning_template /docs/community/070-marketing/webinar-planning-template 301!
+/docs/community/070-marketing/webinar_series_initiative /docs/community/070-marketing/webinar-series-initiative 301!
 
 # Redirection will be handled automatically by Action.
 # LATEST-SPEC-REDIRECTION:START
 /docs/reference/specification/latest /docs/reference/specification/v3.1.0 302!
 # LATEST-SPEC-REDIRECTION:END
+
+# Markdown twin of /docs/reference/specification/latest
+/docs/reference/specification/latest.md /docs/reference/specification/v3.1.0.md 302!
 
 # SPEC-REDIRECTION:START
 /docs/reference/specification/3.1.0 /docs/reference/specification/v3.1.0 302!
@@ -46,6 +56,15 @@ https://www.asyncapi.io/* https://www.asyncapi.com/:splat 301!
 /docs/specifications/1.0.0 https://github.com/asyncapi/asyncapi/blob/master/versions/1.0.0/asyncapi.md 302!
 /docs/specifications/1.1.0 https://github.com/asyncapi/asyncapi/blob/master/versions/1.1.0/asyncapi.md 302!
 /docs/specifications/1.2.0 https://github.com/asyncapi/asyncapi/blob/master/versions/1.2.0/asyncapi.md 302!
+/docs/specifications/latest /docs/reference/specification/latest 302!
+/docs/specifications/2.0.0 https://v2.asyncapi.com/docs/reference/specification/v2.0.0 302!
+/docs/specifications/v2.0.0 https://v2.asyncapi.com/docs/reference/specification/v2.0.0 302!
+/docs/specifications/v2.1.0 https://v2.asyncapi.com/docs/reference/specification/v2.1.0 302!
+/docs/specifications/v2.2.0 https://v2.asyncapi.com/docs/reference/specification/v2.2.0 302!
+/docs/specifications/v2.3.0 https://v2.asyncapi.com/docs/reference/specification/v2.3.0 302!
+/docs/specifications/v2.4.0 https://v2.asyncapi.com/docs/reference/specification/v2.4.0 302!
+/docs/specifications/v2.5.0 https://v2.asyncapi.com/docs/reference/specification/v2.5.0 302!
+/docs/specifications/v2.6.0 https://v2.asyncapi.com/docs/reference/specification/v2.6.0 302!
 /docs/reference/specification/1.0.0 https://github.com/asyncapi/asyncapi/blob/master/versions/1.0.0/asyncapi.md 302!
 /docs/reference/specification/1.1.0 https://github.com/asyncapi/asyncapi/blob/master/versions/1.1.0/asyncapi.md 302!
 /docs/reference/specification/1.2.0 https://github.com/asyncapi/asyncapi/blob/master/versions/1.2.0/asyncapi.md 302!
@@ -54,7 +73,7 @@ https://www.asyncapi.io/* https://www.asyncapi.com/:splat 301!
 /asyncapi-react https://asyncapi.github.io/asyncapi-react 301!
 
 # Slack
-/slack-invite https://join.slack.com/t/asyncapi/shared_invite/zt-3qi8p8s2u-HxfLFE0Fx~RkpxK5yRBEmA 302!
+/slack-invite https://join.slack.com/t/asyncapi/shared_invite/zt-4h1yldg5h-NYflxVG8s_Eo~1CouSa_Ag 302!
 
 # Central Maven repository verification
 /OSSRH-63280 https://github.com/asyncapi/java-asyncapi
@@ -70,6 +89,7 @@ https://www.asyncapi.io/* https://www.asyncapi.com/:splat 301!
 
 # Additional redirection
 /community/meetings /community/events 301!
+/community/events /community/events-and-updates 301!
 /cheatsheet https://github.com/asyncapi/website/tree/master/cheatsheet 302!
 
 # Short URLs
