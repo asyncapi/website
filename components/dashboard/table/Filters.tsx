@@ -17,9 +17,13 @@ interface FilterProps {
 }
 
 /**
- * @description Hook that alerts clicks outside of the passed ref
+ * @description Hook that alerts clicks outside of the passed ref, ignoring clicks on an optional trigger ref
  */
-function useOutsideAlerter(ref: RefObject<any>, setOpen: (open: boolean) => void) {
+export function useOutsideAlerter(
+  ref: RefObject<HTMLElement | null>,
+  setOpen: (open: boolean) => void,
+  triggerRef?: RefObject<Element | null>
+) {
   /**
    * @description This useEffect handles the click event outside of the element
    */
@@ -28,7 +32,13 @@ function useOutsideAlerter(ref: RefObject<any>, setOpen: (open: boolean) => void
      * @description Alert if clicked on outside of element
      */
     function handleClickOutside(event: MouseEvent) {
-      if (ref.current && !ref.current.contains(event.target)) {
+      const target = event.target as Node | null;
+
+      if (
+        ref.current &&
+        !ref.current.contains(target) &&
+        (!triggerRef?.current || !triggerRef.current.contains(target))
+      ) {
         setOpen(false);
       }
     }
@@ -39,7 +49,7 @@ function useOutsideAlerter(ref: RefObject<any>, setOpen: (open: boolean) => void
       // Unbind the event listener on clean up
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [ref, setOpen]);
+  }, [ref, setOpen, triggerRef]);
 }
 
 /**
@@ -86,9 +96,9 @@ export default function Filters({
     middleware: [offset(10), flip(), shift({ padding: 10 })]
   });
 
-  const wrapperRef = useRef(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
 
-  useOutsideAlerter(wrapperRef, setOpen);
+  useOutsideAlerter(wrapperRef, setOpen, refs.domReference);
   const areas = allIssues.map((issue) => issue.area);
   const uniqueAreas = ['All', ...Array.from(new Set(areas))].map((area) => ({
     value: area === undefined ? 'All' : area,
@@ -104,7 +114,7 @@ export default function Filters({
   return (
     <>
       <button
-        onClick={() => setOpen(!open)}
+        onClick={() => setOpen((prev) => !prev)}
         ref={refs.setReference}
         className={`flex items-center justify-center w-8 h-8 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-dark-background hover:bg-gray-50 dark:hover:bg-dark-card transition-all duration-200 hover:shadow-md ${className}`}
         aria-label='Filter issues'
@@ -147,7 +157,7 @@ export default function Filters({
                   <h4 className='text-sm sm:text-base font-semibold dark:text-white'>Filter Issues</h4>
                 </div>
                 <button
-                  onClick={() => setOpen(!open)}
+                  onClick={() => setOpen(false)}
                   className='ml-auto p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors flex-shrink-0'
                   aria-label='Close filter menu'
                 >
