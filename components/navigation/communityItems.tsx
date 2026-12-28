@@ -6,6 +6,7 @@ import IconDashboard from '../icons/Dashboard';
 import IconGithubOrganization from '../icons/GithubOrganization';
 import IconNewsroom from '../icons/Newsroom';
 import IconSlack from '../icons/Slack';
+import IconStar from '../icons/Star';
 import IconTSC from '../icons/TSC';
 import IconUsersGroup from '../icons/UsersGroup';
 
@@ -51,6 +52,12 @@ const communityItems: CommunityItem[] = [
     title: 'Ambassadors',
     href: '/community/ambassadors',
     description: 'Passionate about APIs? Become an AsyncAPI Ambassador and help shape the future of APIs.'
+  },
+  {
+    icon: IconStar,
+    title: 'Stars',
+    href: '/community/stars',
+    description: 'Recognize community members who helped throughout the year.'
   },
   {
     icon: IconUsersGroup,
