@@ -22,7 +22,7 @@ We are excited to announce and welcome our new Silver sponsor, [Aklivity](https:
 Additionally, we welcome back [RedHat](https://www.redhat.com/en) back as our Bronze sponsor for 2024. We extend our gratitude to [Hugo Guerrero](https://www.linkedin.com/in/hugo-guerrero), our AsyncAPI Ambassador, for connecting the right people from RedHat.
 
 <a href='https://www.redhat.com/' target='_blank'>
-<img src='/img/sponsors/redhat.svg' alt='redhat' width='500px' />
+<img src='/img/posts/sponsors/redhat.svg' alt='redhat' width='500px' />
 </a>
 
 We encourage organizations to support the initiative by getting involved either financially, through employee participation, service provision, or hosting an AsyncAPI event. Please refer [to our AsyncAPI Financial Summary](https://www.asyncapi.com/finance) for a detailed breakdown.

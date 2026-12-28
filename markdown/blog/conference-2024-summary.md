@@ -56,12 +56,12 @@ I want to thank our financial sponsors, [Gravitee.io](https://www.gravitee.io/) 
 Additionally, we were able to provide partial assistance to speakers at the Paris conference and covered the logistics of swag shipment.
 
 <a href='https://www.gravitee.io/' target='_blank'>
-<img src='/img/sponsors/gravitee.io_logo.jpg' alt='gravitee.io' width='500px' />
+<img src='/img/posts/sponsors/gravitee.io_logo.jpg' alt='gravitee.io' width='500px' />
 </a>
 
 
 <a href='https://www.postman.com/' target='_blank'>
-<img src='/img/sponsors/postman.png' alt='postman' width='500px' />
+<img src='/img/posts/sponsors/postman.png' alt='postman' width='500px' />
 </a>
 
 ## Special Shout Out

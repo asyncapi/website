@@ -77,7 +77,7 @@ AACoT'23 was only possible with our Event Hosts and Sponsors. These organization
 
 
 <a href='https://www.postman.com/' target='_blank'>
-<img src='/img/sponsors/postman.png' alt='postman' width='500px' />
+<img src='/img/posts/sponsors/postman.png' alt='postman' width='500px' />
 </a>
 
 <a href='https://www.apidays.global/' target='_blank'>

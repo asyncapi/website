@@ -69,13 +69,13 @@ With the help of these amazing organizations and individuals, AsyncAPI was able 
 ### Meet the Sponsors
 Platinum Sponsor
 <a href='https://www.postman.com/' target='_blank'>
-<img src='/img/sponsors/postman.png' alt='postman' width='500px' /> 
+<img src='/img/posts/sponsors/postman.png' alt='postman' width='500px' /> 
 </a>
 
 Gold Sponsor
 
 <a href='https://ably.com/' target='_blank'>
-<img src='/img/sponsors/ably.png' alt='ably' width='400px' />
+<img src='/img/posts/sponsors/ably.png' alt='ably' width='400px' />
 </a>
 
 

@@ -17,7 +17,7 @@ May has been a fantastic month for our community. We are delighted to announce t
 
 
 <a href='https://gravitee.io/' target='_blank'>
-<img src='/img/sponsors/gravitee.io_logo.jpg' alt='Gravitee.io' width='500px' />
+<img src='/img/posts/sponsors/gravitee.io_logo.jpg' alt='Gravitee.io' width='500px' />
 </a>
 
 Furthermore, we are thrilled to welcome [SmartBear](http://www.smartbear.com/) as our Silver sponsor; thanks to [Frank Kilcommins](https://www.linkedin.com/in/frank-kilcommins/) for making this happen.
