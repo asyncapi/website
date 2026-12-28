@@ -88,7 +88,7 @@ AsyncAPI creator, [Fran Mendez](https://twitter.com/fmvilas), published AsyncAPI
 
 > **tl;dr** <br/> AsyncAPI becomes the #1 API specification for defining and developing APIs. Any kind of APIs.
 
-Go to the [roadmap](/roadmap) view to check out what it means and what needs to be done to get there.
+Go to the roadmap view to check out what it means and what needs to be done to get there.
 
 We need a lot of help to complete this roadmap. Without engagement and support of the community, all of this is just wishful thinking. All hands aboard, we're waiting [here](https://www.asyncapi.com/slack-invite/).
 
