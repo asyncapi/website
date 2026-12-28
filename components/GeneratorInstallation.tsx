@@ -21,9 +21,9 @@ interface GeneratorFlags {
  * @description This component displays generator installation options.
  */
 export default function GeneratorInstallation() {
-  const [template, setTemplate] = useState<string>('@asyncapi/html-template@3.0.0');
+  const [template, setTemplate] = useState<string>('@asyncapi/html-template@3.5.6');
   // By default we will have output folder flag so its set here.
-  const [params, setParams] = useState<string>('-o example --use-new-generator');
+  const [params, setParams] = useState<string>('-o example');
   const [specPath, setSpecPath] = useState<string>('https://asyncapi.com/s/asyncapiv2');
 
   const generatorflags = generatorflagList as GeneratorFlags;
