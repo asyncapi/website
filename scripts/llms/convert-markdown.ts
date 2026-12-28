@@ -418,7 +418,9 @@ function ensureTitleHeading(content: string, title?: string, description?: strin
  * @param options - title, slug, fragment reader, and known slugs for link rewriting
  */
 export function convertMarkdown(source: string, options: ConvertMarkdownOptions = {}): string {
-  const { data, content } = frontMatter(source);
+  // Normalize CRLF/CR upfront so heading checks, callouts, and newline collapsing behave consistently across OSes.
+  const normalizedSource = source.replace(/\r\n?/g, '\n');
+  const { data, content } = frontMatter(normalizedSource);
   const title = options.title || (typeof data.title === 'string' ? data.title : undefined);
   const description =
     options.description || (typeof data.description === 'string' ? data.description : undefined) || options.excerpt;
