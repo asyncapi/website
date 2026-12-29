@@ -120,7 +120,7 @@ export default function NewsletterSubscribe({
         </Heading>
         <Paragraph className='mb-8' textColor={paragraphTextColor}>
           {ready ? t('errorSubtitle') : errorSubtitle}{' '}
-          <TextLink href='https://github.com/asyncapi/website/issues/new?template=bug.md' target='_blank'>
+          <TextLink href='https://github.com/asyncapi/website/issues/new?template=bug.yml' target='_blank'>
             {ready ? t('errorLinkText') : 'here'}
           </TextLink>
         </Paragraph>

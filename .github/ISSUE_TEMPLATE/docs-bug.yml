@@ -1,0 +1,43 @@
+name: 📑🐞 Docs Bug
+description: Report mistakes and/or bugs in AsyncAPI Docs.
+labels: "📑 docs"
+title: "[📑🐞 Docs Bug]: "
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting mistakes and/or bugs 🐞 in AsyncAPI Docs 📑. We appreciate your contribution! 🙂
+        
+        Before proceeding, please make sure to check if someone already filed the same bug report in our [Dev Docs Board](https://github.com/orgs/asyncapi/projects/8).
+  - type: textarea
+    id: describe-bug
+    attributes:
+      label: Describe the bug you found in AsyncAPI Docs.
+      description: Is there a bug in one of our code snippets? Did we explain a concept incorrectly? Please share a clear and concise description of what the bug or mistake is.
+      placeholder: "I would like to file an AsyncAPI 📑🐞 Docs Bug report about..."
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce-bug
+    attributes:
+      label: Attach any resources that can help us understand the issue.
+      description: Send us screenshots, direct quotes of the text that has issues, a link to the GitHub repository with project that has issues, etc. Help us reproduce this Docs issue.
+      placeholder: "Please find attached a screenshot of the text with issues..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Code of Conduct
+      description: By submitting this issue, you agree to follow our [Code of Conduct](https://github.com/asyncapi/.github/blob/master/CODE_OF_CONDUCT.md)
+      options:
+        - label: I agree to follow this project's Code of Conduct
+          required: true
+  - type: dropdown
+    attributes:
+      label: Are you willing to work on this issue?
+      description: This is absolutely not required, but we are happy to guide you in the contribution process.
+      options:
+        - "Yes I am willing to submit a PR!"
+        - "No, someone else can work on it" 
