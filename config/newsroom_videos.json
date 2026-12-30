@@ -1,32 +1,32 @@
 [
   {
-    "image_url": "https://i.ytimg.com/vi/8aPUIFnVNjY/hqdefault.jpg",
-    "title": "AsyncAPI Community WG Meeting, 15:00 UTC Tuesday October 6th 2026",
-    "description": "https://github.com/asyncapi/community/issues/3629.",
-    "videoId": "8aPUIFnVNjY"
+    "image_url": "https://i.ytimg.com/vi/JUMlStv9XFQ/hqdefault.jpg",
+    "title": "AsyncAPI Docs Meeting, 16:00 UTC Wednesday December 2nd 2026",
+    "description": "https://github.com/asyncapi/community/issues/3662.",
+    "videoId": "JUMlStv9XFQ"
   },
   {
-    "image_url": "https://i.ytimg.com/vi/4uILaCAAkxk/hqdefault.jpg",
-    "title": "AsyncAPI Docs Meeting, 16:00 UTC Wednesday September 30th 2026",
-    "description": "https://github.com/asyncapi/community/issues/3628.",
-    "videoId": "4uILaCAAkxk"
+    "image_url": "https://i.ytimg.com/vi/gZBGXGyfBO0/hqdefault.jpg",
+    "title": "AsyncAPI Community WG Meeting, 15:00 UTC Tuesday November 17th 2026",
+    "description": "https://github.com/asyncapi/community/issues/3661.",
+    "videoId": "gZBGXGyfBO0"
   },
   {
-    "image_url": "https://i.ytimg.com/vi/KuuKTUfMiV0/hqdefault.jpg",
-    "title": "Making AI Agents Reliable Event-Driven API Consumers with Arazzo",
-    "description": "AI agents are increasingly expected to act across any of your APIs, publishing to a queue, waiting on a webhook, correlating an ...",
-    "videoId": "KuuKTUfMiV0"
+    "image_url": "https://i.ytimg.com/vi/ZHs4JPCr624/hqdefault.jpg",
+    "title": "AI Learned From Open Source. What Does It Owe Open Source?",
+    "description": "AI has learned a lot from open source. The code, documentation, issue discussions, examples, and years of knowledge shared by ...",
+    "videoId": "ZHs4JPCr624"
   },
   {
-    "image_url": "https://i.ytimg.com/vi/PNlbq0-nxa8/hqdefault.jpg",
-    "title": "Governance Board Meeting, 15:30 UTC Tuesday September 22nd 2026",
-    "description": "https://github.com/asyncapi/community/issues/3630.",
-    "videoId": "PNlbq0-nxa8"
+    "image_url": "https://i.ytimg.com/vi/HCj1H1JElOE/hqdefault.jpg",
+    "title": "AsyncAPI Docs Meeting, 16:00 UTC Wednesday November 4th 2026",
+    "description": "https://github.com/asyncapi/community/issues/3650.",
+    "videoId": "HCj1H1JElOE"
   },
   {
-    "image_url": "https://i.ytimg.com/vi/SlYXfDg7dik/hqdefault.jpg",
-    "title": "AsyncAPI Community WG Meeting, 15:00 UTC Tuesday September 15th 2026",
-    "description": "https://github.com/asyncapi/community/issues/3623.",
-    "videoId": "SlYXfDg7dik"
+    "image_url": "https://i.ytimg.com/vi/u4WvwzCtkIc/hqdefault.jpg",
+    "title": "Stop API Drift: Provision Kafka from AsyncAPI  - Iván García Sainz-Aja",
+    "description": "",
+    "videoId": "u4WvwzCtkIc"
   }
 ]

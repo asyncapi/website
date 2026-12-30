@@ -82,7 +82,7 @@ For more in-depth information, [explore the HDI Case Study on our website](https
 
 ## AsyncAPI Ambassador
 
-We are pleased to welcome [Manuel Ottlik](https://www.linkedin.com/in/manuelottlik), Product Owner of the Integration Platform at HDI Global SE, as our [AsyncAPI Ambassador](https://www.asyncapi.com/community/ambassadors/manuelottlik).
+We are pleased to welcome [Manuel Ottlik](https://www.linkedin.com/in/manuelottlik), Product Owner of the Integration Platform at HDI Global SE, as our [AsyncAPI Ambassador](https://www.asyncapi.com/community/ambassadors).
 
   <Profiles profiles={[
   {
