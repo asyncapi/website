@@ -69,15 +69,15 @@ export default function MobileNavMenu({
       <div className='mx-2 rounded-2xl'>
         <div className='shadow-xs divide-y divide-gray-100/50 dark:divide-gray-700/50 rounded-2xl bg-white/90 dark:bg-dark-card/90 backdrop-blur-xl border border-gray-200/50 dark:border-gray-700/50'>
           <div className='space-y-6 px-5 pb-6 pt-5'>
-            <div className='flex items-center justify-between'>
+            <div className='flex items-center justify-between gap-2'>
               <Link
                 href='/'
                 className='cursor-pointer transition-transform hover:scale-105'
                 data-testid='MobileNav-Logo'
               >
-                <AsyncAPILogo className='h-10 w-auto' />
+                <AsyncAPILogo className='h-8 w-auto min-w-0 sm:h-10' />
               </Link>
-              <div className='justify-content -mr-2 flex flex-row items-center gap-1' data-testid='MobileNav-button'>
+              <div className='justify-content -mr-2 flex shrink-0 flex-row items-center gap-1' data-testid='MobileNav-button'>
                 <SearchButton
                   className='flex items-center rounded-lg p-2.5 text-gray-700 dark:text-gray-200 transition-all duration-200 ease-in-out hover:bg-gray-100/80 dark:hover:bg-gray-700/50 hover:scale-105 active:scale-95'
                   aria-label='Open Search'
