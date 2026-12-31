@@ -386,7 +386,8 @@ describe('buildPostList', () => {
     it.each([
       ['Francisco Méndez Vilas', 'francisco-méndez-vilas'],
       ['Diátaxis framework and content buckets', 'diátaxis-framework-and-content-buckets'],
-      ['⚠️ What happens if you break the rules?', '\uFE0F-what-happens-if-you-break-the-rules']
+      ['⚠️ What happens if you break the rules?', '\uFE0F-what-happens-if-you-break-the-rules'],
+      ['H₂O', 'ho']
     ])('matches the rendered heading id for "%s"', (heading, expected) => {
       expect(slugifyToC(heading)).toBe(expected);
     });
