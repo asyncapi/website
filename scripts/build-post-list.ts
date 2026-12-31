@@ -286,7 +286,7 @@ function slugifyHeading(content: string) {
     .toLowerCase()
     .trim()
     .replaceAll(/\s/g, '-')
-    .replaceAll(/[^\p{L}\p{M}\p{N}_-]+/gu, '');
+    .replaceAll(/[^\p{L}\p{M}\p{Nd}\p{Nl}_-]+/gu, '');
 }
 
 /**
