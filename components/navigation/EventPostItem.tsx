@@ -25,7 +25,7 @@ interface EventPostItemProps {
 function EventPostItem({ post, className = '', id }: EventPostItemProps): React.JSX.Element {
   const localTime = dayjs().format('YYYY-MM-DD'); // store localTime
   const currentDate = `${localTime}T00:00:00.000Z`;
-  const title = post.title || '';
+  const title = (post.title || '').toLowerCase();
   let type = '';
 
   if (title.includes('community')) {
