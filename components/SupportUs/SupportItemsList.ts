@@ -3,6 +3,8 @@ interface ISupportItemType {
   imgSrc: string;
   imgTitle: string;
   imgClass: string;
+  width: number;
+  height: number;
   section: number;
 }
 
@@ -12,6 +14,8 @@ export const items: ISupportItemType[] = [
     imgSrc: '/img/supportus/slack.webp',
     imgTitle: 'Slack - Free Standard Subscription.',
     imgClass: 'inline-block px-4 sm:h-10 rounded-lg p-2 bg-white',
+    width: 2560,
+    height: 653,
     section: 1
   },
   {
@@ -19,6 +23,8 @@ export const items: ISupportItemType[] = [
     imgSrc: '/img/supportus/netlify.webp',
     imgTitle: 'Netlify - Free website deployment.',
     imgClass: 'inline-block px-4 sm:h-10 rounded-lg p-2 bg-white',
+    width: 1280,
+    height: 348,
     section: 1
   },
   {
@@ -26,6 +32,8 @@ export const items: ISupportItemType[] = [
     imgSrc: '/img/supportus/sonarcloud.webp',
     imgTitle: 'Sonarcloud - Free tier for automated project scanning.',
     imgClass: 'inline-block px-4 md:h-14 rounded-lg p-2 bg-white',
+    width: 420,
+    height: 120,
     section: 1
   },
   {
@@ -33,6 +41,8 @@ export const items: ISupportItemType[] = [
     imgSrc: '/img/supportus/digitalocean.webp',
     imgTitle: 'DigitalOcean - 500 dollars on cloud services.',
     imgClass: 'inline-block px-4 sm:h-10 md:h-10 lg:h-10 rounded-lg p-2 bg-white',
+    width: 547,
+    height: 92,
     section: 2
   },
   {
@@ -40,6 +50,8 @@ export const items: ISupportItemType[] = [
     imgSrc: '/img/supportus/restream.webp',
     imgTitle: 'Restream - Free professional plan subscription.',
     imgClass: 'inline-block px-4 sm:h-10 md:h-10 lg:h-10 rounded-lg p-2 bg-white',
+    width: 4096,
+    height: 648,
     section: 2
   }
 ];
