@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 
 import IconChevronDown from './icons/ChevronDown';
 
@@ -106,6 +106,34 @@ export default function Pagination({
 }: PaginationProps) {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [dropdownDirection, setDropdownDirection] = useState<'down' | 'up'>('down');
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const dropdownId = useId();
+
+  useEffect(() => {
+    if (!isDropdownOpen) return undefined;
+
+    const handlePointerDownOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsDropdownOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+
+    document.addEventListener('mousedown', handlePointerDownOutside);
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDownOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isDropdownOpen]);
 
   if (totalPages <= 1) return null;
 
@@ -115,10 +143,20 @@ export default function Pagination({
     }
   };
 
+  const handleDropdownBlur = (event: React.FocusEvent<HTMLDivElement>) => {
+    const nextFocused = event.relatedTarget as Node | null;
+
+    if (nextFocused && dropdownRef.current && !dropdownRef.current.contains(nextFocused)) {
+      setIsDropdownOpen(false);
+    }
+  };
+
   const renderSimplePages = () =>
     Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
       <button
         key={page}
+        type='button'
+        aria-current={currentPage === page ? 'page' : undefined}
         onClick={() => handlePageClick(page)}
         className={`${getPageButtonClass(currentPage === page)} ${
           currentPage === page
@@ -148,6 +186,8 @@ export default function Pagination({
       return (
         <button
           key={page}
+          type='button'
+          aria-current={currentPage === page ? 'page' : undefined}
           onClick={() => handlePageClick(page)}
           className={getPageButtonClass(currentPage === page, 'px-3 py-2')}
         >
@@ -165,7 +205,13 @@ export default function Pagination({
 
     for (let i = startPage; i <= endPage; i++) {
       pages.push(
-        <button key={i} onClick={() => handlePageClick(i)} className={getPageButtonClass(currentPage === i)}>
+        <button
+          key={i}
+          type='button'
+          aria-current={currentPage === i ? 'page' : undefined}
+          onClick={() => handlePageClick(i)}
+          className={getPageButtonClass(currentPage === i)}
+        >
           {i}
         </button>
       );
@@ -211,9 +257,13 @@ export default function Pagination({
   const chevronRotation = getChevronRotation(isDropdownOpen, dropdownDirection);
 
   return (
-    <div className={`flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-2 ${className}`}>
+    <nav
+      aria-label='Pagination'
+      className={`flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-2 ${className}`}
+    >
       <div className='flex items-center gap-2'>
         <button
+          type='button'
           onClick={() => handlePageClick(currentPage - 1)}
           disabled={currentPage === 1}
           className='px-3 py-2 rounded-lg text-gray-600 dark:text-gray-400 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors'
@@ -225,6 +275,7 @@ export default function Pagination({
         {renderPageNumbers()}
 
         <button
+          type='button'
           onClick={() => handlePageClick(currentPage + 1)}
           disabled={currentPage === totalPages}
           className='px-3 py-2 rounded-lg text-gray-600 dark:text-gray-400 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors'
@@ -237,18 +288,15 @@ export default function Pagination({
       {showGoToPage && (
         <div className='relative flex items-center gap-2 sm:ml-4'>
           <span className='text-sm text-gray-600 dark:text-gray-400'>Go to page</span>
-          <div
-            className='relative'
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-                setIsDropdownOpen(false);
-              }
-            }}
-          >
+          <div ref={dropdownRef} className='relative' onBlur={handleDropdownBlur}>
             <button
+              ref={triggerRef}
+              type='button'
               onClick={handleDropdownToggle}
               className='px-2 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm w-[60px] sm:w-[65px] md:w-[70px] text-left flex items-center justify-between gap-1 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2'
               aria-label='Select page'
+              aria-expanded={isDropdownOpen}
+              aria-controls={dropdownId}
             >
               <span className='flex-1 text-left text-gray-900 dark:text-white'>{currentPage}</span>
               <IconChevronDown
@@ -258,6 +306,7 @@ export default function Pagination({
 
             {isDropdownOpen && (
               <div
+                id={dropdownId}
                 className={`absolute left-0 w-[60px] sm:w-[65px] md:w-[70px] bg-white dark:bg-gray-800 
                   border border-gray-300 dark:border-gray-600 rounded-lg shadow-lg max-h-[140px] 
                   overflow-y-auto z-50 ${dropdownDirection === 'up' ? 'bottom-full mb-1' : 'top-full mt-1'}`}
@@ -265,9 +314,12 @@ export default function Pagination({
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
                   <button
                     key={page}
+                    type='button'
+                    aria-current={currentPage === page ? 'page' : undefined}
                     onClick={() => {
                       handlePageClick(page);
                       setIsDropdownOpen(false);
+                      triggerRef.current?.focus();
                     }}
                     className={`w-full px-3 py-2 text-left text-sm transition-colors ${
                       currentPage === page
@@ -283,6 +335,6 @@ export default function Pagination({
           </div>
         </div>
       )}
-    </div>
+    </nav>
   );
 }
